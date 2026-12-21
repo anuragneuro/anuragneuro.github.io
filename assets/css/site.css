@@ -339,3 +339,12 @@ p{margin:0 0 1em}
   .anim{padding:6px 6px 12px}
   .anim text{font-size:15px}
 }
+
+/* ===== 3D gauges ===== */
+.b3-gauges{position:absolute;left:14px;top:14px;z-index:2;width:210px;background:rgba(17,22,27,.72);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:12px;padding:12px 14px 8px;pointer-events:none}
+.b3-gauges .g{display:grid;gap:4px;margin-bottom:9px}
+.b3-gauges span{font-size:.72rem;color:var(--muted)}
+.b3-gauges b{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.b3-gauges i{display:block;height:100%;border-radius:3px;width:50%}
+.b3-gauges p{margin:2px 0 0;font-size:.66rem;color:var(--muted);font-style:italic}
+@media (max-width:640px){.b3-gauges{width:160px;padding:8px 10px 4px;left:8px;top:8px}.b3-gauges .g{margin-bottom:5px}}
