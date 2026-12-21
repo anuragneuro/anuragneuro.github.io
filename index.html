@@ -1,899 +1,422 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Anurag Tyagi — Gut–Brain Axis | Microbiome | Neurodegeneration</title>
-  <meta name="description" content="PhD researcher investigating how gut microbiome-derived metabolites drive neuroinflammation and contribute to Alzheimer's and Parkinson's disease. Working in Dr. John Kirby's lab at MCW.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ink: #1a1d23;
-      --paper: #f8f6f1;
-      --warm: #f2ede4;
-      --slate: #3d4654;
-      --muted: #6b7280;
-      --accent: #2d6a4f;
-      --accent-light: #40916c;
-      --accent-glow: rgba(45,106,79,0.08);
-      --rule: #d4cfc5;
-      --card: #ffffff;
-      --font-display: 'Cormorant Garamond', Georgia, serif;
-      --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-    }
-
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; font-size: 16px; }
-
-    body {
-      font-family: var(--font-body);
-      color: var(--ink);
-      background: var(--paper);
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    ::selection { background: var(--accent); color: #fff; }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      background: rgba(248,246,241,0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--rule);
-      transition: box-shadow 0.3s;
-    }
-    nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
-    .nav-inner {
-      max-width: 1100px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0.8rem 2rem;
-    }
-    .nav-brand {
-      font-family: var(--font-display); font-size: 1.2rem; font-weight: 700;
-      color: var(--ink); text-decoration: none; letter-spacing: -0.01em;
-    }
-    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
-    .nav-links a {
-      font-size: 0.82rem; font-weight: 600; text-transform: uppercase;
-      letter-spacing: 0.08em; color: var(--slate); text-decoration: none;
-      position: relative; transition: color 0.25s;
-    }
-    .nav-links a::after {
-      content: ''; position: absolute; bottom: -3px; left: 0;
-      width: 0; height: 1.5px; background: var(--accent);
-      transition: width 0.3s ease;
-    }
-    .nav-links a:hover { color: var(--accent); }
-    .nav-links a:hover::after { width: 100%; }
-
-    .hamburger {
-      display: none; background: none; border: none; cursor: pointer;
-      flex-direction: column; gap: 5px; padding: 4px;
-    }
-    .hamburger span {
-      display: block; width: 22px; height: 2px; background: var(--ink);
-      transition: all 0.3s;
-    }
-
-    /* ── HERO ── */
-    .hero {
-      min-height: 100vh; display: flex; align-items: center;
-      padding: 7rem 2rem 4rem;
-      position: relative;
-    }
-    .hero::before {
-      content: ''; position: absolute; top: 0; right: 0;
-      width: 45%; height: 100%;
-      background: linear-gradient(160deg, var(--accent-glow), transparent 70%);
-      pointer-events: none;
-    }
-    .hero-inner {
-      max-width: 1100px; margin: 0 auto; width: 100%;
-      display: grid; grid-template-columns: 1fr 340px; gap: 4rem;
-      align-items: center;
-    }
-    .hero-text { animation: fadeUp 0.8s ease-out; }
-    .hero-label {
-      font-family: var(--font-mono); font-size: 0.72rem;
-      text-transform: uppercase; letter-spacing: 0.18em;
-      color: var(--accent); margin-bottom: 1.2rem;
-      display: flex; align-items: center; gap: 0.6rem;
-    }
-    .hero-label::before {
-      content: ''; width: 28px; height: 1.5px; background: var(--accent);
-    }
-    .hero h1 {
-      font-family: var(--font-display); font-size: clamp(2.4rem, 4.5vw, 3.6rem);
-      font-weight: 700; line-height: 1.15; color: var(--ink);
-      margin-bottom: 1.5rem; letter-spacing: -0.02em;
-    }
-    .hero h1 em {
-      font-style: italic; color: var(--accent);
-    }
-    .hero-summary {
-      font-size: 1.08rem; line-height: 1.8; color: var(--slate);
-      max-width: 560px; margin-bottom: 2rem;
-    }
-    .hero-tags {
-      display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.4rem;
-    }
-    .hero-tags span {
-      font-size: 0.72rem; font-weight: 600; text-transform: uppercase;
-      letter-spacing: 0.06em; padding: 0.35rem 0.8rem;
-      border: 1px solid var(--rule); border-radius: 2px;
-      color: var(--muted); background: var(--card);
-    }
-    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.7rem 1.6rem; font-size: 0.82rem; font-weight: 600;
-      letter-spacing: 0.06em; text-transform: uppercase;
-      text-decoration: none; border-radius: 3px; transition: all 0.3s;
-      cursor: pointer;
-    }
-    .btn-primary {
-      background: var(--accent); color: #fff; border: 1.5px solid var(--accent);
-    }
-    .btn-primary:hover { background: var(--accent-light); border-color: var(--accent-light); }
-    .btn-outline {
-      background: transparent; color: var(--ink); border: 1.5px solid var(--ink);
-    }
-    .btn-outline:hover { background: var(--ink); color: var(--paper); }
-
-    .hero-photo {
-      animation: fadeUp 0.8s 0.2s ease-out both;
-    }
-    .photo-frame {
-      width: 300px; height: 370px;
-      border-radius: 4px; overflow: hidden;
-      border: 1px solid var(--rule);
-      background: var(--warm);
-      position: relative;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .photo-frame .placeholder-avatar {
-      width: 100%; height: 100%;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      background: linear-gradient(145deg, var(--warm), #e8e3d9);
-      color: var(--muted); gap: 0.8rem;
-    }
-    .placeholder-avatar svg { opacity: 0.35; }
-    .placeholder-avatar span {
-      font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
-      opacity: 0.5;
-    }
-    .hero-social {
-      display: flex; gap: 0.8rem; margin-top: 1rem; justify-content: center;
-    }
-    .hero-social a {
-      width: 36px; height: 36px; border-radius: 50%;
-      border: 1px solid var(--rule); display: flex;
-      align-items: center; justify-content: center;
-      color: var(--slate); text-decoration: none;
-      transition: all 0.25s; font-size: 0.75rem;
-    }
-    .hero-social a:hover {
-      border-color: var(--accent); color: var(--accent);
-      background: var(--accent-glow);
-    }
-
-    /* ── SECTIONS ── */
-    section { padding: 5rem 2rem; }
-    .section-inner { max-width: 1100px; margin: 0 auto; }
-    .section-label {
-      font-family: var(--font-mono); font-size: 0.7rem;
-      text-transform: uppercase; letter-spacing: 0.18em;
-      color: var(--accent); margin-bottom: 0.6rem;
-      display: flex; align-items: center; gap: 0.6rem;
-    }
-    .section-label::before {
-      content: ''; width: 20px; height: 1.5px; background: var(--accent);
-    }
-    .section-title {
-      font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.4rem);
-      font-weight: 700; margin-bottom: 2rem; letter-spacing: -0.015em;
-    }
-    .section-alt { background: var(--warm); }
-
-    /* ── ABOUT ── */
-    .about-grid {
-      display: grid; grid-template-columns: 2fr 1fr; gap: 3.5rem;
-    }
-    .about-text p { margin-bottom: 1.2rem; color: var(--slate); font-size: 1.02rem; }
-    .about-sidebar { display: flex; flex-direction: column; gap: 1.4rem; }
-    .info-card {
-      background: var(--card); border: 1px solid var(--rule);
-      border-radius: 4px; padding: 1.4rem;
-    }
-    .info-card h4 {
-      font-family: var(--font-mono); font-size: 0.68rem;
-      text-transform: uppercase; letter-spacing: 0.12em;
-      color: var(--accent); margin-bottom: 0.6rem;
-    }
-    .info-card p { font-size: 0.92rem; color: var(--slate); line-height: 1.6; }
-    .info-card a { color: var(--accent); text-decoration: none; }
-    .info-card a:hover { text-decoration: underline; }
-
-    /* ── RESEARCH ── */
-    .research-pillars {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
-      margin-top: 1rem;
-    }
-    .pillar {
-      background: var(--card); border: 1px solid var(--rule);
-      border-radius: 4px; padding: 2rem; transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .pillar:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.06); }
-    .pillar-num {
-      font-family: var(--font-display); font-size: 2.4rem;
-      font-weight: 700; color: var(--accent); opacity: 0.25;
-      line-height: 1; margin-bottom: 0.8rem;
-    }
-    .pillar h3 {
-      font-family: var(--font-display); font-size: 1.3rem;
-      font-weight: 700; margin-bottom: 0.8rem; line-height: 1.3;
-    }
-    .pillar p { font-size: 0.92rem; color: var(--slate); line-height: 1.7; }
-
-    /* ── GALLERY ── */
-    .gallery-grid {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
-      margin-top: 1rem;
-    }
-    .gallery-item {
-      position: relative; overflow: hidden; border-radius: 4px;
-      border: 1px solid var(--rule); cursor: pointer;
-      aspect-ratio: 1; background: #000;
-    }
-    .gallery-item.wide { grid-column: span 2; aspect-ratio: 2/1; }
-    .gallery-item img {
-      width: 100%; height: 100%; object-fit: cover;
-      transition: transform 0.5s ease, filter 0.5s ease;
-    }
-    .gallery-item:hover img { transform: scale(1.06); filter: brightness(1.1); }
-    .gallery-caption {
-      position: absolute; bottom: 0; left: 0; right: 0;
-      padding: 2.5rem 1rem 0.8rem;
-      background: linear-gradient(transparent, rgba(0,0,0,0.75));
-      color: #fff; opacity: 0; transition: opacity 0.3s;
-    }
-    .gallery-item:hover .gallery-caption { opacity: 1; }
-    .gallery-caption h4 { font-size: 0.82rem; font-weight: 600; margin-bottom: 0.15rem; }
-    .gallery-caption p { font-size: 0.7rem; opacity: 0.8; }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed; inset: 0; z-index: 200;
-      background: rgba(0,0,0,0.92); backdrop-filter: blur(8px);
-      display: none; align-items: center; justify-content: center;
-      flex-direction: column; padding: 2rem;
-    }
-    .lightbox.active { display: flex; }
-    .lightbox img {
-      max-width: 90vw; max-height: 75vh; object-fit: contain;
-      border-radius: 4px;
-    }
-    .lightbox-caption {
-      color: #fff; text-align: center; margin-top: 1rem;
-      font-size: 0.9rem; max-width: 600px;
-    }
-    .lightbox-caption h4 { font-family: var(--font-display); font-size: 1.2rem; margin-bottom: 0.3rem; }
-    .lightbox-caption p { font-size: 0.82rem; opacity: 0.7; }
-    .lightbox-close {
-      position: absolute; top: 1.5rem; right: 2rem;
-      background: none; border: none; color: #fff;
-      font-size: 2rem; cursor: pointer; opacity: 0.7;
-      transition: opacity 0.2s;
-    }
-    .lightbox-close:hover { opacity: 1; }
-
-    @media (max-width: 900px) {
-      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
-      .gallery-item.wide { grid-column: span 2; }
-    }
-    @media (max-width: 600px) {
-      .gallery-grid { grid-template-columns: 1fr 1fr; }
-    }
-
-    /* ── EXPERIENCE ── */
-    .timeline { position: relative; padding-left: 2rem; }
-    .timeline::before {
-      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
-      width: 1.5px; background: var(--rule);
-    }
-    .timeline-item {
-      position: relative; margin-bottom: 2.4rem;
-      padding-bottom: 2.4rem; border-bottom: 1px solid var(--rule);
-    }
-    .timeline-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
-    .timeline-item::before {
-      content: ''; position: absolute; left: -2rem; top: 0.35rem;
-      width: 9px; height: 9px; border-radius: 50%;
-      background: var(--accent); border: 2px solid var(--paper);
-      transform: translateX(-3.75px);
-    }
-    .section-alt .timeline-item::before { border-color: var(--warm); }
-    .timeline-date {
-      font-family: var(--font-mono); font-size: 0.72rem;
-      color: var(--accent); letter-spacing: 0.06em;
-      text-transform: uppercase; margin-bottom: 0.3rem;
-    }
-    .timeline-title {
-      font-family: var(--font-display); font-size: 1.25rem;
-      font-weight: 700; margin-bottom: 0.15rem;
-    }
-    .timeline-org {
-      font-size: 0.88rem; color: var(--muted); margin-bottom: 0.5rem;
-    }
-    .timeline-desc { font-size: 0.92rem; color: var(--slate); max-width: 700px; }
-
-    /* ── PUBLICATIONS ── */
-    .pub-list { display: flex; flex-direction: column; gap: 1.4rem; }
-    .pub-item {
-      background: var(--card); border: 1px solid var(--rule);
-      border-radius: 4px; padding: 1.6rem 2rem;
-      display: grid; grid-template-columns: 36px 1fr; gap: 1.2rem;
-      align-items: start;
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-    .pub-item:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.05); }
-    .pub-num {
-      font-family: var(--font-display); font-size: 1.6rem;
-      font-weight: 700; color: var(--accent); opacity: 0.35; line-height: 1.3;
-    }
-    .pub-content h4 {
-      font-size: 0.98rem; font-weight: 600; margin-bottom: 0.3rem; line-height: 1.45;
-    }
-    .pub-content .pub-journal {
-      font-size: 0.82rem; color: var(--muted); font-style: italic;
-    }
-    .pub-content a {
-      font-size: 0.78rem; color: var(--accent); text-decoration: none;
-      font-weight: 600; letter-spacing: 0.02em;
-    }
-    .pub-content a:hover { text-decoration: underline; }
-
-    /* ── SKILLS ── */
-    .skills-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem;
-    }
-    .skill-group {
-      background: var(--card); border: 1px solid var(--rule);
-      border-radius: 4px; padding: 1.6rem;
-    }
-    .skill-group h4 {
-      font-family: var(--font-display); font-size: 1.1rem;
-      font-weight: 700; margin-bottom: 0.8rem;
-      padding-bottom: 0.6rem; border-bottom: 1px solid var(--rule);
-    }
-    .skill-group p { font-size: 0.88rem; color: var(--slate); line-height: 1.7; }
-
-    /* ── EDUCATION ── */
-    .edu-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem;
-    }
-    .edu-card {
-      background: var(--card); border: 1px solid var(--rule);
-      border-radius: 4px; padding: 1.8rem;
-      border-top: 3px solid var(--accent);
-    }
-    .edu-card h4 {
-      font-family: var(--font-display); font-size: 1.15rem;
-      font-weight: 700; margin-bottom: 0.2rem;
-    }
-    .edu-card .edu-inst { font-size: 0.88rem; color: var(--accent); font-weight: 600; margin-bottom: 0.3rem; }
-    .edu-card .edu-date { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); letter-spacing: 0.04em; }
-
-    /* ── CONTACT ── */
-    .contact-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
-    }
-    .contact-text p { color: var(--slate); font-size: 1.02rem; margin-bottom: 1.5rem; }
-    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
-    .contact-link {
-      display: flex; align-items: center; gap: 1rem;
-      padding: 1.2rem 1.6rem; background: var(--card);
-      border: 1px solid var(--rule); border-radius: 4px;
-      text-decoration: none; color: var(--ink);
-      transition: all 0.25s;
-    }
-    .contact-link:hover {
-      border-color: var(--accent); transform: translateX(4px);
-    }
-    .contact-link .cl-icon {
-      width: 40px; height: 40px; border-radius: 50%;
-      background: var(--accent-glow); display: flex;
-      align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-    .contact-link .cl-icon svg { width: 18px; height: 18px; color: var(--accent); }
-    .contact-link .cl-label {
-      font-size: 0.72rem; text-transform: uppercase;
-      letter-spacing: 0.08em; color: var(--muted); font-weight: 600;
-    }
-    .contact-link .cl-value { font-size: 0.95rem; font-weight: 600; }
-
-    /* ── FOOTER ── */
-    footer {
-      border-top: 1px solid var(--rule);
-      padding: 2rem; text-align: center;
-      font-size: 0.78rem; color: var(--muted);
-    }
-    footer a { color: var(--accent); text-decoration: none; }
-
-    /* ── ANIMATIONS ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .fade-in {
-      opacity: 0; transform: translateY(20px);
-      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-    }
-    .fade-in.visible { opacity: 1; transform: translateY(0); }
-
-    /* ── RESPONSIVE ── */
-    @media (max-width: 900px) {
-      .hero-inner { grid-template-columns: 1fr; text-align: center; }
-      .hero-photo { order: -1; display: flex; justify-content: center; }
-      .photo-frame { width: 220px; height: 270px; }
-      .hero-summary { margin-left: auto; margin-right: auto; }
-      .hero-tags { justify-content: center; }
-      .hero-cta { justify-content: center; }
-      .about-grid { grid-template-columns: 1fr; }
-      .research-pillars { grid-template-columns: 1fr; }
-      .skills-grid { grid-template-columns: 1fr 1fr; }
-      .edu-grid { grid-template-columns: 1fr; }
-      .contact-grid { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-      .hamburger { display: flex; }
-      .nav-links.open {
-        display: flex; flex-direction: column;
-        position: absolute; top: 100%; left: 0; right: 0;
-        background: var(--paper); border-bottom: 1px solid var(--rule);
-        padding: 1rem 2rem; gap: 1rem;
-      }
-    }
-    @media (max-width: 600px) {
-      .skills-grid { grid-template-columns: 1fr; }
-      section { padding: 3.5rem 1.2rem; }
-    }
-  </style>
-</head>
-<body>
-
-<!-- ═══════════ NAV ═══════════ -->
-<nav id="navbar">
-  <div class="nav-inner">
-    <a href="#" class="nav-brand">Anurag Tyagi</a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#about">About</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
+---
+layout: default
+body_class: page-home
+---
+<!-- ============ HERO ============ -->
+<section class="hero" aria-label="Introduction">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-legend mono" aria-hidden="true">
+    <span><i class="dot dot-microbe"></i>gut microbes</span>
+    <span><i class="dot dot-signal"></i>metabolite signals</span>
+    <span><i class="dot dot-neuron"></i>neurons</span>
   </div>
-</nav>
-
-<!-- ═══════════ HERO ═══════════ -->
-<section class="hero" id="home">
   <div class="hero-inner">
-    <div class="hero-text">
-      <div class="hero-label">PhD Researcher · Medical College of Wisconsin</div>
-      <h1>Decoding How the Gut Shapes the <em>Brain</em></h1>
-      <p class="hero-summary">
-        I investigate how microbial metabolites from the gut microbiome drive neuroinflammation and contribute to neurodegenerative diseases like Alzheimer's. Working in Dr.&nbsp;John Kirby's laboratory, I combine mechanistic in vitro models with translational animal studies to bridge microbiome science with neurobiology.
-      </p>
-      <div class="hero-tags">
-        <span>Gut–Brain Axis</span>
-        <span>Microbiome</span>
-        <span>Neuroinflammation</span>
-        <span>Alzheimer's Disease</span>
-        <span>Microbial Metabolomics</span>
-        <span>Translational Neuroscience</span>
-      </div>
-      <div class="hero-cta">
-        <a href="#research" class="btn btn-primary">View Research</a>
-        <a href="#contact" class="btn btn-outline">Get in Touch</a>
-      </div>
+    <p class="mono kicker">PhD student · Neuroscience Doctoral Program · Medical College of Wisconsin</p>
+    <h1 class="hero-title">Anurag<br><span class="glow">Tyagi</span></h1>
+    <p class="hero-sub">I study how bile acids, reshaped by the gut microbiome, may shape the course of <strong>Alzheimer's disease</strong>, in mouse models and in human stool sequencing data.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#journey">Explore my research ↓</a>
+      <a class="btn btn-ghost" href="{{ '/assets/cv/Anurag_Tyagi_CV.pdf' | relative_url }}" download>Download CV (PDF)</a>
     </div>
-    <div class="hero-photo">
-      <div class="photo-frame">
-        <img src="images/profile.jpg" alt="Anurag Tyagi at the Global Immunology Summit 2025" style="width:100%;height:100%;object-fit:cover;">
-      </div>
-      <div class="hero-social">
-        <a href="https://www.linkedin.com/in/iamanuragtyagi" target="_blank" rel="noopener" title="LinkedIn">in</a>
-        <a href="https://scholar.google.com/citations?user=OLkB9EwAAAAJ&hl=en" target="_blank" rel="noopener" title="Google Scholar">GS</a>
-        <a href="https://orcid.org/0000-0003-3367-9913" target="_blank" rel="noopener" title="ORCID">ID</a>
-        <a href="https://www.researchgate.net/profile/Anurag-Tyagi-7" target="_blank" rel="noopener" title="ResearchGate">RG</a>
-      </div>
+  </div>
+  <a class="scroll-cue" href="#glance" aria-label="Scroll down"><span></span></a>
+</section>
+
+<!-- ============ AT A GLANCE ============ -->
+<section class="glance" id="glance">
+  <div class="glance-grid">
+    <div class="stat"><span class="num" data-count="4" data-suffix="+">0</span><span class="lbl">years of research experience before the PhD</span></div>
+    <div class="stat"><span class="num" data-count="4">0</span><span class="lbl">peer-reviewed publications</span></div>
+    <div class="stat"><span class="num" data-count="3">0</span><span class="lbl">research institutes in India and the US</span></div>
+    <div class="stat"><span class="num" data-count="3">0</span><span class="lbl">fields: neurodegeneration, regenerative medicine, antimicrobial resistance</span></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="section about" id="about">
+  <div class="about-grid">
+    <figure class="about-photo reveal">
+      <img src="{{ '/assets/img/lab/portrait-crop.jpg' | relative_url }}" alt="Anurag Tyagi standing at a lab bench" loading="lazy">
+      <figcaption class="mono">At the bench, THSTI Faridabad</figcaption>
+    </figure>
+    <div class="reveal">
+      <p class="mono kicker">01 · About</p>
+      <h2>From the gut to the brain</h2>
+      <p>I'm a PhD student in the <strong>Neuroscience Doctoral Program</strong> at the Medical College of Wisconsin, working in <strong>Dr. John Kirby's lab</strong> in the Department of Microbiology &amp; Immunology. My project asks whether, and how, changes in bile acid metabolism contribute to Alzheimer's disease. I follow those changes in AD mouse models and look for matching microbiome changes in humans using stool sequencing.</p>
+      <p>Before Milwaukee I spent four years in research labs in India: studying the gut–brain axis in Alzheimer's mice at the National Institute of Immunology, then building tissue grafts from human amniotic membrane and developing monoclonal antibodies against drug-resistant <em>Klebsiella pneumoniae</em> at THSTI.</p>
+      <p>Outside the lab I photograph wildlife, travel, and play badminton and cricket.</p>
+      <dl class="facts">
+        <div><dt class="mono">Lab</dt><dd>Kirby Lab, Microbiology &amp; Immunology, MCW</dd></div>
+        <div><dt class="mono">Program</dt><dd>Neuroscience Doctoral Program (since Fall 2025)</dd></div>
+        <div><dt class="mono">Interests</dt><dd>Bile acids · gut microbiome · neuroinflammation · Alzheimer's disease</dd></div>
+        <div><dt class="mono">Languages</dt><dd>English (TOEFL 96/120), Hindi</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<!-- ═══════════ ABOUT ═══════════ -->
-<section class="section-alt" id="about">
-  <div class="section-inner fade-in">
-    <div class="section-label">01 — About Me</div>
-    <h2 class="section-title">The Scientist Behind the Research</h2>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>My scientific path began with a fascination I couldn't quite name — an instinct that some of the most consequential biology happens not inside the neuron, but in the metabolic and immunological environment surrounding it. That intuition eventually crystallized into a research focus: understanding how the microbial ecosystem of the gut communicates with, and in many cases dysregulates, the central nervous system.</p>
-        <p>I completed my B.Sc. in Life Sciences at Sri Aurobindo College, University of Delhi, followed by an M.Sc. in Zoology from Chaudhary Charan Singh University. My early research at the National Institute of Immunology, New Delhi, introduced me to the gut–brain axis — where I studied the therapeutic effects of Triphala formulation on Alzheimer's disease in 5XFAD mice through gut microbiota modulation.</p>
-        <p>I then spent over two years at the Translational Health Science and Technology Institute (THSTI), Faridabad, working on soft tissue bioengineering and monoclonal antibody development against drug-resistant <em>Klebsiella pneumoniae</em>. These experiences sharpened my skills across immunology, cell biology, animal modeling, and translational research.</p>
-        <p>I am currently pursuing my PhD in the Department of Microbiology &amp; Immunology at the Medical College of Wisconsin under Dr.&nbsp;John Kirby, investigating how bacterial secondary metabolites influence neurodegenerative disease pathogenesis through the gut–brain axis.</p>
-      </div>
-      <div class="about-sidebar">
-        <div class="info-card">
-          <h4>Current Position</h4>
-          <p>PhD Candidate<br>Dept. of Microbiology &amp; Immunology<br>Medical College of Wisconsin</p>
+<!-- ============ RESEARCH JOURNEY ============ -->
+<section class="section journey" id="journey">
+  <div class="section-head reveal">
+    <p class="mono kicker">02 · Research journey</p>
+    <h2>Every project, explained in four steps</h2>
+    <p class="muted">Each animation plays when you scroll to it. Click the numbered dots to step through at your own pace.</p>
+  </div>
+
+  <ol class="timeline">
+
+    <!-- ===== 1. MCW ===== -->
+    <li class="tl-item reveal">
+      <div class="tl-node"></div>
+      <article class="tl-card">
+        <div class="tl-text">
+          <p class="mono tl-date">Fall 2025 – present <span class="pill pill-live">current</span></p>
+          <h3>Bile acid dysregulation in Alzheimer's disease</h3>
+          <p class="tl-role">PhD student · PI: Dr. John Kirby<br><span class="muted">Medical College of Wisconsin, Milwaukee, USA</span></p>
+          <p>Bile acids are made in the liver to digest fat, and gut bacteria chemically rewrite them. Some of these molecules reach the blood and the brain. I'm investigating whether altered bile acid metabolism contributes to Alzheimer's pathology, using AD mouse models alongside sequencing of human stool to identify the microbiome changes involved.</p>
+          <ul class="tags"><li>AD mouse models</li><li>bile acids</li><li>16S / shotgun sequencing</li><li>LC-MS/MS</li></ul>
         </div>
-        <div class="info-card">
-          <h4>Advisor</h4>
-          <p>Dr. John Kirby</p>
+        <figure class="anim" data-captions='["The liver makes primary bile acids from cholesterol and releases them into the gut.","Gut bacteria convert them into secondary bile acids, changing their chemistry.","Some bile acids are absorbed into the blood and can reach the brain.","I compare these changes in AD mice and in human stool microbiome data."]'>
+          <svg viewBox="0 0 600 300" role="img" aria-label="Animation: bile acids travel from liver to gut, are modified by bacteria, and reach the brain">
+            <defs>
+              <path id="a1p1" d="M125 105 C170 140 200 165 232 192"/>
+              <path id="a1g" d="M232 200 q30 -32 60 0 t60 0 t60 0"/>
+              <path id="a1p2" d="M412 196 C470 190 480 130 508 100"/>
+            </defs>
+            <g class="base">
+              <path class="organ liver" d="M28 72 Q60 38 135 50 Q168 60 152 98 Q120 128 62 118 Q22 108 28 72Z"/>
+              <text x="80" y="145" class="lbl">liver</text>
+              <use href="#a1g" class="gut-wall"/>
+              <use href="#a1g" class="gut-lumen"/>
+              <text x="320" y="250" class="lbl">intestine</text>
+              <use href="#a1p2" class="vessel"/>
+              <path class="organ brain" d="M478 92 C470 50 520 30 548 48 C580 42 595 75 580 98 C590 122 560 140 535 128 C515 142 480 130 482 112 C468 108 470 96 478 92Z"/>
+              <path class="brain-fold" d="M500 70 q15 10 30 0 M510 100 q15 -12 35 0 M540 60 q10 18 30 20"/>
+              <text x="530" y="160" class="lbl">brain</text>
+            </g>
+            <g class="s1">
+              <use href="#a1p1" class="flow-path"/>
+              <circle r="5" class="ba-primary"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#a1p1"/></animateMotion></circle>
+              <circle r="5" class="ba-primary"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite"><mpath href="#a1p1"/></animateMotion></circle>
+              <circle r="5" class="ba-primary"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite"><mpath href="#a1p1"/></animateMotion></circle>
+              <text x="140" y="40" class="tag-y">primary bile acids</text>
+            </g>
+            <g class="s2">
+              <rect class="bact" x="262" y="178" width="18" height="8" rx="4"/>
+              <rect class="bact b2" x="318" y="206" width="18" height="8" rx="4"/>
+              <rect class="bact" x="378" y="180" width="18" height="8" rx="4"/>
+              <circle class="bact c" cx="350" cy="196" r="4"/>
+              <circle r="5" class="ba-secondary"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#a1g"/></animateMotion></circle>
+              <circle r="5" class="ba-secondary"><animateMotion dur="3s" begin="1s" repeatCount="indefinite"><mpath href="#a1g"/></animateMotion></circle>
+              <circle r="5" class="ba-secondary"><animateMotion dur="3s" begin="2s" repeatCount="indefinite"><mpath href="#a1g"/></animateMotion></circle>
+              <text x="196" y="160" class="tag-m">bacteria → secondary bile acids</text>
+            </g>
+            <g class="s3">
+              <circle r="5" class="ba-secondary"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#a1p2"/></animateMotion></circle>
+              <circle r="5" class="ba-secondary"><animateMotion dur="2.2s" begin="0.7s" repeatCount="indefinite"><mpath href="#a1p2"/></animateMotion></circle>
+              <circle r="5" class="ba-primary"><animateMotion dur="2.2s" begin="1.4s" repeatCount="indefinite"><mpath href="#a1p2"/></animateMotion></circle>
+              <text x="430" y="230" class="tag-c">bloodstream</text>
+            </g>
+            <g class="s4">
+              <circle cx="530" cy="88" r="58" class="halo"/>
+              <text x="522" y="98" class="qmark">?</text>
+              <g transform="translate(20 220)">
+                <text x="0" y="0" class="lbl-l">mouse + human data</text>
+                <rect class="seqbar" x="0" y="10" width="14" height="40"/><rect class="seqbar b" x="18" y="22" width="14" height="28"/><rect class="seqbar c" x="36" y="4" width="14" height="46"/><rect class="seqbar" x="54" y="30" width="14" height="20"/><rect class="seqbar b" x="72" y="16" width="14" height="34"/>
+              </g>
+            </g>
+          </svg>
+          <figcaption><span class="step-dots"></span><span class="caption"></span></figcaption>
+        </figure>
+      </article>
+    </li>
+
+    <!-- ===== 2. THSTI SRF ===== -->
+    <li class="tl-item reveal">
+      <div class="tl-node"></div>
+      <article class="tl-card">
+        <div class="tl-text">
+          <p class="mono tl-date">April – December 2024</p>
+          <h3>Monoclonal antibodies against drug-resistant <em>Klebsiella</em></h3>
+          <p class="tl-role">Senior Research Fellow · PI: Dr. Susmita Chaudhuri<br><span class="muted">Translational Health Science and Technology Institute, Faridabad, India</span></p>
+          <p>Multidrug- and extensively drug-resistant (MDR/XDR) <em>Klebsiella pneumoniae</em> shrugs off most antibiotics. This platform aimed to find bacterial surface targets and raise therapeutic antibodies against them. I extracted membrane proteins, produced antibodies with hybridoma technology, maintained cell lines and tested the binders in vivo.</p>
+          <ul class="tags"><li>membrane proteins</li><li>hybridoma</li><li>cell culture</li><li>in vivo testing</li></ul>
         </div>
-        <div class="info-card">
-          <h4>Core Interests</h4>
-          <p>Host–microbe interactions, gut dysbiosis, SCFAs, secondary bile acids, neuroinflammation, Alzheimer's disease, microglial activation</p>
+        <figure class="anim" data-captions='["Identify proteins on the surface of drug-resistant Klebsiella pneumoniae.","Extract the membrane proteins and use them to immunize mice.","Fuse antibody-producing B cells with myeloma cells to make immortal hybridomas.","Hybridomas secrete monoclonal antibodies that bind the bacterium."]'>
+          <svg viewBox="0 0 600 300" role="img" aria-label="Animation: from bacterial surface proteins to monoclonal antibodies binding Klebsiella">
+            <defs>
+              <g id="ab"><path d="M0 0 V-12 M0 -12 L-7 -20 M0 -12 L7 -20" /></g>
+              <path id="a2p1" d="M120 130 C160 80 190 70 230 85"/>
+              <path id="a2p3a" d="M410 160 C450 120 480 120 505 140"/>
+              <path id="a2p3b" d="M410 160 C450 200 480 190 505 168"/>
+            </defs>
+            <g class="base">
+              <g class="kleb">
+                <rect x="40" y="130" width="100" height="46" rx="23" class="cell-k"/>
+                <rect x="30" y="120" width="120" height="66" rx="33" class="capsule"/>
+              </g>
+              <text x="90" y="215" class="lbl"><tspan font-style="italic">K. pneumoniae</tspan></text>
+            </g>
+            <g class="s1">
+              <circle class="ag" cx="52" cy="132" r="5"/><circle class="ag" cx="90" cy="128" r="5"/><circle class="ag" cx="128" cy="134" r="5"/><circle class="ag" cx="70" cy="176" r="5"/><circle class="ag" cx="112" cy="177" r="5"/>
+              <text x="40" y="105" class="tag-y">surface proteins</text>
+            </g>
+            <g class="s2">
+              <use href="#a2p1" class="flow-path"/>
+              <circle r="5" class="ag"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#a2p1"/></animateMotion></circle>
+              <g class="mouse" transform="translate(240 70)">
+                <ellipse cx="40" cy="30" rx="38" ry="22"/>
+                <circle cx="8" cy="16" r="10"/><circle cx="2" cy="24" r="3" class="eye"/>
+                <path d="M78 34 C100 40 105 60 90 70" class="tail"/>
+              </g>
+              <text x="250" y="140" class="lbl">immunize</text>
+            </g>
+            <g class="s3">
+              <circle class="bcell" cx="330" cy="160" r="16"/>
+              <circle class="myeloma" cx="410" cy="160" r="18"/>
+              <text x="300" y="205" class="lbl-l">B cell + myeloma</text>
+              <text x="372" y="230" class="tag-m">hybridoma</text>
+            </g>
+            <g class="s4">
+              <g class="kleb2" transform="translate(470 120)">
+                <rect x="20" y="10" width="90" height="42" rx="21" class="cell-k"/>
+                <rect x="10" y="0" width="110" height="62" rx="31" class="capsule"/>
+              </g>
+              <g class="ab"><use href="#ab"/><animateMotion dur="2s" repeatCount="indefinite" rotate="auto"><mpath href="#a2p3a"/></animateMotion></g>
+              <g class="ab"><use href="#ab"/><animateMotion dur="2s" begin="1s" repeatCount="indefinite" rotate="auto"><mpath href="#a2p3b"/></animateMotion></g>
+              <g class="ab bound"><use href="#ab" transform="translate(505 120) rotate(180)"/><use href="#ab" transform="translate(545 120) rotate(180)"/><use href="#ab" transform="translate(525 182)"/></g>
+              <text x="470" y="215" class="tag-c">antibodies bind</text>
+            </g>
+          </svg>
+          <figcaption><span class="step-dots"></span><span class="caption"></span></figcaption>
+        </figure>
+      </article>
+    </li>
+
+    <!-- ===== 3. THSTI JRF ===== -->
+    <li class="tl-item reveal">
+      <div class="tl-node"></div>
+      <article class="tl-card">
+        <div class="tl-text">
+          <p class="mono tl-date">May 2022 – March 2024</p>
+          <h3>Smart amniotic membranes for soft tissue repair</h3>
+          <p class="tl-role">Junior Research Fellow · PI: Dr. Santosh Mathapati<br><span class="muted">Translational Health Science and Technology Institute, Faridabad, India</span></p>
+          <p>The amniotic membrane of the human placenta is thin, strong and naturally low in immunogenicity, which makes it a promising wound graft. I extracted and processed membranes into non-immunogenic grafts, quantified their protein content, lyophilized them, and tested biocompatibility, regeneration potential and wound healing.</p>
+          <ul class="tags"><li>tissue engineering</li><li>lyophilization</li><li>biocompatibility</li><li>wound healing</li></ul>
         </div>
-        <div class="info-card">
-          <h4>Languages</h4>
-          <p>English (TOEFL: 96/120)<br>Hindi (Native)</p>
+        <figure class="anim" data-captions='["Start with a donated human placenta.","Separate and clean the thin amniotic membrane.","Freeze-dry (lyophilize) it into a stable, storable graft.","Place the graft on a wound and test how well tissue regenerates."]'>
+          <svg viewBox="0 0 600 300" role="img" aria-label="Animation: amniotic membrane is separated from placenta, freeze-dried, and used to heal a wound">
+            <g class="base">
+              <circle cx="90" cy="130" r="58" class="placenta"/>
+              <path d="M90 130 q-20 -25 -40 -20 M90 130 q25 -30 40 -18 M90 130 q-10 30 -30 38 M90 130 q30 20 34 36" class="vein"/>
+              <text x="90" y="215" class="lbl">placenta</text>
+            </g>
+            <g class="s1"><circle cx="90" cy="130" r="66" class="halo"/></g>
+            <g class="s2">
+              <path class="membrane-ribbon peel" d="M155 102 C180 90 205 114 230 102 C250 92 265 108 275 102"/>
+              <text x="160" y="70" class="tag-c">amniotic membrane</text>
+            </g>
+            <g class="s3">
+              <rect x="290" y="70" width="100" height="90" rx="10" class="lyo"/>
+              <path class="snow" d="M340 92 v46 M320 104 l40 22 M320 126 l40 -22"/>
+              <text x="340" y="185" class="lbl">freeze-dry</text>
+            </g>
+            <g class="s4">
+              <g class="skin">
+                <rect class="skin-l" x="410" y="200" width="80" height="50"/>
+                <rect class="skin-r" x="510" y="200" width="80" height="50"/>
+                <rect class="dermis" x="410" y="236" width="180" height="20"/>
+              </g>
+              <path class="membrane graft" d="M420 194 h160 v6 h-160z"/>
+              <circle class="mig" cx="480" cy="225" r="3"/><circle class="mig m2" cx="520" cy="230" r="3"/><circle class="mig m3" cx="500" cy="218" r="3"/>
+              <text x="500" y="180" class="tag-y">wound closes</text>
+            </g>
+          </svg>
+          <figcaption><span class="step-dots"></span><span class="caption"></span></figcaption>
+        </figure>
+      </article>
+    </li>
+
+    <!-- ===== 4. NII ===== -->
+    <li class="tl-item reveal">
+      <div class="tl-node"></div>
+      <article class="tl-card">
+        <div class="tl-text">
+          <p class="mono tl-date">July 2021 – March 2022</p>
+          <h3>Triphala, gut microbes and memory in Alzheimer's mice</h3>
+          <p class="tl-role">Research Trainee · PI: Dr. Sarika Gupta<br><span class="muted">National Institute of Immunology, New Delhi, India</span></p>
+          <p>Triphala is a traditional formulation of three dried fruits. We tested its preventive and therapeutic effects in 5XFAD Alzheimer's mice through changes in the gut microbiota. I maintained the animal models, ran biomarker analysis and ELISAs for inflammation, and performed behavioural tests of cognition.</p>
+          <ul class="tags"><li>5XFAD mice</li><li>gut microbiota</li><li>ELISA</li><li>Morris water maze</li></ul>
+          <p class="pubref mono">→ Published in <a href="https://doi.org/10.1002/mnfr.202300104" target="_blank" rel="noopener">Mol. Nutr. Food Res. (2023)</a></p>
         </div>
-      </div>
-    </div>
+        <figure class="anim" data-captions='["Triphala combines three fruits: amla, haritaki and bibhitaki.","Feeding it to 5XFAD mice shifts the composition of their gut microbiota.","We measured inflammation and Alzheimer-related biomarkers.","In the water maze, treated mice found the hidden platform more directly."]'>
+          <svg viewBox="0 0 600 300" role="img" aria-label="Animation: Triphala shifts gut microbes, lowers inflammation and improves maze performance in mice">
+            <g class="base">
+              <circle cx="60" cy="110" r="22" class="fruit f1"/><circle cx="104" cy="96" r="18" class="fruit f2"/><circle cx="96" cy="140" r="20" class="fruit f3"/>
+              <text x="85" y="195" class="lbl">Triphala</text>
+            </g>
+            <g class="s1"><circle cx="85" cy="118" r="62" class="halo"/></g>
+            <g class="s2">
+              <g class="community">
+                <rect class="bact bad" x="180" y="90" width="20" height="9" rx="4.5"/><rect class="bact bad b2" x="215" y="120" width="20" height="9" rx="4.5"/><rect class="bact bad" x="190" y="150" width="20" height="9" rx="4.5"/>
+                <rect class="bact good" x="235" y="85" width="20" height="9" rx="4.5"/><rect class="bact good b2" x="250" y="140" width="20" height="9" rx="4.5"/><circle class="bact good" cx="225" cy="170" r="5"/><circle class="bact good" cx="270" cy="110" r="5"/>
+              </g>
+              <text x="225" y="215" class="lbl">gut microbiota shifts</text>
+            </g>
+            <g class="s3">
+              <path class="organ brain" d="M318 110 C310 68 360 48 388 66 C420 60 435 93 420 116 C430 140 400 158 375 146 C355 160 320 148 322 130 C308 126 310 114 318 110Z"/>
+              <g class="flames"><circle cx="350" cy="95" r="6"/><circle cx="385" cy="125" r="7"/><circle cx="400" cy="90" r="5"/><circle cx="345" cy="132" r="5"/></g>
+              <text x="372" y="190" class="lbl">less inflammation</text>
+            </g>
+            <g class="s4">
+              <circle cx="520" cy="120" r="62" class="pool"/>
+              <rect x="545" y="80" width="16" height="16" class="platform"/>
+              <path class="path-before" d="M470 160 C480 100 520 70 500 140 C490 180 560 170 560 130 C560 110 540 140 553 90"/>
+              <path class="path-after" d="M470 160 C500 130 530 110 553 90"/>
+              <text x="520" y="215" class="lbl">water maze</text>
+            </g>
+          </svg>
+          <figcaption><span class="step-dots"></span><span class="caption"></span></figcaption>
+        </figure>
+      </article>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ PUBLICATIONS ============ -->
+<section class="section pubs" id="publications">
+  <div class="section-head reveal">
+    <p class="mono kicker">03 · Publications</p>
+    <h2>Peer-reviewed work</h2>
+  </div>
+  <ol class="pub-list">
+    <li class="pub reveal">
+      <span class="pub-year mono">2025</span>
+      <div><h4>Gut microbiome rewiring via fecal transplants: uncovering therapeutic avenues in Alzheimer's disease models</h4>
+      <p class="muted">Upadhyay P, Kumar S, <b>Tyagi A</b>, Tyagi AR, Barbhuyan T, Gupta S. <i>BMC Neuroscience</i> 26(1):39.</p></div>
+      <a class="doi mono" href="https://doi.org/10.1186/s12868-025-00953-9" target="_blank" rel="noopener">DOI ↗</a>
+    </li>
+    <li class="pub reveal">
+      <span class="pub-year mono">2024</span>
+      <div><h4>Biocompatible human placental extracellular matrix derived hydrogels</h4>
+      <p class="muted">Gujjar S, <b>Tyagi A</b>, Sainger S, Bharti P, Nain V, Sood P, … Mathapati S. <i>Advanced Biology</i> 8(1):2300349.</p></div>
+      <a class="doi mono" href="https://doi.org/10.1002/adbi.202300349" target="_blank" rel="noopener">DOI ↗</a>
+    </li>
+    <li class="pub reveal">
+      <span class="pub-year mono">2023</span>
+      <div><h4>Bidirectional effect of Triphala on modulating gut–brain axis to improve cognition in the murine model of Alzheimer's disease</h4>
+      <p class="muted">Upadhyay P, <b>Tyagi A</b>, Agrawal S, Kumar A, Gupta S. <i>Molecular Nutrition &amp; Food Research</i> 2300104.</p></div>
+      <a class="doi mono" href="https://doi.org/10.1002/mnfr.202300104" target="_blank" rel="noopener">DOI ↗</a>
+    </li>
+    <li class="pub reveal">
+      <span class="pub-year mono">2022</span>
+      <div><h4>First ministry–academia collaborative report on causes and remedies of human–animal conflict at Hastinapur Wildlife Sanctuary, Uttar Pradesh, India</h4>
+      <p class="muted">Mishra P, Chaudhary A, Tyagi AR, Gangwar A, <b>Tyagi A</b>, Singh M, … Gupta NJ. <i>International Journal of Ecology</i> 2022(1):3543650.</p></div>
+      <a class="doi mono" href="https://doi.org/10.1155/2022/3543650" target="_blank" rel="noopener">DOI ↗</a>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="section skills" id="skills">
+  <div class="section-head reveal">
+    <p class="mono kicker">04 · Toolkit</p>
+    <h2>Techniques &amp; skills</h2>
+  </div>
+  <div class="skill-grid">
+    <div class="skill-card reveal"><h4>Microbiome &amp; metabolomics</h4><p>16S rRNA amplicon sequencing · shotgun metagenomics · bile acid &amp; SCFA quantification (GC-MS, LC-MS/MS) · anaerobic microbiology</p></div>
+    <div class="skill-card reveal"><h4>Bioinformatics</h4><p>R (phyloseq, vegan, DESeq2, ANCOM-BC2, MaAsLin2, ggplot2) · QIIME2 · SLURM · Python (basic) · GraphPad Prism · ImageJ</p></div>
+    <div class="skill-card reveal"><h4>Animal models</h4><p>5XFAD, APP/PS1 genotyping · dissection, suturing, blood collection · oral &amp; IP dosing · Morris water maze, Y maze, rotarod, hot plate · in vivo optical &amp; micro-CT imaging</p></div>
+    <div class="skill-card reveal"><h4>Cell biology</h4><p>2D/3D culture (HepG2, iPSCs, hMSCs, NIH-3T3) · cell isolation from umbilical cord · culture on nanofibers · MTT/MTS assays · 3D bioprinting (Allevi)</p></div>
+    <div class="skill-card reveal"><h4>Molecular biology &amp; biochemistry</h4><p>DNA/RNA/protein isolation · PCR · SDS-PAGE · western blotting · ELISA · Lowry, Bradford &amp; BCA assays · GAG and collagen assays · HPLC</p></div>
+    <div class="skill-card reveal"><h4>Microbiology &amp; immunology</h4><p>Bacterial culture · membrane protein extraction · hybridoma antibody development · protein purification</p></div>
   </div>
 </section>
 
-<!-- ═══════════ RESEARCH ═══════════ -->
-<section id="research">
-  <div class="section-inner fade-in">
-    <div class="section-label">02 — Research Focus</div>
-    <h2 class="section-title">Three Pillars of Inquiry</h2>
-    <div class="research-pillars">
-      <div class="pillar">
-        <div class="pillar-num">I</div>
-        <h3>The Gut–Brain Axis</h3>
-        <p>The bidirectional communication network connecting the enteric nervous system, gut-associated immune tissue, and the CNS via the vagus nerve, circulating immune mediators, and microbiome-derived metabolites. I study how defined perturbations in microbial communities alter the biochemical and immunological landscape accessible to the brain using ex vivo intestinal models and in vivo mouse systems.</p>
-      </div>
-      <div class="pillar">
-        <div class="pillar-num">II</div>
-        <h3>Bacterial Metabolites &amp; Neuroimmune Signaling</h3>
-        <p>Short-chain fatty acids (butyrate, propionate, acetate), secondary bile acids, and tryptophan metabolites are potent signaling molecules that cross into circulation, engage receptors on immune cells and neurons, and modulate neuroinflammatory transcriptomes. I use primary microglia/astrocyte cultures and targeted metabolomics to map these metabolite–pathway interactions.</p>
-      </div>
-      <div class="pillar">
-        <div class="pillar-num">III</div>
-        <h3>Neurodegeneration — AD &amp; Beyond</h3>
-        <p>Alzheimer's disease is characterized by neuroinflammation, amyloid-β aggregation, and tau hyperphosphorylation — processes modulated by peripheral immune inputs. Understanding which microbial metabolites amplify these cascades opens doors to microbiome-targeted interventions, from rationally designed probiotics to metabolite supplementation therapies.</p>
-      </div>
-    </div>
+<!-- ============ EDUCATION ============ -->
+<section class="section edu" id="education">
+  <div class="section-head reveal">
+    <p class="mono kicker">05 · Education</p>
+    <h2>Academic background</h2>
+  </div>
+  <div class="edu-grid">
+    <div class="edu-card reveal"><span class="mono">2025 – present</span><h4>PhD, Neuroscience Doctoral Program</h4><p>Medical College of Wisconsin, Milwaukee, USA</p></div>
+    <div class="edu-card reveal"><span class="mono">2019 – 2021</span><h4>M.Sc., Zoology</h4><p>Chaudhary Charan Singh University, Uttar Pradesh, India · Grade 7.72</p></div>
+    <div class="edu-card reveal"><span class="mono">2016 – 2019</span><h4>B.Sc., Life Sciences</h4><p>Sri Aurobindo College, University of Delhi · Grade 8.10</p></div>
   </div>
 </section>
 
-<!-- ═══════════ LAB GALLERY ═══════════ -->
-<section class="section-alt" id="gallery">
-  <div class="section-inner fade-in">
-    <div class="section-label">In the Lab</div>
-    <h2 class="section-title">Research in Action</h2>
-    <div class="gallery-grid">
-      <div class="gallery-item wide" onclick="openLightbox(this)">
-        <img src="images/fluorescence-1.jpg" alt="GFP fluorescence microscopy — cells on nanofiber scaffold" loading="lazy">
-        <div class="gallery-caption">
-          <h4>Fluorescence Microscopy</h4>
-          <p>GFP-labeled cells on nanofiber scaffold — cell viability assay</p>
-        </div>
-      </div>
-      <div class="gallery-item" onclick="openLightbox(this)">
-        <img src="images/fluorescence-2.jpg" alt="GFP fluorescence microscopy — cell proliferation" loading="lazy">
-        <div class="gallery-caption">
-          <h4>Cell Proliferation</h4>
-          <p>Fluorescent live-cell imaging on bioengineered membrane</p>
-        </div>
-      </div>
-      <div class="gallery-item" onclick="openLightbox(this)">
-        <img src="images/phase-contrast.jpg" alt="Phase contrast microscopy — mesenchymal stem cells" loading="lazy">
-        <div class="gallery-caption">
-          <h4>Phase Contrast</h4>
-          <p>Mesenchymal stem cell culture — morphology assessment</p>
-        </div>
-      </div>
-      <div class="gallery-item" onclick="openLightbox(this)">
-        <img src="images/organ-dissection.jpg" alt="Murine organ dissection — kidney, brain, heart, liver, spleen" loading="lazy">
-        <div class="gallery-caption">
-          <h4>Tissue Collection</h4>
-          <p>Murine organ harvest — kidney, brain, heart, liver, spleen</p>
-        </div>
-      </div>
-      <div class="gallery-item" onclick="openLightbox(this)">
-        <img src="images/mouse-handling.jpg" alt="Mouse handling and restraint technique" loading="lazy">
-        <div class="gallery-caption">
-          <h4>Animal Handling</h4>
-          <p>Murine model handling — in vivo experimental procedures</p>
-        </div>
-      </div>
-    </div>
+<!-- ============ IN THE LAB ============ -->
+<section class="section lab" id="lab">
+  <div class="section-head reveal">
+    <p class="mono kicker">06 · In the lab</p>
+    <h2>Research in pictures</h2>
+  </div>
+  <div class="lab-strip">
+    <figure class="ph reveal"><img src="{{ '/assets/img/lab/fluorescent-colonies.jpg' | relative_url }}" alt="Fluorescent bacterial colonies on agar plates under blue light" loading="lazy"><figcaption>Fluorescent reporter colonies under blue light</figcaption></figure>
+    <figure class="ph reveal"><img src="{{ '/assets/img/lab/fluorescence-1.jpg' | relative_url }}" alt="GFP-labelled cells on a nanofiber scaffold" loading="lazy"><figcaption>GFP-labelled cells on a nanofiber scaffold</figcaption></figure>
+    <figure class="ph reveal"><img src="{{ '/assets/img/lab/fungal-plate.jpg' | relative_url }}" alt="Two dark fungal colonies growing on an agar plate" loading="lazy"><figcaption>Fungal colonies on agar</figcaption></figure>
+    <figure class="ph reveal"><img src="{{ '/assets/img/lab/phase-contrast.jpg' | relative_url }}" alt="Phase contrast image of mesenchymal stem cells" loading="lazy"><figcaption>Mesenchymal stem cells, phase contrast</figcaption></figure>
+    <figure class="ph reveal"><img src="{{ '/assets/img/lab/fluorescence-2.jpg' | relative_url }}" alt="Fluorescent live-cell imaging on a bioengineered membrane" loading="lazy"><figcaption>Live-cell imaging on a bioengineered membrane</figcaption></figure>
+    <figure class="ph reveal"><img src="{{ '/assets/img/lab/organ-dissection.jpg' | relative_url }}" alt="Mouse organs labelled kidney, heart, brain, liver and spleen in a dish" loading="lazy"><figcaption>Organ harvest: kidney, heart, brain, liver, spleen</figcaption></figure>
+    <figure class="ph reveal"><img src="{{ '/assets/img/lab/mcw-building.jpg' | relative_url }}" alt="Medical College of Wisconsin research building against a blue sky" loading="lazy"><figcaption>Medical College of Wisconsin, Milwaukee</figcaption></figure>
   </div>
 </section>
 
-<!-- Lightbox overlay -->
-<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
-  <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
-  <img id="lightbox-img" src="" alt="">
-  <div class="lightbox-caption">
-    <h4 id="lightbox-title"></h4>
-    <p id="lightbox-desc"></p>
+<!-- ============ PHOTOGRAPHY ============ -->
+<section class="section lens" id="lens">
+  <div class="section-head reveal">
+    <p class="mono kicker">07 · Through my lens</p>
+    <h2>Wildlife photography</h2>
+    <p class="muted">The same habit of watching closely, pointed outdoors. Click any photo to enlarge.</p>
   </div>
-</div>
-
-<!-- ═══════════ EXPERIENCE ═══════════ -->
-<section class="section-alt" id="experience">
-  <div class="section-inner fade-in">
-    <div class="section-label">03 — Research Experience</div>
-    <h2 class="section-title">Academic Research Timeline</h2>
-    <div class="timeline">
-
-      <div class="timeline-item">
-        <div class="timeline-date">Currently Pursuing</div>
-        <div class="timeline-title">PhD Candidate (PI: Dr. John Kirby)</div>
-        <div class="timeline-org">Dept. of Microbiology &amp; Immunology · Medical College of Wisconsin, Milwaukee, WI</div>
-        <div class="timeline-desc">Investigating how bacterial secondary metabolites influence neurodegenerative disease pathogenesis through the gut–brain axis. Focus on host–microbe interactions and their role in modulating neurological health, particularly Alzheimer's disease.</div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-date">April 2024 – May 2025</div>
-        <div class="timeline-title">Senior Research Fellow (PI: Dr. Susmita Chaudhuri)</div>
-        <div class="timeline-org">Translational Health Science and Technology Institute, Faridabad, India</div>
-        <div class="timeline-desc">Identified potential targets for monoclonal antibody generation against MDR &amp; XDR <em>Klebsiella pneumoniae</em>, involving bacterial membrane protein extraction, antibody production through hybridoma technology, cell line maintenance, and in vivo testing.</div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-date">May 2022 – March 2024</div>
-        <div class="timeline-title">Junior Research Fellow (PI: Dr. Santosh Mathapati)</div>
-        <div class="timeline-org">Translational Health Science and Technology Institute, Faridabad, India</div>
-        <div class="timeline-desc">Extracted and processed amniotic membranes from human placenta for non-immunogenic soft tissue grafts. Quantified protein content, lyophilized membranes, and tested biocompatibility, regeneration potential, and wound healing capabilities.</div>
-      </div>
-
-      <div class="timeline-item">
-        <div class="timeline-date">July 2021 – March 2022</div>
-        <div class="timeline-title">Research Trainee (PI: Dr. Sarika Gupta)</div>
-        <div class="timeline-org">National Institute of Immunology, New Delhi, India</div>
-        <div class="timeline-desc">Elucidated the therapeutic mechanism of Triphala formulation in treating Alzheimer's disease in 5XFAD mice by altering gut microbiota. Maintained animal models, conducted biomarker analysis, assessed inflammation through ELISA, and performed behavioural tests.</div>
-      </div>
-
-    </div>
+  <div class="masonry">
+    {% assign shots = "kingfisher|White-throated kingfisher,painted-grasshopper|Painted grasshopper,openbill-storks|Asian openbill storks,dragonfly|Dragonfly,macaque|Rhesus macaque,snail-spiral|Land snail,barbet|Coppersmith barbet,palm-squirrel|Indian palm squirrel,caterpillar|Caterpillar on a leaf,squirrel-feeding|Palm squirrel feeding,cocoon|Silk cocoon,snail-road|Snail at night,inchworm|Inchworm" | split: "," %}
+    {% for s in shots %}{% assign p = s | split: "|" %}
+    <figure class="shot reveal"><img src="{{ '/assets/img/gallery/' | append: p[0] | append: '.jpg' | relative_url }}" alt="{{ p[1] }}" loading="lazy"><figcaption>{{ p[1] }}</figcaption></figure>
+    {% endfor %}
   </div>
 </section>
 
-<!-- ═══════════ PUBLICATIONS ═══════════ -->
-<section id="publications">
-  <div class="section-inner fade-in">
-    <div class="section-label">04 — Publications</div>
-    <h2 class="section-title">Peer-Reviewed Work</h2>
-    <div class="pub-list">
-
-      <div class="pub-item">
-        <div class="pub-num">1</div>
-        <div class="pub-content">
-          <h4>Gut Microbiome Rewiring via Fecal Transplants: Uncovering Therapeutic Avenues in Alzheimer's Disease Models</h4>
-          <div class="pub-journal">Upadhyay, P., Kumar, S., <strong>Tyagi, A.</strong> et al. (2025). BMC Neuroscience, 26, 39.</div>
-          <a href="https://doi.org/10.1186/s12868-025-00953-9" target="_blank" rel="noopener">DOI →</a>
-        </div>
-      </div>
-
-      <div class="pub-item">
-        <div class="pub-num">2</div>
-        <div class="pub-content">
-          <h4>Biocompatible Human Placental Extracellular Matrix Derived Hydrogels</h4>
-          <div class="pub-journal">Gujjar, S., <strong>Tyagi, A.</strong>, Sainger, S., et al. (2024). Advanced Biology, 8(1), 2300349.</div>
-          <a href="https://doi.org/10.1002/adbi.202300349" target="_blank" rel="noopener">DOI →</a>
-        </div>
-      </div>
-
-      <div class="pub-item">
-        <div class="pub-num">3</div>
-        <div class="pub-content">
-          <h4>Bidirectional Effect of Triphala on Modulating Gut–Brain Axis to Improve Cognition in the Murine Model of Alzheimer's Disease</h4>
-          <div class="pub-journal">Upadhyay, P., <strong>Tyagi, A.</strong>, Agrawal, S., et al. (2023). Molecular Nutrition &amp; Food Research, 2300104.</div>
-          <a href="https://doi.org/10.1002/mnfr.202300104" target="_blank" rel="noopener">DOI →</a>
-        </div>
-      </div>
-
-      <div class="pub-item">
-        <div class="pub-num">4</div>
-        <div class="pub-content">
-          <h4>First Ministry–Academia Collaborative Report on Causes and Remedies of Human–Animal Conflict at Hastinapur Wildlife Sanctuary</h4>
-          <div class="pub-journal">Mishra, P., Chaudhary, A., <strong>Tyagi, A. R.</strong>, et al. (2022). International Journal of Ecology, 2022(1), 3543650.</div>
-          <a href="https://doi.org/10.1155/2022/3543650" target="_blank" rel="noopener">DOI →</a>
-        </div>
-      </div>
-
-    </div>
+<!-- ============ BLOG PREVIEW ============ -->
+<section class="section blogprev" id="blog">
+  <div class="section-head reveal">
+    <p class="mono kicker">08 · Notebook</p>
+    <h2>Science notes &amp; protocols</h2>
   </div>
+  <div class="post-grid">
+    {% for post in site.posts limit: 3 %}
+    <a class="post-card reveal" href="{{ post.url | relative_url }}">
+      <span class="mono">{{ post.date | date: '%b %-d, %Y' }}{% if post.category %} · {{ post.category }}{% endif %}</span>
+      <h4>{{ post.title }}</h4>
+      <p>{{ post.summary | default: post.excerpt | strip_html | truncate: 140 }}</p>
+    </a>
+    {% else %}
+    <p class="muted">Posts coming soon.</p>
+    {% endfor %}
+  </div>
+  <p class="center"><a class="btn btn-ghost" href="{{ '/blog/' | relative_url }}">All posts →</a></p>
 </section>
 
-<!-- ═══════════ SKILLS ═══════════ -->
-<section class="section-alt" id="skills">
-  <div class="section-inner fade-in">
-    <div class="section-label">05 — Technical Skills</div>
-    <h2 class="section-title">Expertise &amp; Capabilities</h2>
-    <div class="skills-grid">
-      <div class="skill-group">
-        <h4>Molecular Biology</h4>
-        <p>DNA/RNA/Protein Isolation, PCR, RT-qPCR, SDS-PAGE, Western Blotting, ELISA, CRISPR-Cas9, Plasmid Cloning</p>
-      </div>
-      <div class="skill-group">
-        <h4>Cell Biology</h4>
-        <p>2D/3D Cell Culture (HepG2, iPSCs, hMSCs, 3T3-NIH), Organoid Culture, Immunofluorescence, Confocal Imaging, Flow Cytometry, TEER Assays</p>
-      </div>
-      <div class="skill-group">
-        <h4>Immunology</h4>
-        <p>Microglial Activation Assays (M1/M2), T Cell Isolation, Cytokine Profiling (Luminex), Multiplex Assays, Complement Pathway Assays</p>
-      </div>
-      <div class="skill-group">
-        <h4>Animal Models</h4>
-        <p>C57BL/6, 5xFAD, APP/PS1 — Genotyping, Gavage, IP/IV Injection, FMT, Morris Water Maze, Y Maze, Rotarod, Open Field, Novel Object Recognition</p>
-      </div>
-      <div class="skill-group">
-        <h4>Microbiome &amp; Metabolomics</h4>
-        <p>16S rRNA Amplicon Sequencing, Shotgun Metagenomics, SCFA/Bile Acid Quantification (GC-MS, LC-MS/MS), Anaerobic Microbiology</p>
-      </div>
-      <div class="skill-group">
-        <h4>Bioinformatics &amp; Software</h4>
-        <p>R (phyloseq, vegan, DESeq2, ANCOMBC2, MaAsLin2, ggplot2), Python (basic), QIIME2, GraphPad Prism, ImageJ, SLURM</p>
-      </div>
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact">
+  <div class="contact-grid">
+    <div class="reveal">
+      <p class="mono kicker">09 · Connect</p>
+      <h2>Let's talk science</h2>
+      <p>I'm happy to hear from researchers, clinicians and students working on the microbiome, bile acids or neurodegeneration, or anyone with a question about a protocol on this site.</p>
+      <ul class="links">
+        <li><a href="mailto:atyagi@mcw.edu">atyagi@mcw.edu</a></li>
+        <li><a href="mailto:Iamanuragtyagi18@gmail.com">Iamanuragtyagi18@gmail.com</a></li>
+        <li><a href="https://orcid.org/0000-0003-3367-9913" target="_blank" rel="noopener">ORCID</a> · <a href="https://scholar.google.com/citations?user=OLkB9EwAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://www.researchgate.net/profile/Anurag-Tyagi-7" target="_blank" rel="noopener">ResearchGate</a> · <a href="https://www.linkedin.com/in/iamanuragtyagi" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
     </div>
+    <form class="contact-form reveal" id="contact-form" data-to="atyagi@mcw.edu">
+      <label>Your name<input name="name" required autocomplete="name"></label>
+      <label>Subject<input name="subject" required></label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn btn-primary" type="submit">Open in my email app</button>
+      <p class="mono small muted">This opens your own email app with the message filled in. Nothing is stored on this site.</p>
+    </form>
   </div>
 </section>
-
-<!-- ═══════════ EDUCATION ═══════════ -->
-<section id="education">
-  <div class="section-inner fade-in">
-    <div class="section-label">06 — Education</div>
-    <h2 class="section-title">Academic Background</h2>
-    <div class="edu-grid">
-      <div class="edu-card">
-        <h4>PhD in Neuroscience</h4>
-        <div class="edu-inst">Medical College of Wisconsin</div>
-        <p style="font-size:0.88rem;color:var(--slate);margin:0.4rem 0;">Dept. of Microbiology &amp; Immunology</p>
-        <div class="edu-date">Currently Pursuing</div>
-      </div>
-      <div class="edu-card">
-        <h4>M.Sc. Zoology</h4>
-        <div class="edu-inst">Chaudhary Charan Singh University</div>
-        <p style="font-size:0.88rem;color:var(--slate);margin:0.4rem 0;">Uttar Pradesh, India · Grade: 7.72</p>
-        <div class="edu-date">2019 – 2021</div>
-      </div>
-      <div class="edu-card">
-        <h4>B.Sc. Life Sciences</h4>
-        <div class="edu-inst">Sri Aurobindo College, University of Delhi</div>
-        <p style="font-size:0.88rem;color:var(--slate);margin:0.4rem 0;">New Delhi, India · Grade: 8.10</p>
-        <div class="edu-date">2016 – 2019</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════ CONTACT ═══════════ -->
-<section class="section-alt" id="contact">
-  <div class="section-inner fade-in">
-    <div class="section-label">07 — Connect</div>
-    <h2 class="section-title">Let's Talk Science</h2>
-    <div class="contact-grid">
-      <div class="contact-text">
-        <p>I welcome conversations with researchers, clinicians, and industry scientists whose work intersects with the gut–brain axis, microbiome biology, neuroinflammation, or neurodegenerative disease. Whether you're interested in a potential collaboration, discussing complementary methodology, or simply exchanging ideas — please reach out.</p>
-        <p>I am also happy to connect with students or early-career researchers interested in this area of science.</p>
-      </div>
-      <div class="contact-links">
-        <a class="contact-link" href="mailto:Iamanuragtyagi18@gmail.com">
-          <div class="cl-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 4 10 8 10-8"/></svg>
-          </div>
-          <div>
-            <div class="cl-label">Email</div>
-            <div class="cl-value">Iamanuragtyagi18@gmail.com</div>
-          </div>
-        </a>
-        <a class="contact-link" href="https://www.linkedin.com/in/iamanuragtyagi" target="_blank" rel="noopener">
-          <div class="cl-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          </div>
-          <div>
-            <div class="cl-label">LinkedIn</div>
-            <div class="cl-value">iamanuragtyagi</div>
-          </div>
-        </a>
-        <a class="contact-link" href="https://scholar.google.com/citations?user=OLkB9EwAAAAJ&hl=en" target="_blank" rel="noopener">
-          <div class="cl-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 100 14 7 7 0 000-14z"/></svg>
-          </div>
-          <div>
-            <div class="cl-label">Google Scholar</div>
-            <div class="cl-value">Publication Record</div>
-          </div>
-        </a>
-        <a class="contact-link" href="https://orcid.org/0000-0003-3367-9913" target="_blank" rel="noopener">
-          <div class="cl-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378a.855.855 0 110 1.71.855.855 0 010-1.71zm-.783 3.071h1.565v10.56H6.586V7.449zm3.938 0h4.227c3.669 0 5.252 2.478 5.252 5.28 0 2.802-1.583 5.28-5.252 5.28h-4.227V7.449zm1.565 1.33v7.9h2.662c2.87 0 3.687-2.116 3.687-3.95 0-1.834-.817-3.95-3.687-3.95h-2.662z"/></svg>
-          </div>
-          <div>
-            <div class="cl-label">ORCID</div>
-            <div class="cl-value">0000-0003-3367-9913</div>
-          </div>
-        </a>
-        <a class="contact-link" href="https://www.researchgate.net/profile/Anurag-Tyagi-7" target="_blank" rel="noopener">
-          <div class="cl-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.586 0c-2.34 0-4.234 1.895-4.234 4.234s1.895 4.234 4.234 4.234S23.82 6.574 23.82 4.234 21.926 0 19.586 0zM3.516 7.59c0-.942.418-1.465 1.152-1.465.63 0 1.048.418 1.152 1.152h2.09c-.21-1.78-1.465-2.932-3.242-2.932C2.574 4.345.9 5.916.9 8.428v3.66c0 2.512 1.674 4.083 3.768 4.083 1.777 0 3.032-1.152 3.242-2.932h-2.09c-.104.734-.522 1.152-1.152 1.152-.734 0-1.152-.523-1.152-1.465V7.59zm8.594-3.245c-2.094 0-3.768 1.57-3.768 4.083v3.66c0 2.512 1.674 4.083 3.768 4.083s3.768-1.57 3.768-4.083v-3.66c0-2.512-1.674-4.083-3.768-4.083zm1.152 7.743c0 .942-.418 1.465-1.152 1.465s-1.152-.523-1.152-1.465V8.428c0-.942.418-1.465 1.152-1.465s1.152.523 1.152 1.465v3.66z"/></svg>
-          </div>
-          <div>
-            <div class="cl-label">ResearchGate</div>
-            <div class="cl-value">Anurag-Tyagi-7</div>
-          </div>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════ FOOTER ═══════════ -->
-<footer>
-  <p>&copy; 2026 Anurag Tyagi · PhD Candidate, Medical College of Wisconsin · Built with purpose</p>
-</footer>
-
-<script>
-  // Nav scroll effect
-  const nav = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 40);
-  });
-
-  // Close mobile menu on link click
-  document.querySelectorAll('.nav-links a').forEach(a => {
-    a.addEventListener('click', () => {
-      document.getElementById('navLinks').classList.remove('open');
-    });
-  });
-
-  // Lightbox
-  function openLightbox(el) {
-    const img = el.querySelector('img');
-    const cap = el.querySelector('.gallery-caption');
-    document.getElementById('lightbox-img').src = img.src;
-    document.getElementById('lightbox-title').textContent = cap ? cap.querySelector('h4').textContent : '';
-    document.getElementById('lightbox-desc').textContent = cap ? cap.querySelector('p').textContent : '';
-    document.getElementById('lightbox').classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeLightbox(e) {
-    if (e.target === document.getElementById('lightbox') || e.target.classList.contains('lightbox-close')) {
-      document.getElementById('lightbox').classList.remove('active');
-      document.body.style.overflow = '';
-    }
-  }
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') { document.getElementById('lightbox').classList.remove('active'); document.body.style.overflow = ''; }
-  });
-
-  // Fade-in on scroll
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); }
-    });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-</script>
-</body>
-</html>

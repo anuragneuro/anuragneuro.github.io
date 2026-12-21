@@ -1,0 +1,22 @@
+---
+layout: default
+title: Blog
+body_class: page-blog
+description: Science notes and lab protocols by Anurag Tyagi.
+---
+<main class="blog-wrap">
+  <p class="mono kicker">Notebook</p>
+  <h1 style="font-size:clamp(2.4rem,6vw,4rem)">Science notes &amp; protocols</h1>
+  <p class="muted" style="max-width:640px">Plain-language explainers on the microbiome, bile acids and neurodegeneration, plus bench protocols I've used and refined. Questions about any protocol? <a href="{{ '/#contact' | relative_url }}">Get in touch</a>.</p>
+  <div class="post-grid" style="margin-top:40px">
+    {% for post in site.posts %}
+    <a class="post-card" href="{{ post.url | relative_url }}">
+      <span class="mono">{{ post.date | date: '%b %-d, %Y' }}{% if post.category %} · {{ post.category }}{% endif %}</span>
+      <h4>{{ post.title }}</h4>
+      <p>{{ post.summary | default: post.excerpt | strip_html | truncate: 160 }}</p>
+    </a>
+    {% else %}
+    <p class="muted">Posts coming soon.</p>
+    {% endfor %}
+  </div>
+</main>
