@@ -11,16 +11,21 @@ Personal research website of Anurag Tyagi, built with Jekyll (which GitHub Pages
 | Hero animation, project animation player, lightbox | `assets/js/site.js` |
 | Downloadable CV | `assets/cv/Anurag_Tyagi_CV.pdf` |
 | Photos | `assets/img/lab/`, `assets/img/gallery/` |
-| Blog posts | `_posts/` |
-| Protocol post template | `_drafts/protocol-template.md` |
+| Blog posts | `_posts/blog/` (listed at /blog/) |
+| Protocols | `_posts/protocols/` (listed at /protocols/) |
+| Online editor settings | `.pages.yml` (Pages CMS) |
+| Images uploaded through the editor | `assets/img/uploads/` |
 
-## Writing a blog post (from the GitHub website)
+## Writing a blog post or protocol (no code)
 
-1. Open the `_posts` folder and click **Add file → Create new file**.
-2. Name it `YYYY-MM-DD-short-title.md`.
-3. Paste the contents of `_drafts/protocol-template.md`, fill it in, and commit.
+1. Go to https://app.pagescms.org and sign in with GitHub.
+2. Open `anuragneuro.github.io`. You'll see **Blog posts** and **Protocols** in the sidebar.
+3. Click **Add an entry** (or open one of the starter outlines), write, and save.
+4. Posts stay hidden until **Published** is switched on. Once you save with it on, the site updates in about a minute.
 
-The site rebuilds in about a minute.
+Blog categories: Science, Project, Methods, Paper notes, Notes. Readers can filter by category on /blog/.
+
+You can also add a file directly on GitHub: put it in `_posts/blog/` or `_posts/protocols/`, named `YYYY-MM-DD-short-title.md`, and copy the front matter from an existing post.
 
 ## Updating the CV
 

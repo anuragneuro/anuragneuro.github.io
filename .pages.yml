@@ -1,0 +1,86 @@
+# Settings for the Pages CMS editor (https://app.pagescms.org).
+# Sign in there with GitHub and open this repository to write posts without touching code.
+media:
+  input: assets/img/uploads
+  output: /assets/img/uploads
+
+content:
+  - name: blog
+    label: Blog posts
+    type: collection
+    path: _posts/blog
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, category, date, published]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: date
+        label: Date
+        type: date
+        options: { format: yyyy-MM-dd }
+      - name: category
+        label: Category
+        type: select
+        default: Science
+        options: { values: [Science, Project, Methods, Paper notes, Notes] }
+      - name: summary
+        label: One-line summary
+        type: text
+        description: Shown on the blog card and under the title.
+      - name: published
+        label: Published
+        type: boolean
+        default: false
+        description: Leave off while drafting. Switch on and save to put it on the website.
+      - { name: body, label: Post, type: rich-text }
+
+  - name: protocols
+    label: Protocols
+    type: collection
+    path: _posts/protocols
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, published]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Protocol name, type: string, required: true }
+      - name: date
+        label: Date
+        type: date
+        options: { format: yyyy-MM-dd }
+      - name: summary
+        label: One-line summary
+        type: text
+        description: What the protocol does and when you would use it.
+      - { name: time_needed, label: Time needed, type: string, description: "e.g. 2 h hands-on + overnight" }
+      - { name: based_on, label: Based on, type: string, description: Original paper, kit manual or lab SOP. }
+      - name: published
+        label: Published
+        type: boolean
+        default: false
+        description: Before switching on, check the method isn't unpublished lab work your PI hasn't cleared.
+      - name: body
+        label: Protocol
+        type: rich-text
+        default: |
+          **Purpose:** what question this answers.
+
+          ## Materials
+
+          | Reagent / equipment | Details |
+          |---|---|
+          | Example buffer | 50 mM Tris-HCl, pH 7.4 |
+
+          ## Steps
+
+          1. First step.
+          2. Second step.
+
+          ## Tips and troubleshooting
+
+          - What usually goes wrong and how to fix it.
+
+          ## Safety
+
+          - Hazards and the protection required.

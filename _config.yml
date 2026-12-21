@@ -7,3 +7,8 @@ kramdown:
 permalink: /blog/:year/:month/:title/
 exclude:
   - README.md
+defaults:
+  - scope: { path: "_posts/blog", type: posts }
+    values: { layout: post, section: blog }
+  - scope: { path: "_posts/protocols", type: posts }
+    values: { layout: post, section: protocols, category: Protocol, permalink: "/protocols/:year/:title/" }

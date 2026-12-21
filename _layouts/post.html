@@ -3,12 +3,17 @@ layout: default
 body_class: page-post
 ---
 <main class="post-wrap">
-  <a class="back mono" href="{{ '/blog/' | relative_url }}">← All posts</a>
+  {% if page.section == 'protocols' %}<a class="back mono" href="{{ '/protocols/' | relative_url }}">← All protocols</a>{% else %}<a class="back mono" href="{{ '/blog/' | relative_url }}">← All posts</a>{% endif %}
   <article class="post">
     <p class="mono kicker">{{ page.date | date: '%B %-d, %Y' }}{% if page.category %} · {{ page.category }}{% endif %}</p>
     <h1>{{ page.title }}</h1>
     {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
+    {% if page.time_needed or page.based_on %}<dl class="proto-meta">
+      {% if page.time_needed %}<div><dt class="mono">Time needed</dt><dd>{{ page.time_needed }}</dd></div>{% endif %}
+      {% if page.based_on %}<div><dt class="mono">Based on</dt><dd>{{ page.based_on }}</dd></div>{% endif %}
+    </dl>{% endif %}
     <div class="prose">{{ content }}</div>
+    {% if page.section == 'protocols' %}<p class="proto-safety muted">Shared for learning and discussion. Follow your own institution's biosafety, animal-use and chemical-safety rules, and check reagents and concentrations against the original source before use.</p>{% endif %}
     <div class="cite-note">
       <h4>Cite this post</h4>
       <p>Tyagi, A. ({{ page.date | date: '%Y' }}). {{ page.title }}. {{ site.url }}{{ page.url }}</p>

@@ -1,0 +1,27 @@
+---
+layout: default
+title: Protocols
+body_class: page-blog
+description: Bench protocols used and refined by Anurag Tyagi, written so someone else can repeat them.
+---
+{% assign posts = site.posts | where_exp: "p", "p.section == 'protocols'" %}
+<main class="blog-wrap">
+  <p class="mono kicker">Protocols</p>
+  <h1 style="font-size:clamp(2.4rem,6vw,4rem)">Bench protocols</h1>
+  <p class="muted" style="max-width:640px">Methods I've used and refined at the bench, with the details a methods section usually leaves out: timings, tricky steps, and what went wrong the first time. For explainers and project notes, see the <a href="{{ '/blog/' | relative_url }}">Blog</a>.</p>
+  <div class="cite-note" style="max-width:640px">
+    <h4>Using my protocols</h4>
+    <p>If you use a protocol from this site, please cite or acknowledge it in any way you can, for example: <em>Tyagi, A. (year). Title of the protocol. anuragneuro.github.io</em>. Questions are welcome through any channel on the <a href="{{ '/#contact' | relative_url }}">contact section</a>; <a href="https://www.linkedin.com/in/iamanuragtyagi" target="_blank" rel="noopener">LinkedIn</a> is preferred.</p>
+  </div>
+  <div class="post-grid" style="margin-top:40px">
+    {% for post in posts %}
+    <a class="post-card" href="{{ post.url | relative_url }}">
+      <span class="mono">{{ post.date | date: '%b %-d, %Y' }}{% if post.time_needed %} · {{ post.time_needed }}{% endif %}</span>
+      <h4>{{ post.title }}</h4>
+      <p>{{ post.summary | default: post.excerpt | strip_html | truncate: 160 }}</p>
+    </a>
+    {% else %}
+    <p class="muted">The first protocols are being written up. Check back soon, or <a href="{{ '/#contact' | relative_url }}">ask me</a> about a method.</p>
+    {% endfor %}
+  </div>
+</main>

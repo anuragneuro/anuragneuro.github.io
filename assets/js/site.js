@@ -244,3 +244,14 @@
   hero.addEventListener("pointermove", function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
   hero.addEventListener("pointerleave", function () { mouse.x = mouse.y = -999; });
 })();
+
+/* ---------- blog category filter ---------- */
+document.querySelectorAll(".chips").forEach((bar) => {
+  const cards = document.querySelectorAll(bar.dataset.filter + " .post-card");
+  bar.addEventListener("click", (e) => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    bar.querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c === b));
+    cards.forEach((card) => { card.style.display = !b.dataset.cat || card.dataset.cat === b.dataset.cat ? "" : "none"; });
+  });
+});
