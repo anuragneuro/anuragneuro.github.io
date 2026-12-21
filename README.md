@@ -1,4 +1,4 @@
-# anuragtyagimcw-cloud.github.io
+# anuragneuro.github.io
 
 Personal research website of Anurag Tyagi, built with Jekyll (which GitHub Pages runs automatically) plus plain HTML, CSS and JavaScript. No external JavaScript libraries.
 
