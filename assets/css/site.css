@@ -348,3 +348,9 @@ p{margin:0 0 1em}
 .b3-gauges i{display:block;height:100%;border-radius:3px;width:50%}
 .b3-gauges p{margin:2px 0 0;font-size:.66rem;color:var(--muted);font-style:italic}
 @media (max-width:640px){.b3-gauges{width:160px;padding:8px 10px 4px;left:8px;top:8px}.b3-gauges .g{margin-bottom:5px}}
+
+/* ===== Citation note ===== */
+.cite-note{border-left:3px solid var(--amber);background:var(--panel);border-radius:0 12px 12px 0;padding:14px 18px;margin:22px 0}
+.cite-note h4{margin:0 0 6px;color:var(--amber);font-size:1rem}
+.cite-note p{margin:0 0 6px;font-size:.93rem}
+.links .btn{margin-bottom:6px}
