@@ -13,6 +13,7 @@ Personal research website of Anurag Tyagi, built with Jekyll (which GitHub Pages
 | Photos | `assets/img/lab/`, `assets/img/gallery/` |
 | Blog posts | `_posts/blog/` (listed at /blog/) |
 | Protocols | `_posts/protocols/` (listed at /protocols/) |
+| Paper of the month | `_posts/papers/` (listed at /papers/) |
 | Online editor settings | `.pages.yml` (Pages CMS) |
 | Images uploaded through the editor | `assets/img/uploads/` |
 

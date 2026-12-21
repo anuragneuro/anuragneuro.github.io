@@ -12,3 +12,5 @@ defaults:
     values: { layout: post, section: blog }
   - scope: { path: "_posts/protocols", type: posts }
     values: { layout: post, section: protocols, category: Protocol, permalink: "/protocols/:year/:title/" }
+  - scope: { path: "_posts/papers", type: posts }
+    values: { layout: post, section: papers, category: Paper of the month, permalink: "/papers/:year/:month/:title/" }

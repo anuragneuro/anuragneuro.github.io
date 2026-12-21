@@ -364,3 +364,8 @@ p{margin:0 0 1em}
 .proto-meta dt{font-size:.72rem;color:var(--amber);text-transform:uppercase;letter-spacing:.08em}
 .proto-meta dd{margin:2px 0 0}
 .proto-safety{border-left:3px solid var(--amber);padding:6px 14px;margin-top:36px;font-size:.92rem}
+.paper-box{margin:8px 0 28px;padding:18px 20px;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:var(--r);background:var(--panel)}
+.paper-box p{margin:0 0 6px}
+.paper-title{font-weight:600;font-size:1.05rem}
+.paper-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px!important}
+.paper-tag{font-size:.75rem;color:var(--amber);border:1px solid var(--line);border-radius:999px;padding:5px 12px}

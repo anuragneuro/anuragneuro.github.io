@@ -84,3 +84,49 @@ content:
           ## Safety
 
           - Hazards and the protection required.
+
+  - name: papers
+    label: Paper of the month
+    type: collection
+    path: _posts/papers
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, why, published]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Headline for your overview, type: string, required: true, description: "e.g. Gut bacteria reshape bile acids in early Alzheimer's" }
+      - name: date
+        label: Month
+        type: date
+        options: { format: yyyy-MM-dd }
+      - { name: paper_title, label: Paper title, type: string }
+      - { name: paper_authors, label: Authors, type: string, description: "e.g. Smith J, et al." }
+      - { name: paper_journal, label: Journal, type: string }
+      - { name: paper_year, label: Year, type: string }
+      - { name: paper_link, label: Paper link, type: string, description: "DOI or PubMed link, e.g. https://doi.org/10.xxxx" }
+      - name: why
+        label: Why this paper
+        type: select
+        default: Read
+        options: { values: [Read, Presented at journal club, Found interesting, Cited in my work] }
+      - name: summary
+        label: One-line takeaway
+        type: text
+      - name: published
+        label: Published
+        type: boolean
+        default: false
+        description: Leave off while drafting. Switch on and save to put it on the website.
+      - name: body
+        label: Overview
+        type: rich-text
+        default: |
+          ## The question
+
+          ## What they did
+
+          ## What they found
+
+          ## My take: strengths and limitations
+
+          ## Why it matters for my work

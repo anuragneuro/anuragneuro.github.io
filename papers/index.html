@@ -1,0 +1,24 @@
+---
+layout: default
+title: Paper of the month
+body_class: page-blog
+description: Overviews of papers Anurag Tyagi has read, presented or found interesting, with links to the originals.
+---
+{% assign posts = site.posts | where_exp: "p", "p.section == 'papers'" %}
+<main class="blog-wrap">
+  <p class="mono kicker">Paper of the month</p>
+  <h1 style="font-size:clamp(2.4rem,6vw,4rem)">Papers worth reading</h1>
+  <p class="muted" style="max-width:640px">Each month, one paper I read, presented at journal club, or simply found interesting: what it asked, what it found, and what I think it leaves open. Every overview links to the original paper.</p>
+  <div class="post-grid" style="margin-top:40px">
+    {% for post in posts %}
+    <a class="post-card" href="{{ post.url | relative_url }}">
+      <span class="mono">{{ post.date | date: '%B %Y' }}{% if post.why %} · {{ post.why }}{% endif %}</span>
+      <h4>{{ post.title }}</h4>
+      {% if post.paper_journal %}<p class="mono" style="font-size:.78rem;color:var(--muted);margin:0 0 8px">{{ post.paper_journal }}{% if post.paper_year %}, {{ post.paper_year }}{% endif %}</p>{% endif %}
+      <p>{{ post.summary | default: post.excerpt | strip_html | truncate: 160 }}</p>
+    </a>
+    {% else %}
+    <p class="muted">The first paper overview is on its way.</p>
+    {% endfor %}
+  </div>
+</main>
