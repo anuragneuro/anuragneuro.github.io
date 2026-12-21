@@ -13,9 +13,10 @@ body_class: page-home
   <div class="hero-inner">
     <p class="mono kicker">PhD student · Neuroscience Doctoral Program · Medical College of Wisconsin</p>
     <h1 class="hero-title">Anurag<br><span class="glow">Tyagi</span></h1>
-    <p class="hero-sub">I study how bile acids, reshaped by the gut microbiome, may shape the course of <strong>Alzheimer's disease</strong>, in mouse models and in human stool sequencing data.</p>
+    <p class="hero-welcome">Welcome, everyone.</p>
+    <p class="hero-sub">I study how <strong>gut microbiome dysbiosis</strong> may lead to <strong>bile acid dysregulation</strong>, and whether those changes drive neurovascular damage, neuroinflammation and, ultimately, neurodegeneration, possibly contributing to the earliest stages of <strong>Alzheimer's disease</strong>.</p>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="#journey">Explore my research ↓</a>
+      <a class="btn btn-primary" href="#model">See the hypothesis in 3D ↓</a>
       <a class="btn btn-ghost" href="{{ '/assets/cv/Anurag_Tyagi_CV.pdf' | relative_url }}" download>Download CV (PDF)</a>
     </div>
   </div>
@@ -36,8 +37,8 @@ body_class: page-home
 <section class="section about" id="about">
   <div class="about-grid">
     <figure class="about-photo reveal">
-      <img src="{{ '/assets/img/lab/portrait-crop.jpg' | relative_url }}" alt="Anurag Tyagi standing at a lab bench" loading="lazy">
-      <figcaption class="mono">At the bench, THSTI Faridabad</figcaption>
+      <img src="{{ '/assets/img/lab/headshot.jpg' | relative_url }}" alt="Portrait of Anurag Tyagi" loading="lazy">
+      <figcaption class="mono">BioForward Biohealth Summit, Milwaukee, 2026</figcaption>
     </figure>
     <div class="reveal">
       <p class="mono kicker">01 · About</p>
@@ -55,11 +56,58 @@ body_class: page-home
   </div>
 </section>
 
+<!-- ============ 3D MODEL ============ -->
+<section class="section model" id="model">
+  <div class="section-head reveal">
+    <p class="mono kicker">02 · The question</p>
+    <h2>From gut to brain, in 3D</h2>
+    <p class="muted">Drag to rotate, scroll or pinch to zoom. The model steps through the chain I'm investigating. It is a schematic of a <em>hypothesis</em>, not a finished result, and not drawn to anatomical scale.</p>
+  </div>
+  <div class="b3 reveal" id="brain3d">
+    <div class="b3-stage" role="img" aria-label="Interactive 3D model of a brain above the gut, with bile acids travelling through blood vessels into the brain, activating microglia and affecting neurons"></div>
+    <div class="b3-panel">
+      <p class="b3-steptitle"></p>
+      <p class="b3-caption"></p>
+      <div class="b3-dots"></div>
+      <ul class="b3-key">
+        <li><i style="background:#9cc29a"></i>healthy microbes</li>
+        <li><i style="background:#d38b8f"></i>dysbiotic microbes / secondary bile acids</li>
+        <li><i style="background:#d6ae6a"></i>primary bile acids</li>
+        <li><i style="background:#86aecb"></i>resting microglia</li>
+        <li><i style="background:#e0b56e"></i>hippocampus</li>
+      </ul>
+    </div>
+  </div>
+  <details class="evidence reveal">
+    <summary>What is already known, and what is still open</summary>
+    <ul>
+      <li>In large Alzheimer's cohorts (ADNI), people with AD had lower serum cholic acid and higher levels of the bacterially made secondary bile acid deoxycholic acid; a higher DCA:CA ratio tracked with cognitive decline. <a href="https://doi.org/10.1016/j.jalz.2018.07.217" target="_blank" rel="noopener">MahmoudianDehkordi et al., 2019</a></li>
+      <li>Serum bile acid signatures were associated with amyloid, tau and neurodegeneration biomarkers. <a href="https://doi.org/10.1016/j.jalz.2018.08.012" target="_blank" rel="noopener">Nho et al., 2019</a></li>
+      <li>In rats, deoxycholic and chenodeoxycholic acid increased blood–brain barrier permeability by disrupting tight junctions. <a href="https://doi.org/10.1016/j.dld.2014.01.159" target="_blank" rel="noopener">Quinn et al., 2014</a></li>
+      <li><strong>Open questions:</strong> these human data are associations, so they can't show which comes first. Not all bile acids act the same way; some are studied as potentially protective. Whether bile acid changes <em>cause</em> early neurovascular injury and inflammation in AD is what my project tests, in AD mouse models and in human stool microbiome data.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- ============ LABS ============ -->
+<section class="section labs" id="labs">
+  <div class="section-head reveal">
+    <p class="mono kicker">03 · Where I've worked</p>
+    <h2>Labs &amp; places</h2>
+  </div>
+  <div class="labs-grid">
+    <figure class="lab-card reveal"><img src="{{ '/assets/img/lab/mcw-building.jpg' | relative_url }}" alt="Medical College of Wisconsin research building" loading="lazy"><figcaption><b>Medical College of Wisconsin</b><span>Milwaukee, USA · 2025 – present</span><span class="muted">Kirby Lab, PhD research</span></figcaption></figure>
+    <figure class="lab-card reveal"><img src="{{ '/assets/img/lab/biohealth-summit.jpg' | relative_url }}" alt="Anurag Tyagi at the BioForward Biohealth Summit" loading="lazy"><figcaption><b>BioForward Biohealth Summit</b><span>Baird Center, Milwaukee · Oct 2026</span><span class="muted">Representing MCW</span></figcaption></figure>
+    <figure class="lab-card reveal"><img src="{{ '/assets/img/lab/thsti-hood.jpg' | relative_url }}" alt="Anurag Tyagi in a lab coat and mask working at a biosafety cabinet" loading="lazy"><figcaption><b>THSTI</b><span>Faridabad, India · 2022 – 2024</span><span class="muted">Sterile work in the biosafety cabinet</span></figcaption></figure>
+    <figure class="lab-card reveal"><img src="{{ '/assets/img/lab/portrait-crop.jpg' | relative_url }}" alt="Anurag Tyagi standing in front of lab shelves" loading="lazy"><figcaption><b>At the bench</b><span>India · 2022</span><span class="muted">Molecular biology lab</span></figcaption></figure>
+  </div>
+</section>
+
 <!-- ============ RESEARCH JOURNEY ============ -->
 <section class="section journey" id="journey">
   <div class="section-head reveal">
-    <p class="mono kicker">02 · Research journey</p>
-    <h2>Every project, explained in four steps</h2>
+    <p class="mono kicker">04 · Research journey</p>
+    <h2>Every project, explained step by step</h2>
     <p class="muted">Each animation plays when you scroll to it. Click the numbered dots to step through at your own pace.</p>
   </div>
 
@@ -76,8 +124,8 @@ body_class: page-home
           <p>Bile acids are made in the liver to digest fat, and gut bacteria chemically rewrite them. Some of these molecules reach the blood and the brain. I'm investigating whether altered bile acid metabolism contributes to Alzheimer's pathology, using AD mouse models alongside sequencing of human stool to identify the microbiome changes involved.</p>
           <ul class="tags"><li>AD mouse models</li><li>bile acids</li><li>16S / shotgun sequencing</li><li>LC-MS/MS</li></ul>
         </div>
-        <figure class="anim" data-captions='["The liver makes primary bile acids from cholesterol and releases them into the gut.","Gut bacteria convert them into secondary bile acids, changing their chemistry.","Some bile acids are absorbed into the blood and can reach the brain.","I compare these changes in AD mice and in human stool microbiome data."]'>
-          <svg viewBox="0 0 600 300" role="img" aria-label="Animation: bile acids travel from liver to gut, are modified by bacteria, and reach the brain">
+        <figure class="anim" data-captions='["The liver makes primary bile acids from cholesterol and releases them into the gut.","Gut bacteria convert them into secondary bile acids, changing their chemistry.","Some bile acids are absorbed into the blood and can reach the brain.","Zoom in: at the blood–brain barrier, certain bile acids can loosen the junctions between vessel cells and leak into brain tissue.","Microglia become activated and inflamed, and nearby neurons are damaged. I test this chain in AD mice and in human stool microbiome data."]'>
+          <svg viewBox="0 0 600 380" role="img" aria-label="Animation: bile acids travel from liver to gut, are modified by bacteria, reach the brain, cross a leaky blood–brain barrier and activate microglia">
             <defs>
               <path id="a1p1" d="M125 105 C170 140 200 165 232 192"/>
               <path id="a1g" d="M232 200 q30 -32 60 0 t60 0 t60 0"/>
@@ -119,11 +167,22 @@ body_class: page-home
             </g>
             <g class="s4">
               <circle cx="530" cy="88" r="58" class="halo"/>
-              <text x="522" y="98" class="qmark">?</text>
-              <g transform="translate(20 220)">
-                <text x="0" y="0" class="lbl-l">mouse + human data</text>
-                <rect class="seqbar" x="0" y="10" width="14" height="40"/><rect class="seqbar b" x="18" y="22" width="14" height="28"/><rect class="seqbar c" x="36" y="4" width="14" height="46"/><rect class="seqbar" x="54" y="30" width="14" height="20"/><rect class="seqbar b" x="72" y="16" width="14" height="34"/>
-              </g>
+              <path class="zoomline" d="M490 130 L40 276 M575 120 L580 276"/>
+              <rect x="20" y="276" width="560" height="98" rx="10" class="inset"/>
+              <text x="34" y="292" class="lbl-l">zoom · neurovascular unit</text>
+              <rect x="30" y="298" width="540" height="20" rx="4" class="lumen"/>
+              <g class="endo"><rect x="30" y="318" width="64" height="8"/><rect x="98" y="318" width="64" height="8"/><rect x="166" y="318" width="64" height="8"/><rect x="234" y="318" width="64" height="8"/><rect x="302" y="318" width="64" height="8"/><rect x="370" y="318" width="64" height="8"/><rect x="438" y="318" width="64" height="8"/><rect x="506" y="318" width="64" height="8"/></g>
+              <circle r="4" class="ba-secondary"><animateMotion dur="3s" repeatCount="indefinite" path="M40 308 H560"/></circle>
+              <circle r="4" class="ba-primary"><animateMotion dur="3s" begin="1s" repeatCount="indefinite" path="M40 308 H560"/></circle>
+              <circle r="4" class="ba-secondary"><animateMotion dur="2s" repeatCount="indefinite" path="M164 308 V350"/></circle>
+              <circle r="4" class="ba-secondary"><animateMotion dur="2s" begin="1s" repeatCount="indefinite" path="M368 308 V350"/></circle>
+              <text x="470" y="292" class="tag-c">blood–brain barrier</text>
+            </g>
+            <g class="s5">
+              <g class="microglia" transform="translate(230 352)"><circle r="7"/><path d="M0 0 l-16 -8 M0 0 l15 -9 M0 0 l-14 10 M0 0 l17 8 M0 0 l2 -16"/></g>
+              <text x="262" y="358" class="lbl-l">microglia</text>
+              <g class="neuron" transform="translate(430 352)"><circle r="7"/><path d="M0 0 l-14 -10 M0 0 l-15 8 M0 0 l-4 -15 M7 0 H90"/></g>
+              <text x="430" y="372" class="lbl">neuron</text>
             </g>
           </svg>
           <figcaption><span class="step-dots"></span><span class="caption"></span></figcaption>
@@ -286,7 +345,7 @@ body_class: page-home
 <!-- ============ PUBLICATIONS ============ -->
 <section class="section pubs" id="publications">
   <div class="section-head reveal">
-    <p class="mono kicker">03 · Publications</p>
+    <p class="mono kicker">05 · Publications</p>
     <h2>Peer-reviewed work</h2>
   </div>
   <ol class="pub-list">
@@ -320,7 +379,7 @@ body_class: page-home
 <!-- ============ SKILLS ============ -->
 <section class="section skills" id="skills">
   <div class="section-head reveal">
-    <p class="mono kicker">04 · Toolkit</p>
+    <p class="mono kicker">06 · Toolkit</p>
     <h2>Techniques &amp; skills</h2>
   </div>
   <div class="skill-grid">
@@ -336,7 +395,7 @@ body_class: page-home
 <!-- ============ EDUCATION ============ -->
 <section class="section edu" id="education">
   <div class="section-head reveal">
-    <p class="mono kicker">05 · Education</p>
+    <p class="mono kicker">07 · Education</p>
     <h2>Academic background</h2>
   </div>
   <div class="edu-grid">
@@ -349,7 +408,7 @@ body_class: page-home
 <!-- ============ IN THE LAB ============ -->
 <section class="section lab" id="lab">
   <div class="section-head reveal">
-    <p class="mono kicker">06 · In the lab</p>
+    <p class="mono kicker">08 · In the lab</p>
     <h2>Research in pictures</h2>
   </div>
   <div class="lab-strip">
@@ -366,7 +425,7 @@ body_class: page-home
 <!-- ============ PHOTOGRAPHY ============ -->
 <section class="section lens" id="lens">
   <div class="section-head reveal">
-    <p class="mono kicker">07 · Through my lens</p>
+    <p class="mono kicker">09 · Through my lens</p>
     <h2>Wildlife photography</h2>
     <p class="muted">The same habit of watching closely, pointed outdoors. Click any photo to enlarge.</p>
   </div>
@@ -381,7 +440,7 @@ body_class: page-home
 <!-- ============ BLOG PREVIEW ============ -->
 <section class="section blogprev" id="blog">
   <div class="section-head reveal">
-    <p class="mono kicker">08 · Notebook</p>
+    <p class="mono kicker">10 · Notebook</p>
     <h2>Science notes &amp; protocols</h2>
   </div>
   <div class="post-grid">
@@ -402,7 +461,7 @@ body_class: page-home
 <section class="section contact" id="contact">
   <div class="contact-grid">
     <div class="reveal">
-      <p class="mono kicker">09 · Connect</p>
+      <p class="mono kicker">11 · Connect</p>
       <h2>Let's talk science</h2>
       <p>I'm happy to hear from researchers, clinicians and students working on the microbiome, bile acids or neurodegeneration, or anyone with a question about a protocol on this site.</p>
       <ul class="links">
@@ -420,3 +479,5 @@ body_class: page-home
     </form>
   </div>
 </section>
+
+<script type="module" src="{{ '/assets/js/brain3d.js' | relative_url }}"></script>

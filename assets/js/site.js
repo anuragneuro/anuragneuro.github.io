@@ -57,7 +57,7 @@
     });
     function show(n) {
       step = n;
-      for (var i = 1; i <= 4; i++) fig.classList.toggle("on-" + i, i <= n);
+      for (var i = 1; i <= caps.length; i++) fig.classList.toggle("on-" + i, i <= n);
       dots.querySelectorAll("button").forEach(function (b, i) { b.classList.toggle("on", i === n - 1); });
       cap.textContent = caps[n - 1] || "";
     }
@@ -105,7 +105,7 @@
   var ctx = cv.getContext("2d");
   var W, H, dpr, microbes = [], neurons = [], edges = [], signals = [], dust = [];
   var mouse = { x: -999, y: -999 };
-  var LIME = "182,255,59", CYAN = "59,227,255", MAG = "255,79,163";
+  var LIME = "156,194,154", CYAN = "134,174,203", MAG = "211,139,143";
 
   function rand(a, b) { return a + Math.random() * (b - a); }
 
@@ -145,7 +145,7 @@
     if (!microbes.length || !neurons.length) return;
     var m = microbes[(Math.random() * microbes.length) | 0], n = neurons[(Math.random() * neurons.length) | 0];
     signals.push({ sx: m.x, sy: m.y, n: n, cx: (m.x + n.x) / 2 + rand(-160, 60), cy: (m.y + n.y) / 2 + rand(-40, 40), t: 0, sp: rand(0.006, 0.011),
-      col: Math.random() < 0.75 ? MAG : "255,201,74" });
+      col: Math.random() < 0.75 ? MAG : "214,174,106" });
   }
 
   var last = 0, spawnAcc = 0;
@@ -176,7 +176,7 @@
     });
     neurons.forEach(function (n) {
       var r = n.r + n.flash * 4;
-      ctx.shadowColor = "rgba(" + CYAN + ",1)"; ctx.shadowBlur = 8 + n.flash * 20;
+      ctx.shadowColor = "rgba(" + CYAN + ",1)"; ctx.shadowBlur = 4 + n.flash * 12;
       ctx.fillStyle = "rgba(" + CYAN + "," + (0.7 + n.flash * 0.3) + ")";
       ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 6.28); ctx.fill();
     });
@@ -193,7 +193,7 @@
         m.a = Math.atan2((h[2] + h[3]) / 2 - m.y, (h[0] + h[1]) / 2 - m.x) + rand(-0.5, 0.5);
       }
       ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.a);
-      ctx.shadowColor = "rgba(" + LIME + ",.9)"; ctx.shadowBlur = 10;
+      ctx.shadowColor = "rgba(" + LIME + ",.9)"; ctx.shadowBlur = 4;
       ctx.fillStyle = "rgba(" + LIME + ",.85)";
       if (m.rod) {
         var L = m.len, w = 6;
@@ -222,7 +222,7 @@
         var x = u * u * sg.sx + 2 * u * tt * sg.cx + tt * tt * ex;
         var y = u * u * sg.sy + 2 * u * tt * sg.cy + tt * tt * ey;
         ctx.fillStyle = "rgba(" + sg.col + "," + (k === 0 ? 1 : 0.5 - k * 0.08) + ")";
-        if (k === 0) { ctx.shadowColor = "rgba(" + sg.col + ",1)"; ctx.shadowBlur = 12; }
+        if (k === 0) { ctx.shadowColor = "rgba(" + sg.col + ",1)"; ctx.shadowBlur = 6; }
         ctx.beginPath(); ctx.arc(x, y, k === 0 ? 3 : 2.2 - k * 0.3, 0, 6.28); ctx.fill();
         ctx.shadowBlur = 0;
       }
