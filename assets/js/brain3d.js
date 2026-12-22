@@ -14,9 +14,34 @@ function init(root) {
   const dotsEl = root.querySelector(".b3-dots");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- steps (set up first, so the text also works where 3D cannot start) ---------- */
+  const steps = [
+    { t: "Gut dysbiosis", c: "Watch the gut: healthy microbes (green) are replaced by dysbiotic species (rose), and the gut wall becomes inflamed.", target: [0, -3.4, 0.2], dist: 4.2, cortex: 1, g: { bal: 40, sec: 30, flow: 100, inf: 8, vol: 100 } },
+    { t: "Bile acid pool shifts", c: "Liver-made primary bile acids (ochre) are converted by the altered microbes into secondary bile acids (rose). The mix tips toward secondary forms.", target: [0, -3.3, 0.2], dist: 4.4, cortex: 1, g: { bal: 40, sec: 72, flow: 100, inf: 10, vol: 100 } },
+    { t: "Into the circulation", c: "Bile acids are absorbed and carried in the blood alongside red blood cells, up to the brain's arteries.", target: [0, -1.6, 0.2], dist: 8.5, cortex: 0.5, g: { bal: 40, sec: 72, flow: 100, inf: 12, vol: 100 } },
+    { t: "Neurovascular changes", c: "Two small vessels narrow and clot (gold rings). Red cells pile up behind the block and the vessel beyond goes grey. Elsewhere, bile acids leak through a loosened blood–brain barrier.", target: [0.05, -0.05, 0.1], dist: 3.9, cortex: 0.2, g: { bal: 40, sec: 72, flow: 55, inf: 25, vol: 100 } },
+    { t: "Neuroinflammation", c: "Microglia switch on: they swell, pull in their branches, turn rose and release inflammatory signals (expanding waves). Neuronal firing becomes erratic.", target: [0, -0.05, 0], dist: 3.6, cortex: 0.18, g: { bal: 40, sec: 72, flow: 55, inf: 88, vol: 97 } },
+    { t: "Neurodegeneration", c: "Neurons are lost, the hippocampus (gold) shrinks, the fluid-filled ventricles (blue) enlarge and the whole brain loses volume. This chain, early in Alzheimer's disease, is the hypothesis I am testing.", target: [0, 0, 0], dist: 4.3, cortex: 0.35, g: { bal: 40, sec: 72, flow: 50, inf: 80, vol: 84 } },
+  ];
+  let step = 0, stepT = 0, manual = false, timer = null;
+  steps.forEach((s, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = i + 1; b.setAttribute("aria-label", "Step " + (i + 1) + ": " + s.t);
+    b.addEventListener("click", () => { manual = true; clearInterval(timer); timer = null; go(i); });
+    dotsEl.appendChild(b);
+  });
+  const capSpans = steps.map(s => { const e = document.createElement("span"); e.textContent = s.c; capEl.appendChild(e); return e; });
+  const tgt = new THREE.Vector3(); let wantDist = 4.2, cortexOp = 1;
+  function go(i) {
+    step = i; stepT = 0; const s = steps[i];
+    titleEl.textContent = (i + 1) + " · " + s.t; capSpans.forEach((e, k) => e.classList.toggle("on", k === i));
+    dotsEl.querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === i));
+    tgt.set(...s.target); wantDist = s.dist; cortexOp = s.cortex;
+  }
+  go(0);
+
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
-  catch (e) { stage.innerHTML = '<p class="b3-fallback">Your browser could not start 3D graphics. The step-by-step text describes the model.</p>'; return; }
+  catch (e) { stage.innerHTML = '<p class="b3-fallback">Your browser could not start 3D graphics. Use the numbered buttons to read through the steps.</p>'; return; }
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   stage.prepend(renderer.domElement);
@@ -42,6 +67,7 @@ function init(root) {
   const controls = new OrbitControls(camera, renderer.domElement);
   Object.assign(controls, { enableDamping: true, enablePan: false, minDistance: 2.6, maxDistance: 14, autoRotate: !reduced, autoRotateSpeed: 0.45 });
   controls.target.set(0, -3.2, 0.2);
+  renderer.domElement.style.touchAction = "pan-y"; // on phones an up-down swipe scrolls the page; sideways turns the model, pinch zooms
   controls.addEventListener("start", () => { controls.autoRotate = false; });
 
   scene.add(new THREE.HemisphereLight(0xf2ebe3, 0x26303a, 1.1));
@@ -188,31 +214,6 @@ function init(root) {
     g.userData = { mat, procs, wave, ph: Math.random() * 6.28, emit: i % 2 === 0 };
     cortexGroup.add(g); return g;
   });
-
-  /* ---------- steps ---------- */
-  const steps = [
-    { t: "Gut dysbiosis", c: "Watch the gut: healthy microbes (green) are replaced by dysbiotic species (rose), and the gut wall becomes inflamed.", target: [0, -3.4, 0.2], dist: 4.2, cortex: 1, g: { bal: 40, sec: 30, flow: 100, inf: 8, vol: 100 } },
-    { t: "Bile acid pool shifts", c: "Liver-made primary bile acids (ochre) are converted by the altered microbes into secondary bile acids (rose). The mix tips toward secondary forms.", target: [0, -3.3, 0.2], dist: 4.4, cortex: 1, g: { bal: 40, sec: 72, flow: 100, inf: 10, vol: 100 } },
-    { t: "Into the circulation", c: "Bile acids are absorbed and carried in the blood alongside red blood cells, up to the brain's arteries.", target: [0, -1.6, 0.2], dist: 8.5, cortex: 0.5, g: { bal: 40, sec: 72, flow: 100, inf: 12, vol: 100 } },
-    { t: "Neurovascular changes", c: "Two small vessels narrow and clot (gold rings). Red cells pile up behind the block and the vessel beyond goes grey. Elsewhere, bile acids leak through a loosened blood–brain barrier.", target: [0.05, -0.05, 0.1], dist: 3.9, cortex: 0.2, g: { bal: 40, sec: 72, flow: 55, inf: 25, vol: 100 } },
-    { t: "Neuroinflammation", c: "Microglia switch on: they swell, pull in their branches, turn rose and release inflammatory signals (expanding waves). Neuronal firing becomes erratic.", target: [0, -0.05, 0], dist: 3.6, cortex: 0.18, g: { bal: 40, sec: 72, flow: 55, inf: 88, vol: 97 } },
-    { t: "Neurodegeneration", c: "Neurons are lost, the hippocampus (gold) shrinks, the fluid-filled ventricles (blue) enlarge and the whole brain loses volume. This chain, early in Alzheimer's disease, is the hypothesis I am testing.", target: [0, 0, 0], dist: 4.3, cortex: 0.35, g: { bal: 40, sec: 72, flow: 50, inf: 80, vol: 84 } },
-  ];
-  let step = 0, stepT = 0, manual = false, timer = null;
-  steps.forEach((s, i) => {
-    const b = document.createElement("button"); b.type = "button"; b.textContent = i + 1; b.setAttribute("aria-label", "Step " + (i + 1) + ": " + s.t);
-    b.addEventListener("click", () => { manual = true; clearInterval(timer); timer = null; go(i); });
-    dotsEl.appendChild(b);
-  });
-  const capSpans = steps.map(s => { const e = document.createElement("span"); e.textContent = s.c; capEl.appendChild(e); return e; });
-  const tgt = new THREE.Vector3(); let wantDist = 4.2, cortexOp = 1;
-  function go(i) {
-    step = i; stepT = 0; const s = steps[i];
-    titleEl.textContent = (i + 1) + " · " + s.t; capSpans.forEach((e, k) => e.classList.toggle("on", k === i));
-    dotsEl.querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === i));
-    tgt.set(...s.target); wantDist = s.dist; cortexOp = s.cortex;
-  }
-  go(0);
 
   const clock = new THREE.Clock();
   let raf = 0, lastTs = 0, drawn = false, rbcAll = 0;

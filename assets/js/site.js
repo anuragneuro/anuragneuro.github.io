@@ -108,18 +108,114 @@
   var cv = document.getElementById("hero-canvas");
   if (!cv) return;
   var ctx = cv.getContext("2d");
-  var W, H, dpr, microbes = [], neurons = [], edges = [], signals = [], dust = [];
-  var mouse = { x: -999, y: -999 };
-  var LIME = "156,194,154", CYAN = "134,174,203", MAG = "211,139,143";
+  var W, H, dpr, microbes = [], neurons = [], edges = [], signals = [], pulses = [], dust = [], sprites = {}, glow;
+  var CYAN = "134,174,203", MAG = "211,139,143", AMBER = "214,174,106";
+  // the cursor stirs the scene: vx/vy is its smoothed speed, which carries nearby cells along
+  var mouse = { x: -999, y: -999, lx: null, ly: null, vx: 0, vy: 0 };
+  var REACH = 150;
+
+  // A representation of a mixed community: shapes and colours stand for variety, not for named species.
+  // swim: self-propelled. The others have no flagella and only drift, until the cursor stirs them.
+  var KINDS = [
+    { shape: "rod", col: "156,194,154", swim: true, tails: 3, n: 5 },
+    { shape: "rod", col: "224,138,106", swim: true, tails: 1, n: 4 },
+    { shape: "comma", col: "98,190,178", swim: true, tails: 1, n: 3 },
+    { shape: "spiral", col: "176,148,214", swim: true, tails: 0, n: 3 },
+    { shape: "pair", col: "222,184,104", swim: false, tails: 0, n: 3 },
+    { shape: "chain", col: "216,132,160", swim: false, tails: 0, n: 3 },
+    { shape: "cluster", col: "190,204,112", swim: false, tails: 0, n: 2 },
+    { shape: "branched", col: "122,164,222", swim: false, tails: 0, n: 3 }
+  ];
+  var MIX = [];
+  KINDS.forEach(function (k, i) { for (var c = 0; c < k.n; c++) MIX.push(i); });
 
   function rand(a, b) { return a + Math.random() * (b - a); }
 
   function regions() {
     var narrow = W < 760;
     return {
-      gut: narrow ? [0.05 * W, 0.95 * W, 0.68 * H, 0.97 * H] : [0.52 * W, 0.97 * W, 0.58 * H, 0.94 * H],
-      brain: narrow ? [0.1 * W, 0.9 * W, 0.06 * H, 0.3 * H] : [0.58 * W, 0.95 * W, 0.1 * H, 0.44 * H]
+      gut: narrow ? [0.05 * W, 0.95 * W, 0.72 * H, 0.98 * H] : [0.52 * W, 0.97 * W, 0.56 * H, 0.94 * H],
+      brain: narrow ? [0.06 * W, 0.94 * W, 0.06 * H, 0.3 * H] : [0.56 * W, 0.96 * W, 0.1 * H, 0.46 * H]
     };
+  }
+
+  /* Cell bodies and glows are drawn once and stamped each frame, so many cells stay cheap to draw. */
+  var SPR = 64;
+  function offscreen(size) {
+    var c = document.createElement("canvas"), k = dpr * 1.3;
+    c.width = c.height = Math.ceil(size * k);
+    var x = c.getContext("2d");
+    x.scale(k, k); x.translate(size / 2, size / 2); x.lineCap = x.lineJoin = "round";
+    return { c: c, x: x };
+  }
+  function bodyPath(x, shape) {
+    x.beginPath();
+    if (shape === "rod") { x.moveTo(-6, 0); x.lineTo(6, 0); }
+    else if (shape === "comma") { x.moveTo(-7, 2.5); x.quadraticCurveTo(0, -5, 7, 2.5); }
+    else if (shape === "branched") { x.moveTo(-8, 0); x.lineTo(1, 0); x.lineTo(7, -5); x.moveTo(1, 0); x.lineTo(7, 5); }
+  }
+  var COCCI = {
+    pair: [[-3.6, 0], [3.6, 0]],
+    chain: [[-13, 1.5], [-6.6, -1], [0, 0.8], [6.6, -0.8], [13, 1.4]],
+    cluster: [[0, 0], [6.4, 1], [-5.6, 3], [2.4, -6], [-4, -4.4], [1.6, 6.6]]
+  };
+  function makeSprites() {
+    KINDS.forEach(function (k, i) {
+      if (k.shape === "spiral") return; // its body undulates, so it is drawn live
+      var o = offscreen(SPR), x = o.x, balls = COCCI[k.shape], w = k.shape === "branched" ? 5 : 7.5;
+      function layer(style, grow) {
+        x.fillStyle = x.strokeStyle = style;
+        if (balls) balls.forEach(function (p) { x.beginPath(); x.arc(p[0], p[1], 3.7 + grow / 2, 0, 6.29); x.fill(); });
+        else { x.lineWidth = w + grow; bodyPath(x, k.shape); x.stroke(); }
+      }
+      x.shadowColor = "rgba(" + k.col + ",.8)"; x.shadowBlur = 7 * dpr;
+      layer("rgb(" + k.col + ")", 0);
+      x.shadowBlur = 0;
+      layer("rgba(17,22,27,.38)", -2); // darker inside leaves a bright membrane
+      layer("rgba(" + k.col + ",.55)", -2.2);
+      x.fillStyle = "rgba(255,255,255,.35)";
+      (balls || [[-2, -1.2], [2.5, -1.2]]).forEach(function (p) {
+        x.beginPath(); x.arc(p[0] - (balls ? 1 : 0), p[1] - (balls ? 1.1 : 0), 0.9, 0, 6.29); x.fill();
+      });
+      sprites[i] = o.c;
+    });
+    var g = offscreen(SPR), gr = g.x.createRadialGradient(0, 0, 0, 0, 0, SPR / 2);
+    gr.addColorStop(0, "rgba(" + CYAN + ",.75)"); gr.addColorStop(0.35, "rgba(" + CYAN + ",.22)"); gr.addColorStop(1, "rgba(" + CYAN + ",0)");
+    g.x.fillStyle = gr; g.x.fillRect(-SPR / 2, -SPR / 2, SPR, SPR);
+    glow = g.c;
+  }
+
+  // evenly scattered points: of a few random tries, keep the one furthest from the rest
+  function scatter(count, box, round) {
+    var pts = [], mx = (box[0] + box[1]) / 2, my = (box[2] + box[3]) / 2;
+    for (var i = 0; i < count; i++) {
+      var best = null, bestD = -1;
+      for (var t = 0; t < 7; t++) {
+        var x = rand(box[0], box[1]), y = rand(box[2], box[3]), d = 1e9;
+        if (round && Math.pow(Math.abs(x - mx) / (box[1] - mx), 2.4) + Math.pow(Math.abs(y - my) / (box[3] - my), 2.4) > 1) { t--; continue; } // keep to an oval
+        pts.forEach(function (p) { d = Math.min(d, (p[0] - x) * (p[0] - x) + (p[1] - y) * (p[1] - y)); });
+        if (d > bestD) { bestD = d; best = [x, y]; }
+      }
+      pts.push(best);
+    }
+    return pts;
+  }
+
+  function wire() {
+    var seen = {};
+    function link(p, q) {
+      var key = Math.min(p, q) + "-" + Math.max(p, q);
+      if (p === q || seen[key]) return;
+      seen[key] = 1;
+      neurons[p].links.push(edges.length); neurons[q].links.push(edges.length);
+      edges.push({ a: p, b: q, bend: rand(-0.16, 0.16) });
+    }
+    neurons.forEach(function (n, p) {
+      var near = neurons.map(function (m, q) { return [(m.ox - n.ox) * (m.ox - n.ox) + (m.oy - n.oy) * (m.oy - n.oy), q]; })
+        .sort(function (a, b) { return a[0] - b[0]; });
+      for (var k = 1; k <= 5 && k < near.length; k++) link(p, near[k][1]);
+      if (p % 3 === 0 && near.length > 14) link(p, near[8 + ((Math.random() * 6) | 0)][1]); // a few longer axons
+    });
   }
 
   function build() {
@@ -129,6 +225,8 @@
     if (W === oW && H === oH && dpr === oD) return; // phones fire resize when the address bar moves
     cv.width = W * dpr; cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineCap = "round";
+    if (dpr !== oD) makeSprites();
     var R = regions(), g = R.gut, b = R.brain;
     if (oW && (oW < 760) === (W < 760)) { // same layout: stretch the scene instead of reshuffling it
       var kx = W / oW, ky = H / oH;
@@ -138,21 +236,19 @@
       dust.forEach(function (d) { d.x *= kx; d.y *= ky; });
       return;
     }
-    var nM = W < 760 ? 26 : 46, nN = W < 760 ? 16 : 28;
-    microbes = []; neurons = []; edges = []; signals = []; dust = [];
-    for (var i = 0; i < nM; i++) {
-      microbes.push({ x: rand(g[0], g[1]), y: rand(g[2], g[3]), a: rand(0, 6.28), av: 0, v: rand(0.15, 0.45),
-        rod: Math.random() < 0.65, len: rand(10, 18), home: g, ph: rand(0, 6.28) });
-    }
-    for (var j = 0; j < nN; j++) {
-      var nx = rand(b[0], b[1]), ny = rand(b[2], b[3]);
-      neurons.push({ x: nx, y: ny, ox: nx, oy: ny, r: rand(2.5, 4.5), flash: 0, hit: 0, px: 0, py: 0, ph: rand(0, 6.28) });
-    }
-    var maxD = Math.max(90, (b[1] - b[0]) / 4.2);
-    for (var p = 0; p < nN; p++) for (var q = p + 1; q < nN; q++) {
-      var dx = neurons[p].ox - neurons[q].ox, dy = neurons[p].oy - neurons[q].oy;
-      if (dx * dx + dy * dy < maxD * maxD) edges.push([p, q]);
-    }
+    var nM = W < 760 ? 58 : 130, nN = W < 760 ? 40 : 100;
+    microbes = []; neurons = []; edges = []; signals = []; pulses = []; dust = [];
+    scatter(nM, g).forEach(function (p, i) {
+      var kind = MIX[i % MIX.length], swim = KINDS[kind].swim;
+      microbes.push({ x: p[0], y: p[1], a: rand(0, 6.28), av: 0, v: swim ? rand(0.55, 1.15) : rand(0.12, 0.28),
+        kx: 0, ky: 0, kind: kind, size: rand(0.75, 1.2), home: g, ph: rand(0, 6.28), turn: rand(40, 260) });
+    });
+    microbes.sort(function (m, n) { return m.size - n.size; }); // larger cells in front
+    scatter(nN, b, true).forEach(function (p, i) {
+      neurons.push({ x: p[0], y: p[1], ox: p[0], oy: p[1], r: i % 6 === 0 ? rand(4, 5.2) : rand(1.8, 3.4),
+        flash: 0, hit: 0, near: 0, px: 0, py: 0, ph: rand(0, 6.28), links: [] });
+    });
+    wire();
     for (var k = 0; k < 70; k++) dust.push({ x: rand(0, W), y: rand(0, H), r: rand(0.4, 1.4), v: rand(0.05, 0.25) });
   }
 
@@ -160,7 +256,16 @@
     if (!microbes.length || !neurons.length) return;
     var m = microbes[(Math.random() * microbes.length) | 0], n = neurons[(Math.random() * neurons.length) | 0];
     signals.push({ sx: m.x, sy: m.y, n: n, cx: (m.x + n.x) / 2 + rand(-160, 60), cy: (m.y + n.y) / 2 + rand(-40, 40), t: 0, sp: rand(0.006, 0.011),
-      col: Math.random() < 0.75 ? MAG : "214,174,106" });
+      col: Math.random() < 0.75 ? MAG : AMBER });
+  }
+
+  // a neuron that receives a signal passes it on to a few neighbours
+  function relay(n) {
+    n.hit = 1;
+    var from = neurons.indexOf(n);
+    for (var i = 0; i < 3 && pulses.length < 60; i++) {
+      pulses.push({ e: edges[n.links[(Math.random() * n.links.length) | 0]], from: from, t: 0, sp: rand(0.012, 0.022) });
+    }
   }
 
   // turn an angle towards a target by at most `max`, the short way round
@@ -169,11 +274,81 @@
     return a + Math.max(-max, Math.min(max, d));
   }
 
+  function moveMicrobe(m, dt) {
+    var swim = KINDS[m.kind].swim, h = m.home;
+    // swimmers run, then tumble to a new heading; the rest turn slowly
+    m.turn -= dt;
+    if (m.turn < 0) { m.turn = rand(80, 300); m.av += swim ? rand(-0.07, 0.07) : rand(-0.012, 0.012); }
+    m.av = (m.av + rand(-0.003, 0.003) * dt) * Math.pow(0.97, dt);
+    m.a += m.av * dt;
+
+    var dx = m.x - mouse.x, dy = m.y - mouse.y, dd = Math.sqrt(dx * dx + dy * dy);
+    if (dd < REACH) {
+      var f = 1 - dd / REACH; f *= f;
+      m.kx += (dx / (dd || 1) * 0.6 + mouse.vx * 0.06) * f * dt;
+      m.ky += (dy / (dd || 1) * 0.6 + mouse.vy * 0.06) * f * dt;
+      if (swim) m.a = steer(m.a, Math.atan2(dy, dx), 0.14 * f * dt);
+      else m.av += (mouse.vx * dy - mouse.vy * dx) * -0.000004 * f * dt; // drifting cells get spun
+    }
+    var damp = Math.pow(0.94, dt), kick = Math.sqrt(m.kx * m.kx + m.ky * m.ky), cap = Math.min(1, 7 / (kick || 1));
+    m.kx *= damp * cap; m.ky *= damp * cap;
+    m.ph += (swim ? 0.16 + kick * 0.03 : 0.04) * dt;
+    m.x += (Math.cos(m.a) * m.v + m.kx) * dt;
+    m.y += (Math.sin(m.a) * m.v + m.ky) * dt;
+
+    // outside the gut area: head home, with a pull that grows with distance
+    var ox = m.x < h[0] ? h[0] - m.x : m.x > h[1] ? h[1] - m.x : 0;
+    var oy = m.y < h[2] ? h[2] - m.y : m.y > h[3] ? h[3] - m.y : 0;
+    if (ox || oy) {
+      m.a = steer(m.a, Math.atan2((h[2] + h[3]) / 2 - m.y, (h[0] + h[1]) / 2 - m.x), 0.04 * dt);
+      m.kx += ox * 0.0015 * dt; m.ky += oy * 0.0015 * dt;
+    }
+  }
+
+  function drawMicrobe(m) {
+    var k = KINDS[m.kind], s, t;
+    ctx.save();
+    ctx.translate(m.x, m.y); ctx.rotate(m.a); ctx.scale(m.size, m.size);
+    ctx.globalAlpha = 0.6 + (m.size - 0.75) * 0.8;
+    if (k.shape === "spiral") {
+      ctx.beginPath();
+      for (s = -14; s <= 14; s += 1.4) {
+        var wy = Math.sin(s * 0.62 - m.ph) * 3.2;
+        if (s === -14) ctx.moveTo(s, wy); else ctx.lineTo(s, wy);
+      }
+      ctx.strokeStyle = "rgba(" + k.col + ",.22)"; ctx.lineWidth = 6.5; ctx.stroke();
+      ctx.strokeStyle = "rgb(" + k.col + ")"; ctx.lineWidth = 2.6; ctx.stroke();
+    } else {
+      if (k.tails) {
+        ctx.strokeStyle = "rgba(" + k.col + ",.5)"; ctx.lineWidth = 1;
+        for (t = 0; t < k.tails; t++) {
+          var off = (t - (k.tails - 1) / 2) * 2.4;
+          ctx.beginPath(); ctx.moveTo(-9, off);
+          for (s = 1; s <= 8; s++) ctx.lineTo(-9 - s * 2.4, off * (1 + s * 0.22) + Math.sin(m.ph * 1.4 - s * 0.9 + t) * Math.min(3, s));
+          ctx.stroke();
+        }
+      }
+      ctx.drawImage(sprites[m.kind], -SPR / 2, -SPR / 2, SPR, SPR);
+    }
+    ctx.restore();
+  }
+
+  function bendPoint(e) {
+    var a = neurons[e.a], b = neurons[e.b];
+    return [(a.x + b.x) / 2 - (b.y - a.y) * e.bend, (a.y + b.y) / 2 + (b.x - a.x) * e.bend];
+  }
+
   var last = 0, spawnAcc = 0, raf = 0;
   function frame(ts) {
     raf = 0;
     var dt = Math.min((ts - last) / 16.67 || 1, 3); last = ts;
     ctx.clearRect(0, 0, W, H);
+
+    // cursor speed, smoothed and dying away when it rests
+    var seen = mouse.lx !== null && mouse.x > -900, mk = Math.min(1, 0.3 * dt);
+    mouse.vx += ((seen ? Math.max(-40, Math.min(40, (mouse.x - mouse.lx) / dt)) : 0) - mouse.vx) * mk;
+    mouse.vy += ((seen ? Math.max(-40, Math.min(40, (mouse.y - mouse.ly) / dt)) : 0) - mouse.vy) * mk;
+    mouse.lx = mouse.x > -900 ? mouse.x : null; mouse.ly = mouse.y;
 
     // dust
     dust.forEach(function (d) {
@@ -183,64 +358,48 @@
 
     // neurons + synaptic edges
     neurons.forEach(function (n) {
-      n.ph += 0.01 * dt;
+      n.ph += 0.018 * dt;
       var dx = n.ox - mouse.x, dy = n.oy - mouse.y, dd = Math.sqrt(dx * dx + dy * dy);
-      var push = dd < 120 ? (120 - dd) / 120 * 18 : 0;
-      var ez = Math.min(1, 0.12 * dt);
+      var f = dd < REACH ? 1 - dd / REACH : 0, push = f * 26, ez = Math.min(1, 0.12 * dt);
       n.px += ((dd ? dx / dd * push : 0) - n.px) * ez;
       n.py += ((dd ? dy / dd * push : 0) - n.py) * ez;
-      n.x = n.ox + Math.cos(n.ph) * 3 + n.px;
-      n.y = n.oy + Math.sin(n.ph * 1.3) * 3 + n.py;
+      n.near += (f - n.near) * Math.min(1, 0.07 * dt);
+      n.x = n.ox + Math.cos(n.ph) * 4 + n.px;
+      n.y = n.oy + Math.sin(n.ph * 1.3) * 4 + n.py;
       // glow swells and fades instead of switching on in one frame
       n.hit = Math.max(0, n.hit - 0.012 * dt);
       n.flash += (n.hit * 0.6 - n.flash) * Math.min(1, 0.05 * dt);
     });
     edges.forEach(function (e) {
-      var a = neurons[e[0]], b = neurons[e[1]], f = Math.max(a.flash, b.flash);
-      ctx.strokeStyle = "rgba(" + CYAN + "," + (0.12 + f * 0.5) + ")";
-      ctx.lineWidth = 1 + f;
-      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      var a = neurons[e.a], b = neurons[e.b], f = Math.min(1, Math.max(a.flash, b.flash) + Math.max(a.near, b.near) * 0.45), c = bendPoint(e);
+      ctx.strokeStyle = "rgba(" + CYAN + "," + (0.2 + f * 0.4) + ")";
+      ctx.lineWidth = 0.9 + f * 0.8;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo(c[0], c[1], b.x, b.y); ctx.stroke();
     });
+    for (var p = pulses.length - 1; p >= 0; p--) {
+      var pu = pulses[p]; pu.t += pu.sp * dt;
+      if (pu.t >= 1) { pulses.splice(p, 1); continue; }
+      var na = neurons[pu.from], nb = neurons[pu.e.a === pu.from ? pu.e.b : pu.e.a], pc = bendPoint(pu.e), q = 1 - pu.t;
+      ctx.fillStyle = "rgba(214,230,242," + Math.sin(pu.t * 3.14) * 0.8 + ")";
+      ctx.beginPath();
+      ctx.arc(q * q * na.x + 2 * q * pu.t * pc[0] + pu.t * pu.t * nb.x, q * q * na.y + 2 * q * pu.t * pc[1] + pu.t * pu.t * nb.y, 1.7, 0, 6.28);
+      ctx.fill();
+    }
     neurons.forEach(function (n) {
-      var r = n.r + n.flash * 4;
-      ctx.shadowColor = "rgba(" + CYAN + ",1)"; ctx.shadowBlur = 4 + n.flash * 12;
-      ctx.fillStyle = "rgba(" + CYAN + "," + (0.7 + n.flash * 0.3) + ")";
+      var lit = Math.min(1, n.flash + n.near * 0.4), r = n.r + lit * 2.5, gs = r * 7;
+      ctx.globalAlpha = 0.45 + lit * 0.5;
+      ctx.drawImage(glow, n.x - gs / 2, n.y - gs / 2, gs, gs);
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = "rgba(" + CYAN + "," + (0.75 + lit * 0.25) + ")";
       ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 6.28); ctx.fill();
     });
-    ctx.shadowBlur = 0;
 
     // microbes
-    microbes.forEach(function (m) {
-      m.av = (m.av + rand(-0.004, 0.004) * dt) * Math.pow(0.97, dt); m.a += m.av * dt; m.ph += 0.05 * dt;
-      var dx = m.x - mouse.x, dy = m.y - mouse.y, dd = dx * dx + dy * dy;
-      if (dd < 100 * 100) { m.a = steer(m.a, Math.atan2(dy, dx), 0.12 * dt); }
-      m.x += Math.cos(m.a) * m.v * dt; m.y += Math.sin(m.a) * m.v * dt;
-      var h = m.home;
-      if (m.x < h[0] || m.x > h[1] || m.y < h[2] || m.y > h[3]) {
-        m.a = steer(m.a, Math.atan2((h[2] + h[3]) / 2 - m.y, (h[0] + h[1]) / 2 - m.x), 0.03 * dt);
-      }
-      ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.a);
-      ctx.shadowColor = "rgba(" + LIME + ",.9)"; ctx.shadowBlur = 4;
-      ctx.fillStyle = "rgba(" + LIME + ",.85)";
-      if (m.rod) {
-        var L = m.len, w = 6;
-        ctx.beginPath(); ctx.moveTo(-L / 2 + w / 2, -w / 2); ctx.lineTo(L / 2 - w / 2, -w / 2);
-        ctx.arc(L / 2 - w / 2, 0, w / 2, -1.57, 1.57); ctx.lineTo(-L / 2 + w / 2, w / 2);
-        ctx.arc(-L / 2 + w / 2, 0, w / 2, 1.57, 4.71); ctx.fill();
-        // flagellum
-        ctx.shadowBlur = 0; ctx.strokeStyle = "rgba(" + LIME + ",.35)"; ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(-L / 2, 0);
-        for (var s = 1; s <= 6; s++) ctx.lineTo(-L / 2 - s * 3, Math.sin(m.ph + s) * 3);
-        ctx.stroke();
-      } else {
-        ctx.beginPath(); ctx.arc(-3.5, 0, 3.5, 0, 6.28); ctx.arc(3.5, 0, 3.5, 0, 6.28); ctx.fill();
-      }
-      ctx.restore();
-    });
+    microbes.forEach(function (m) { moveMicrobe(m, dt); drawMicrobe(m); });
 
     // metabolite signals: gut → brain
     spawnAcc += dt;
-    if (spawnAcc > 14) { spawnAcc = 0; spawnSignal(); }
+    if (spawnAcc > (W < 760 ? 12 : 8)) { spawnAcc = 0; spawnSignal(); }
     for (var i = signals.length - 1; i >= 0; i--) {
       var sg = signals[i]; sg.t += sg.sp * dt;
       var ex = sg.n.x, ey = sg.n.y;
@@ -254,7 +413,7 @@
         ctx.beginPath(); ctx.arc(x, y, k === 0 ? 3 : 2.2 - k * 0.3, 0, 6.28); ctx.fill();
         ctx.shadowBlur = 0;
       }
-      if (sg.t >= 1) { sg.n.hit = 1; signals.splice(i, 1); }
+      if (sg.t >= 1) { relay(sg.n); signals.splice(i, 1); }
     }
 
     if (running && !raf) raf = requestAnimationFrame(frame);
@@ -269,7 +428,9 @@
   new IntersectionObserver(function (es) { es[0].isIntersecting ? play() : pause(); }).observe(cv);
   window.addEventListener("resize", function () { clearTimeout(build.t); build.t = setTimeout(build, 150); });
   var hero = cv.parentElement;
-  hero.addEventListener("pointermove", function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+  function track(e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; }
+  hero.addEventListener("pointermove", track);
+  hero.addEventListener("pointerdown", track); // a tap on a phone stirs the cells too
   hero.addEventListener("pointerleave", function () { mouse.x = mouse.y = -999; });
 })();
 
