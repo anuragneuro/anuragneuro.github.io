@@ -128,9 +128,13 @@
     function say(t) { b.textContent = t; setTimeout(function () { b.textContent = label; }, 2500); }
     b.addEventListener("click", function () {
       var url = location.origin + location.pathname;
-      if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); return; }
-      if (!navigator.clipboard) { say(url); return; }
-      navigator.clipboard.writeText(url).then(function () { say("Link copied"); }, function () { say(url); });
+      function copy() {
+        if (!navigator.clipboard) { say(url); return; }
+        navigator.clipboard.writeText(url).then(function () { say("Link copied"); }, function () { say(url); });
+      }
+      if (!navigator.share) { copy(); return; }
+      // closing the share menu is fine; if the menu could not open at all, copy the link instead
+      navigator.share({ title: document.title, url: url }).catch(function (err) { if (err.name !== "AbortError") copy(); });
     });
   });
 
