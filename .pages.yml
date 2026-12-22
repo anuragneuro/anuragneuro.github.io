@@ -54,7 +54,9 @@ content:
         type: text
         description: What the protocol does and when you would use it.
       - { name: time_needed, label: Time needed, type: string, description: "e.g. 2 h hands-on + overnight" }
-      - { name: based_on, label: Based on, type: string, description: Original paper, kit manual or lab SOP. }
+      - { name: based_on, label: Based on, type: string, description: "Original paper, kit manual or lab SOP." }
+      - { name: source_citation, label: Citation for the original, type: text, description: "Full citation. Shown at the end as the work to cite." }
+      - { name: source_link, label: Link to the original, type: string }
       - name: published
         label: Published
         type: boolean
