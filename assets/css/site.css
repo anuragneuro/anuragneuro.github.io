@@ -37,7 +37,7 @@ p{margin:0 0 1em}
 .nav-links a:hover{color:var(--text);text-decoration:none}
 .nav-cv{border:1px solid var(--lime);color:var(--lime)!important;padding:5px 12px;border-radius:99px}
 .nav-toggle{display:none;background:none;border:0;color:var(--text);font-size:1.4rem;cursor:pointer}
-@media (max-width:860px){
+@media (max-width:999px){
   .nav-toggle{display:block}
   .nav-links{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg2);padding:18px;gap:14px;display:none;border-bottom:1px solid var(--line)}
   .nav.open .nav-links{display:flex}
@@ -389,4 +389,36 @@ p{margin:0 0 1em}
 }
 @media (hover:none){
   .shot figcaption{opacity:1} /* no hover on touch, so captions stay visible */
+}
+
+/* ===== Bookshelf ===== */
+.shelf{margin-top:64px}
+.shelf-head h2{margin-bottom:.2em}
+.shelf-genre{color:var(--amber);margin-right:8px}
+.shelf-books{display:flex;flex-wrap:wrap;gap:44px 40px;margin:0 -20px;padding:34px 20px 24px;overflow:hidden} /* overflow trims the plank that runs on past the last book */
+.book{display:block;width:190px;color:var(--text)}
+.book:hover{text-decoration:none}
+.cover{position:relative;display:block;aspect-ratio:2/3;border-radius:3px 7px 7px 3px;overflow:hidden;transform-origin:left bottom;transition:transform .5s ease,box-shadow .5s ease;
+  background:linear-gradient(150deg,#2b4a5c,#1c2b38 60%,#33495a);box-shadow:0 16px 30px rgba(0,0,0,.45)}
+.cover-warm{background:linear-gradient(150deg,#6b4a38,#35272a 60%,#5c4636)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.12) 4%,transparent 9%);pointer-events:none} /* the fold by the spine */
+.cover-drawn{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:22px 16px 18px 22px}
+.cover-drawn b{font:600 1.15rem/1.2 var(--f-head)}
+.cover-drawn i{font-size:.8rem;color:#d2cec6}
+.book:hover .cover,.book:focus-visible .cover{transform:perspective(900px) rotateY(-24deg);box-shadow:18px 20px 34px rgba(0,0,0,.5)}
+.book-label{display:grid;gap:3px;padding-top:22px;font-size:.88rem;line-height:1.35;position:relative}
+.book-label::before{content:"";position:absolute;top:0;left:-20px;right:-20px;height:7px;background:linear-gradient(#6a5644,#43362b);box-shadow:0 8px 14px rgba(0,0,0,.35)} /* the plank; neighbours meet into one shelf */
+.book:last-child .book-label::before{right:-1200px}
+.book-label b{font-family:var(--f-head);font-size:1rem}
+.book-status{color:var(--muted);font-size:.72rem}
+.book-status.is-now{color:var(--lime)}
+.book-top{display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:center;margin-bottom:36px}
+.book-wrap{max-width:860px}
+.page-books .book-top h1{margin-bottom:.3em}
+@media (max-width:640px){
+  .shelf-books{display:grid;grid-template-columns:1fr 1fr;gap:36px 28px}
+  .book{width:auto}
+  .book-top{grid-template-columns:1fr;gap:28px}
+  .book-stand{max-width:190px}
 }

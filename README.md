@@ -14,6 +14,7 @@ Personal research website of Anurag Tyagi, built with Jekyll (which GitHub Pages
 | Blog posts | `_posts/blog/` (listed at /blog/) |
 | Protocols | `_posts/protocols/` (listed at /protocols/) |
 | Paper of the month | `_posts/papers/` (listed at /papers/) |
+| Bookshelf | `_books/` (listed at /books/) |
 | Online editor settings | `.pages.yml` (Pages CMS) |
 | Images uploaded through the editor | `assets/img/uploads/` |
 
@@ -27,6 +28,12 @@ Personal research website of Anurag Tyagi, built with Jekyll (which GitHub Pages
 Blog categories: Science, Project, Methods, Paper notes, Notes. Readers can filter by category on /blog/.
 
 You can also add a file directly on GitHub: put it in `_posts/blog/` or `_posts/protocols/`, named `YYYY-MM-DD-short-title.md`, and copy the front matter from an existing post.
+
+## Adding a book
+
+In Pages CMS, open **Bookshelf** and click **Add an entry**. Fill in the title, author and genre shelf, and paste the ISBN from the back of the book: the front cover then comes from Open Library by itself. If the wrong cover or none appears, upload your own under **Cover image**. Write your thoughts in **My overview** whenever you're ready, and change **Status** when you finish the book.
+
+The shelves and their order are set at the top of `books/index.html`. A new genre has to be added both there and in `.pages.yml`.
 
 ## Updating the CV
 

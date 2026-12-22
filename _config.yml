@@ -7,7 +7,13 @@ kramdown:
 permalink: /blog/:year/:month/:title/
 exclude:
   - README.md
+collections:
+  books:
+    output: true
+    permalink: /books/:name/
 defaults:
+  - scope: { path: "", type: books }
+    values: { layout: book }
   - scope: { path: "_posts/blog", type: posts }
     values: { layout: post, section: blog }
   - scope: { path: "_posts/protocols", type: posts }

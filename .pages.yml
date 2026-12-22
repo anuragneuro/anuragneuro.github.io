@@ -132,3 +132,40 @@ content:
           ## My take: strengths and limitations
 
           ## Why it matters for my work
+
+  - name: books
+    label: Bookshelf
+    type: collection
+    path: _books
+    filename: "{primary}.md"
+    view:
+      fields: [title, author, shelf, status, published]
+      default: { sort: title, order: asc }
+    fields:
+      - { name: title, label: Book title, type: string, required: true }
+      - { name: subtitle, label: Subtitle, type: string }
+      - { name: author, label: Author, type: string, required: true }
+      - { name: translator, label: Translator, type: string }
+      - name: shelf
+        label: Genre shelf
+        type: select
+        required: true
+        default: Science of the brain
+        options: { values: [Science of the brain, Fiction, Science & nature, Memoir & biography, Ideas & history, Other] }
+      - name: status
+        label: Status
+        type: select
+        required: true
+        default: Reading now
+        options: { values: [Reading now, Up next, Finished] }
+      - { name: isbn, label: ISBN, type: string, description: "The 13-digit number by the barcode. The front cover is found from it automatically." }
+      - { name: cover, label: Cover image, type: image, description: "Only needed if the automatic cover is missing or wrong." }
+      - { name: publisher, label: Publisher, type: string }
+      - { name: year, label: Year, type: string }
+      - { name: about, label: What it's about, type: text, description: "One or two neutral sentences, without spoilers." }
+      - name: published
+        label: Published
+        type: boolean
+        default: false
+        description: Switch on and save to put the book on the website. You can add your overview later.
+      - { name: body, label: My overview, type: rich-text, description: "Ideas: why you picked it up, what stayed with you, what you'd question, who you'd give it to." }
