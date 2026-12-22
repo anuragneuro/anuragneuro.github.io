@@ -9,7 +9,7 @@ if (root) init(root);
 
 function init(root) {
   const stage = root.querySelector(".b3-stage");
-  const capEl = root.querySelector(".b3-caption");
+  const capEl = root.querySelector(".b3-caption"); capEl.classList.add("cap-stack");
   const titleEl = root.querySelector(".b3-steptitle");
   const dotsEl = root.querySelector(".b3-dots");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -81,16 +81,18 @@ function init(root) {
     }
     g.computeVertexNormals(); return new THREE.Mesh(g, cortexMat);
   }
-  cortexGroup.add(hemisphere(1), hemisphere(-1));
+  // fixed draw order for see-through parts; sorting by distance made them swap as the model turned
+  const order = (m, n) => { m.renderOrder = n; return m; };
+  cortexGroup.add(order(hemisphere(1), -2), order(hemisphere(-1), -2));
   const cbG = new THREE.SphereGeometry(1, 96, 64);
   { const p = cbG.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); v.multiplyScalar(1 + 0.035 * Math.sin(v.y * 34)); p.setXYZ(i, v.x * 0.62, v.y * 0.32, v.z * 0.4); } cbG.computeVertexNormals(); }
   const sideMat = new THREE.MeshPhysicalMaterial({ color: 0xc99f98, roughness: 0.7, transparent: true });
-  const cerebellum = new THREE.Mesh(cbG, sideMat); cerebellum.position.set(0, -0.58, -0.92); brain.add(cerebellum);
-  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.11, 1.0, 24), sideMat); stem.position.set(0, -0.95, -0.45); stem.rotation.x = 0.35; brain.add(stem);
+  const cerebellum = new THREE.Mesh(cbG, sideMat); order(cerebellum, -3); cerebellum.position.set(0, -0.58, -0.92); brain.add(cerebellum);
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.11, 1.0, 24), sideMat); order(stem, -3); stem.position.set(0, -0.95, -0.45); stem.rotation.x = 0.35; brain.add(stem);
 
   // lateral ventricles (enlarge with atrophy)
   const ventMat = new THREE.MeshStandardMaterial({ color: 0x4b6a84, transparent: true, opacity: 0, roughness: 0.3 });
-  const ventricles = [1, -1].map(s => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), ventMat); m.position.set(s * 0.17, 0.12, -0.02); m.scale.set(0.07, 0.1, 0.42); m.rotation.y = s * 0.12; brain.add(m); return m; });
+  const ventricles = [1, -1].map(s => { const m = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), ventMat); m.position.set(s * 0.17, 0.12, -0.02); m.scale.set(0.07, 0.1, 0.42); m.rotation.y = s * 0.12; order(m, -1); brain.add(m); return m; });
 
   // hippocampus
   const hippoMat = new THREE.MeshStandardMaterial({ color: 0xe0b56e, emissive: 0x3a2a10, roughness: 0.5, transparent: true, opacity: 0 });
@@ -202,24 +204,26 @@ function init(root) {
     b.addEventListener("click", () => { manual = true; clearInterval(timer); timer = null; go(i); });
     dotsEl.appendChild(b);
   });
+  const capSpans = steps.map(s => { const e = document.createElement("span"); e.textContent = s.c; capEl.appendChild(e); return e; });
   const tgt = new THREE.Vector3(); let wantDist = 4.2, cortexOp = 1;
   function go(i) {
     step = i; stepT = 0; const s = steps[i];
-    titleEl.textContent = (i + 1) + " · " + s.t; capEl.textContent = s.c;
+    titleEl.textContent = (i + 1) + " · " + s.t; capSpans.forEach((e, k) => e.classList.toggle("on", k === i));
     dotsEl.querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === i));
     tgt.set(...s.target); wantDist = s.dist; cortexOp = s.cortex;
   }
   go(0);
 
   const clock = new THREE.Clock();
-  function size() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  let raf = 0, lastTs = 0, drawn = false, rbcAll = 0;
+  function size() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); if (drawn) renderer.render(scene, camera); /* resizing clears the canvas */ }
   new ResizeObserver(size).observe(stage); size();
   let visible = false;
   new IntersectionObserver(es => {
     visible = es[0].isIntersecting;
     if (visible && !manual && !reduced && !timer) timer = setInterval(() => go((step + 1) % steps.length), 8000);
     if (!visible) { clearInterval(timer); timer = null; }
-    if (visible) { clock.getDelta(); requestAnimationFrame(loop); }
+    if (visible) { if (!raf) { clock.getDelta(); raf = requestAnimationFrame(loop); } }
   }, { threshold: 0.25 }).observe(root);
 
   /* ---------- animate ---------- */
@@ -227,8 +231,12 @@ function init(root) {
   const healthyCol = C(0x9cc29a), dysCol = C(0xd38b8f), cortexHealthy = C(0xd8b0a8), cortexAtrophic = C(0xb9a19c);
   const ease = k => Math.min(1, stepT / k);
 
-  function loop() {
+  function loop(ts) {
+    raf = 0;
     if (!visible) return;
+    raf = requestAnimationFrame(loop);
+    if (ts - lastTs < 12) return; // motion is tuned for 60 fps; skip extra frames on 120 Hz screens
+    lastTs = ts;
     const dt = Math.min(clock.getDelta(), 0.05), time = clock.elapsedTime; stepT += dt;
 
     // camera glides to the step's focus
@@ -247,9 +255,9 @@ function init(root) {
     const sc = 1 - 0.1 * atrophy; cortexGroup.scale.setScalar(cortexGroup.scale.x + (sc - cortexGroup.scale.x) * 0.06);
     cortexMat.color.copy(cortexHealthy).lerp(cortexAtrophic, atrophy);
     ventMat.opacity += ((step >= 3 ? 0.55 : 0) - ventMat.opacity) * 0.05;
-    ventricles.forEach(v => { const k = 1 + 0.9 * atrophy; v.scale.set(0.07 * k, 0.1 * k, 0.42 * (1 + 0.25 * atrophy)); });
+    ventricles.forEach(v => { v.visible = ventMat.opacity > 0.01; const k = 1 + 0.9 * atrophy; v.scale.set(0.07 * k, 0.1 * k, 0.42 * (1 + 0.25 * atrophy)); });
     hippoMat.opacity += ((step >= 3 ? 1 : 0) - hippoMat.opacity) * 0.05;
-    hippos.forEach(h => { const s = 1 - 0.45 * atrophy; h.scale.setScalar(h.scale.x + (s - h.scale.x) * 0.06); });
+    hippos.forEach(h => { h.visible = hippoMat.opacity > 0.01; const s = 1 - 0.45 * atrophy; h.scale.setScalar(h.scale.x + (s - h.scale.x) * 0.06); });
 
     // gut + microbes: dysbiosis spreads during step 1
     const dysFrac = step === 0 ? 0.08 + 0.55 * ease(5) : 0.63;
@@ -263,6 +271,7 @@ function init(root) {
     gut.scale.setScalar(1 + 0.03 * gutInfl * Math.sin(time * 2.2));
 
     // red blood cells: flow, and pile up behind clots from step 4
+    rbcAll += ((step >= 2 ? 1 : 0) - rbcAll) * 0.06;
     for (let i = 0; i < N_RBC; i++) {
       const r = rbc[i], br = branches[r.b];
       if (r.seg === "trunk") { r.t += r.sp; if (r.t >= 1) { r.seg = "branch"; r.t = 0; } trunk.getPointAt(Math.min(r.t, 1), dummy.position); }
@@ -273,8 +282,10 @@ function init(root) {
         if (r.t >= 1) { r.seg = "trunk"; r.t = 0; r.b = (Math.random() * 5) | 0; }
         br.c.getPointAt(Math.min(r.t, 1), dummy.position); brain.localToWorld(dummy.position);
       }
-      dummy.position.add(r.jit); r.rot += 0.05; dummy.rotation.set(r.rot, r.rot * 0.7, 0); dummy.scale.set(1, 0.45, 1);
-      if (!(step >= 2 || r.seg === "trunk") || (branches[r.b].blocked && step >= 3 && r.seg === "branch" && r.t > CLOT_T)) dummy.scale.setScalar(0.0001);
+      dummy.position.add(r.jit); r.rot += 0.05; dummy.rotation.set(r.rot, r.rot * 0.7, 0); 
+      // cells shrink away at the end of a vessel and grow back at the start, rather than blinking
+      const s = Math.max(0.0001, r.seg === "trunk" ? Math.min(1, r.t / 0.08) : Math.min(1, (1 - r.t) / 0.1) * rbcAll); dummy.scale.set(s, 0.45 * s, s);
+      if ((branches[r.b].blocked && step >= 3 && r.seg === "branch" && r.t > CLOT_T)) dummy.scale.setScalar(0.0001);
       dummy.updateMatrix(); rbcMesh.setMatrixAt(i, dummy.matrix);
     }
     rbcMesh.instanceMatrix.needsUpdate = true;
@@ -305,8 +316,9 @@ function init(root) {
         if (br.blocked && step >= 3 && u.t > CLOT_T - 0.03 && u.t < CLOT_T + 0.1) u.t = CLOT_T - 0.03;
         br.c.getPointAt(Math.min(u.t, 1), p.position); brain.localToWorld(p.position);
         if (step >= 3 && !br.blocked && u.t > 0.3 && Math.random() < 0.03) { u.phase = "leak"; u.leak.randomDirection().multiplyScalar(0.004); u.lt = 0; }
-        if (u.t >= 1) { u.phase = "gut"; u.t = Math.random(); }
-      } else { p.position.add(u.leak); u.lt += dt; if (u.lt > 2.5) { u.phase = "gut"; u.t = Math.random(); } }
+        if (u.t >= 1) { u.phase = "gut"; u.t = Math.random(); p.scale.setScalar(0.01); }
+      } else { p.position.add(u.leak); u.lt += dt; p.scale.setScalar(Math.max(0.01, 1 - u.lt / 2.5)); if (u.lt > 2.5) { u.phase = "gut"; u.t = Math.random(); } }
+      if (u.phase !== "leak") p.scale.setScalar(p.scale.x + (1 - p.scale.x) * 0.06);
       p.visible = step >= 1;
     });
 
@@ -316,14 +328,14 @@ function init(root) {
     nG.setDrawRange(0, alive);
     neuronMat.opacity += ((neuOn ? 0.9 : 0) - neuronMat.opacity) * 0.05;
     synMat.opacity += ((neuOn ? (step >= 5 ? 0.06 : 0.16) : 0) - synMat.opacity) * 0.05;
-    sigMat.opacity = neuOn ? (step >= 5 ? 0.35 : 0.95) : 0;
+    sigMat.opacity += ((neuOn ? (step >= 5 ? 0.35 : 0.95) : 0) - sigMat.opacity) * 0.06;
     const erratic = step === 4;
     signals.forEach((s, k) => {
       const u = s.userData; u.t += dt * (erratic ? 1.2 + Math.random() * 2.5 : 1.6);
       if (u.t >= 1) { u.t = 0; u.e = (Math.random() * edges.length) | 0; }
       const [a, b] = edges[u.e] || [0, 0];
       s.visible = neuOn && a < alive && b < alive && !(step >= 5 && k % 3);
-      s.position.lerpVectors(nPos[a], nPos[b], u.t);
+      s.position.lerpVectors(nPos[a], nPos[b], u.t); s.scale.setScalar(Math.max(0.01, Math.sin(Math.PI * u.t)));
     });
 
     // microglia activation + cytokine waves
@@ -340,7 +352,6 @@ function init(root) {
     });
 
     controls.update();
-    renderer.render(scene, camera);
-    requestAnimationFrame(loop);
+    renderer.render(scene, camera); drawn = true;
   }
 }
