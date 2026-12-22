@@ -237,6 +237,8 @@ p{margin:0 0 1em}
 .prose blockquote{border-left:3px solid var(--lime);margin:1em 0;padding:4px 18px;color:var(--muted)}
 .prose ol li,.prose ul li{margin-bottom:.4em}
 .prose input[type=checkbox]{accent-color:var(--lime)}
+.prose .refs{font-size:.88rem;overflow-wrap:anywhere}
+.prose .refs li:target{background:var(--panel)}
 
 /* ===== Contact ===== */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
@@ -369,3 +371,5 @@ p{margin:0 0 1em}
 .paper-title{font-weight:600;font-size:1.05rem}
 .paper-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:12px!important}
 .paper-tag{font-size:.75rem;color:var(--amber);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.cite-note p{overflow-wrap:anywhere}
+@media(max-width:600px){.post h1{font-size:2rem;hyphens:auto;overflow-wrap:break-word}}
