@@ -62,7 +62,7 @@ p{margin:0 0 1em}
 .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:1.8rem}
 .hero-legend{position:absolute;right:clamp(16px,4vw,40px);bottom:28px;z-index:2;display:flex;gap:18px;color:var(--muted)}
 .hero-legend .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
-.dot-microbe{background:var(--lime)} .dot-signal{background:var(--mag)} .dot-neuron{background:var(--cyan)}
+.dot-microbe{background:conic-gradient(#e08a6a 0 25%,#deb868 0 50%,#9cc29a 0 75%,#b094d6 0)} .dot-signal{background:var(--mag)} .dot-neuron{background:var(--cyan)}
 .scroll-cue{position:absolute;left:50%;bottom:26px;z-index:2;width:26px;height:42px;border:2px solid rgba(255,255,255,.35);border-radius:14px;transform:translateX(-50%)}
 .scroll-cue span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--lime);animation:cue 1.8s infinite}
 @media (max-width:700px){.hero-legend{display:none}}
