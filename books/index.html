@@ -1,0 +1,32 @@
+---
+layout: default
+title: Bookshelf
+body_class: page-books
+description: Books Anurag Tyagi is reading, from the science of the brain to fiction, with a personal overview of each.
+---
+{% assign shelves = "Science of the brain|The lab bench|How molecules, cells and circuits make a mind.;Fiction|The armchair|Stories for after the last sample is in the freezer.;Science & nature|The field notebook|Everything alive outside the skull.;Memoir & biography|Other lives|People, in their own words or someone else's.;Ideas & history|The long view|How we came to think the way we do.;Other|The odd corner|Books that refuse to be shelved." | split: ";" %}
+{% assign statuses = "Reading now,Up next,Finished" | split: "," %}
+<main class="blog-wrap">
+  <p class="mono kicker">Bookshelf</p>
+  <h1 style="font-size:clamp(2.4rem,6vw,4rem)">What I'm reading</h1>
+  <p class="muted" style="max-width:640px">Books from the lab bench to the armchair, sorted by genre. Pick one off the shelf to see what it's about and what I make of it.</p>
+  {% for s in shelves %}{% assign p = s | split: "|" %}{% assign on_shelf = site.books | where: "shelf", p[0] %}
+  {% if on_shelf.size > 0 %}
+  <section class="shelf">
+    <div class="shelf-head">
+      <h2>{{ p[1] }}</h2>
+      <p class="muted"><span class="mono shelf-genre">{{ p[0] | escape }}</span> {{ p[2] }}</p>
+    </div>
+    <div class="shelf-books">
+      {% for st in statuses %}{% assign group = on_shelf | where: "status", st %}{% for book in group %}
+      <a class="book" href="{{ book.url | relative_url }}">
+        {% include book-cover.html book=book %}
+        <span class="book-label"><span class="mono book-status{% if st == 'Reading now' %} is-now{% endif %}">{{ st }}</span><b>{{ book.title }}</b><span class="muted">{{ book.author }}</span></span>
+      </a>
+      {% endfor %}{% endfor %}
+    </div>
+  </section>
+  {% endif %}{% endfor %}
+  {% if site.books.size == 0 %}<p class="muted">The first books are on their way.</p>{% endif %}
+  <p class="muted small" style="margin-top:56px">Cover images from <a href="https://openlibrary.org" target="_blank" rel="noopener">Open Library</a>. Covers belong to their publishers and are shown to identify the books.</p>
+</main>

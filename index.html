@@ -459,11 +459,31 @@ body_class: page-home
   <p class="center"><a class="btn btn-ghost" href="{{ '/blog/' | relative_url }}">Blog →</a> <a class="btn btn-ghost" href="{{ '/protocols/' | relative_url }}">Protocols →</a> <a class="btn btn-ghost" href="{{ '/papers/' | relative_url }}">Paper of the month →</a></p>
 </section>
 
+<!-- ============ BOOKSHELF PREVIEW ============ -->
+{% assign reading = site.books | where: "status", "Reading now" %}
+{% if reading.size > 0 %}
+<section class="section" id="books">
+  <div class="section-head reveal">
+    <p class="mono kicker">11 · Bookshelf</p>
+    <h2>On my nightstand</h2>
+  </div>
+  <div class="shelf-books reveal">
+    {% for book in reading limit: 4 %}
+    <a class="book" href="{{ book.url | relative_url }}">
+      {% include book-cover.html book=book %}
+      <span class="book-label"><span class="mono book-status is-now">{{ book.shelf | escape }}</span><b>{{ book.title }}</b><span class="muted">{{ book.author }}</span></span>
+    </a>
+    {% endfor %}
+  </div>
+  <p class="center"><a class="btn btn-ghost" href="{{ '/books/' | relative_url }}">See the whole bookshelf →</a></p>
+</section>
+{% endif %}
+
 <!-- ============ CONTACT ============ -->
 <section class="section contact" id="contact">
   <div class="contact-grid">
     <div class="reveal">
-      <p class="mono kicker">11 · Connect</p>
+      <p class="mono kicker">{% if reading.size > 0 %}12{% else %}11{% endif %} · Connect</p>
       <h2>Let's talk science</h2>
       <p>I'm happy to hear from researchers, clinicians and students working on the microbiome, bile acids or neurodegeneration, or anyone with a question about a protocol on this site.</p>
       <div class="cite-note">

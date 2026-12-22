@@ -1,0 +1,27 @@
+---
+layout: default
+body_class: page-books
+---
+{% assign isbn = page.isbn | append: "" | remove: "-" | remove: " " %}{% assign overview = content | strip_html | strip %}
+<main class="post-wrap book-wrap">
+  <a class="back mono" href="{{ '/books/' | relative_url }}">← Bookshelf</a>
+  <article class="post">
+    <div class="book-top">
+      <div class="book-stand">{% include book-cover.html book=page %}</div>
+      <div>
+        <p class="mono kicker">{{ page.shelf | escape }}{% if page.status %} · {{ page.status }}{% endif %}</p>
+        <h1>{{ page.title }}</h1>
+        {% if page.subtitle %}<p class="lede">{{ page.subtitle }}</p>{% endif %}
+        <p>by {{ page.author }}{% if page.translator %}<br><span class="muted">translated by {{ page.translator }}</span>{% endif %}</p>
+        {% if page.publisher %}<p class="muted mono">{{ page.publisher }}{% if page.year %}, {{ page.year }}{% endif %}</p>{% endif %}
+        {% if isbn != "" %}<p><a class="btn btn-ghost" href="https://openlibrary.org/isbn/{{ isbn }}" target="_blank" rel="noopener">Find this book ↗</a></p>{% endif %}
+      </div>
+    </div>
+    <div class="prose">
+      {% if page.about %}<h2>What it's about</h2>
+      <p>{{ page.about }}</p>{% endif %}
+      <h2>My overview</h2>
+      {% if overview != "" %}{{ content }}{% elsif page.status == 'Reading now' %}<p class="muted">Still turning the pages. My thoughts will appear here.</p>{% else %}<p class="muted">My thoughts will appear here.</p>{% endif %}
+    </div>
+  </article>
+</main>
