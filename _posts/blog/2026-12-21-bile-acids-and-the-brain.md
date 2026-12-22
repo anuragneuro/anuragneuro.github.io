@@ -57,8 +57,6 @@ Trials offer a stricter test, and so far they are sobering. A pilot trial of TUD
 
 In Parkinson's disease, a 30-person trial found that high-dose UDCA was safe and shifted a brain-imaging marker of energy metabolism. The standard clinical motor score did not differ from placebo [<a href="#ref-23">23</a>]. None of this is a reason to buy bile acid supplements for your brain.
 
-My own PhD project looks at bile acid dysregulation in mouse models of Alzheimer's disease, so I have a stake in this question. The experiments I would most like to see change one bacterial enzyme at a time, measure bile acids in blood and brain, and follow what happens to vessels, microglia and memory in the same animals.
-
 ## Key takeaways
 
 - The liver makes primary bile acids, and gut bacteria convert them into secondary ones such as DCA and LCA.
