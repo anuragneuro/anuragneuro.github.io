@@ -47,19 +47,24 @@
     var caps = JSON.parse(fig.dataset.captions || "[]");
     var dots = fig.querySelector(".step-dots");
     var cap = fig.querySelector(".caption");
-    var step = 0, timer = null, manual = false;
+    var step = 0, timer = null, manual = false, unplay = null;
+    cap.classList.add("cap-stack");
+    var capSpans = caps.map(function (t) { var s = document.createElement("span"); s.textContent = t; cap.appendChild(s); return s; });
     caps.forEach(function (_, i) {
       var b = document.createElement("button");
       b.type = "button"; b.textContent = i + 1;
       b.setAttribute("aria-label", "Show step " + (i + 1));
-      b.addEventListener("click", function () { manual = true; stop(); show(i + 1); });
+      b.addEventListener("click", function () { manual = true; stop(); fig.classList.remove("play-" + (i + 1)); void fig.offsetWidth; show(i + 1); });
       dots.appendChild(b);
     });
     function show(n) {
       step = n;
-      for (var i = 1; i <= caps.length; i++) fig.classList.toggle("on-" + i, i <= n);
+      for (var i = 1; i <= caps.length; i++) { fig.classList.toggle("on-" + i, i <= n); if (i <= n) fig.classList.add("play-" + i); }
+      // later layers fade out first; only then are their animations reset, so nothing snaps back in view
+      clearTimeout(unplay);
+      unplay = setTimeout(function () { for (var k = n + 1; k <= caps.length; k++) fig.classList.remove("play-" + k); }, 750);
       dots.querySelectorAll("button").forEach(function (b, i) { b.classList.toggle("on", i === n - 1); });
-      cap.textContent = caps[n - 1] || "";
+      capSpans.forEach(function (s, i) { s.classList.toggle("on", i === n - 1); });
     }
     function tick() { show(step >= caps.length ? 1 : step + 1); }
     function start() { if (manual || timer) return; if (step === 0) show(1); timer = setInterval(tick, 3400); }
@@ -118,20 +123,30 @@
   }
 
   function build() {
+    var oW = W, oH = H, oD = dpr;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = cv.clientWidth; H = cv.clientHeight;
+    if (W === oW && H === oH && dpr === oD) return; // phones fire resize when the address bar moves
     cv.width = W * dpr; cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     var R = regions(), g = R.gut, b = R.brain;
+    if (oW && (oW < 760) === (W < 760)) { // same layout: stretch the scene instead of reshuffling it
+      var kx = W / oW, ky = H / oH;
+      microbes.forEach(function (m) { m.x *= kx; m.y *= ky; m.home = g; });
+      neurons.forEach(function (n) { n.x *= kx; n.y *= ky; n.ox *= kx; n.oy *= ky; });
+      signals.forEach(function (s) { s.sx *= kx; s.cx *= kx; s.sy *= ky; s.cy *= ky; });
+      dust.forEach(function (d) { d.x *= kx; d.y *= ky; });
+      return;
+    }
     var nM = W < 760 ? 26 : 46, nN = W < 760 ? 16 : 28;
     microbes = []; neurons = []; edges = []; signals = []; dust = [];
     for (var i = 0; i < nM; i++) {
-      microbes.push({ x: rand(g[0], g[1]), y: rand(g[2], g[3]), a: rand(0, 6.28), v: rand(0.15, 0.45),
+      microbes.push({ x: rand(g[0], g[1]), y: rand(g[2], g[3]), a: rand(0, 6.28), av: 0, v: rand(0.15, 0.45),
         rod: Math.random() < 0.65, len: rand(10, 18), home: g, ph: rand(0, 6.28) });
     }
     for (var j = 0; j < nN; j++) {
       var nx = rand(b[0], b[1]), ny = rand(b[2], b[3]);
-      neurons.push({ x: nx, y: ny, ox: nx, oy: ny, r: rand(2.5, 4.5), flash: 0, ph: rand(0, 6.28) });
+      neurons.push({ x: nx, y: ny, ox: nx, oy: ny, r: rand(2.5, 4.5), flash: 0, hit: 0, px: 0, py: 0, ph: rand(0, 6.28) });
     }
     var maxD = Math.max(90, (b[1] - b[0]) / 4.2);
     for (var p = 0; p < nN; p++) for (var q = p + 1; q < nN; q++) {
@@ -148,8 +163,15 @@
       col: Math.random() < 0.75 ? MAG : "214,174,106" });
   }
 
-  var last = 0, spawnAcc = 0;
+  // turn an angle towards a target by at most `max`, the short way round
+  function steer(a, target, max) {
+    var d = Math.atan2(Math.sin(target - a), Math.cos(target - a));
+    return a + Math.max(-max, Math.min(max, d));
+  }
+
+  var last = 0, spawnAcc = 0, raf = 0;
   function frame(ts) {
+    raf = 0;
     var dt = Math.min((ts - last) / 16.67 || 1, 3); last = ts;
     ctx.clearRect(0, 0, W, H);
 
@@ -164,9 +186,14 @@
       n.ph += 0.01 * dt;
       var dx = n.ox - mouse.x, dy = n.oy - mouse.y, dd = Math.sqrt(dx * dx + dy * dy);
       var push = dd < 120 ? (120 - dd) / 120 * 18 : 0;
-      n.x = n.ox + Math.cos(n.ph) * 3 + (dd ? dx / dd * push : 0);
-      n.y = n.oy + Math.sin(n.ph * 1.3) * 3 + (dd ? dy / dd * push : 0);
-      n.flash = Math.max(0, n.flash - 0.02 * dt);
+      var ez = Math.min(1, 0.12 * dt);
+      n.px += ((dd ? dx / dd * push : 0) - n.px) * ez;
+      n.py += ((dd ? dy / dd * push : 0) - n.py) * ez;
+      n.x = n.ox + Math.cos(n.ph) * 3 + n.px;
+      n.y = n.oy + Math.sin(n.ph * 1.3) * 3 + n.py;
+      // glow swells and fades instead of switching on in one frame
+      n.hit = Math.max(0, n.hit - 0.012 * dt);
+      n.flash += (n.hit * 0.6 - n.flash) * Math.min(1, 0.05 * dt);
     });
     edges.forEach(function (e) {
       var a = neurons[e[0]], b = neurons[e[1]], f = Math.max(a.flash, b.flash);
@@ -184,13 +211,13 @@
 
     // microbes
     microbes.forEach(function (m) {
-      m.a += rand(-0.08, 0.08) * dt; m.ph += 0.05 * dt;
+      m.av = (m.av + rand(-0.004, 0.004) * dt) * Math.pow(0.97, dt); m.a += m.av * dt; m.ph += 0.05 * dt;
       var dx = m.x - mouse.x, dy = m.y - mouse.y, dd = dx * dx + dy * dy;
-      if (dd < 100 * 100) { m.a = Math.atan2(dy, dx); }
+      if (dd < 100 * 100) { m.a = steer(m.a, Math.atan2(dy, dx), 0.12 * dt); }
       m.x += Math.cos(m.a) * m.v * dt; m.y += Math.sin(m.a) * m.v * dt;
       var h = m.home;
       if (m.x < h[0] || m.x > h[1] || m.y < h[2] || m.y > h[3]) {
-        m.a = Math.atan2((h[2] + h[3]) / 2 - m.y, (h[0] + h[1]) / 2 - m.x) + rand(-0.5, 0.5);
+        m.a = steer(m.a, Math.atan2((h[2] + h[3]) / 2 - m.y, (h[0] + h[1]) / 2 - m.x), 0.03 * dt);
       }
       ctx.save(); ctx.translate(m.x, m.y); ctx.rotate(m.a);
       ctx.shadowColor = "rgba(" + LIME + ",.9)"; ctx.shadowBlur = 4;
@@ -217,23 +244,24 @@
     for (var i = signals.length - 1; i >= 0; i--) {
       var sg = signals[i]; sg.t += sg.sp * dt;
       var ex = sg.n.x, ey = sg.n.y;
+      var vis = Math.max(0, Math.min(1, sg.t / 0.08, (1 - sg.t) / 0.12)); // fade in and out at the ends
       for (var k = 0; k < 6; k++) {
         var tt = Math.max(0, sg.t - k * 0.018), u = 1 - tt;
         var x = u * u * sg.sx + 2 * u * tt * sg.cx + tt * tt * ex;
         var y = u * u * sg.sy + 2 * u * tt * sg.cy + tt * tt * ey;
-        ctx.fillStyle = "rgba(" + sg.col + "," + (k === 0 ? 1 : 0.5 - k * 0.08) + ")";
-        if (k === 0) { ctx.shadowColor = "rgba(" + sg.col + ",1)"; ctx.shadowBlur = 6; }
+        ctx.fillStyle = "rgba(" + sg.col + "," + (k === 0 ? 1 : 0.5 - k * 0.08) * vis + ")";
+        if (k === 0) { ctx.shadowColor = "rgba(" + sg.col + "," + vis + ")"; ctx.shadowBlur = 6; }
         ctx.beginPath(); ctx.arc(x, y, k === 0 ? 3 : 2.2 - k * 0.3, 0, 6.28); ctx.fill();
         ctx.shadowBlur = 0;
       }
-      if (sg.t >= 1) { sg.n.flash = 1; signals.splice(i, 1); }
+      if (sg.t >= 1) { sg.n.hit = 1; signals.splice(i, 1); }
     }
 
-    if (running) requestAnimationFrame(frame);
+    if (running && !raf) raf = requestAnimationFrame(frame);
   }
 
   var running = false;
-  function play() { if (!running && !reduced) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
+  function play() { if (!running && !reduced) { running = true; last = performance.now(); if (!raf) raf = requestAnimationFrame(frame); } }
   function pause() { running = false; }
 
   build();
