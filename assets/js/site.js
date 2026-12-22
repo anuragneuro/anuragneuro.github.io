@@ -104,6 +104,36 @@
     });
   }
 
+  /* ---------- Visit counter ---------- */
+  // One browser session counts as one visit, so reloading or opening more pages does not inflate it.
+  // Only the live site adds to the count; previews just read it. If the service is down, the line stays hidden.
+  function countVisit() {
+    var live = location.hostname === window.SITE_HOST, counted = false;
+    try { counted = !!sessionStorage.getItem("visit-counted"); } catch (e) {}
+    fetch("https://abacus.jasoncameron.dev/" + (live && !counted ? "hit/" : "get/") + window.VISIT_COUNTER, { referrerPolicy: "no-referrer" })
+      .then(function (r) { if (!r.ok) throw new Error("counter " + r.status); return r.json(); })
+      .then(function (d) {
+        if (typeof d.value !== "number") return;
+        if (live) try { sessionStorage.setItem("visit-counted", "1"); } catch (e) {}
+        document.querySelectorAll("[data-visits]").forEach(function (el) { el.textContent = d.value.toLocaleString("en-US"); });
+        document.querySelectorAll(".visits").forEach(function (el) { el.hidden = false; });
+      })
+      .catch(function () {});
+  }
+  if (window.VISIT_COUNTER && window.fetch) countVisit();
+
+  /* ---------- Share buttons ---------- */
+  document.querySelectorAll("[data-share]").forEach(function (b) {
+    var label = b.textContent;
+    function say(t) { b.textContent = t; setTimeout(function () { b.textContent = label; }, 2500); }
+    b.addEventListener("click", function () {
+      var url = location.origin + location.pathname;
+      if (navigator.share) { navigator.share({ title: document.title, url: url }).catch(function () {}); return; }
+      if (!navigator.clipboard) { say(url); return; }
+      navigator.clipboard.writeText(url).then(function () { say("Link copied"); }, function () { say(url); });
+    });
+  });
+
   /* ---------- Hero: gut microbes → metabolite signals → neurons ---------- */
   var cv = document.getElementById("hero-canvas");
   if (!cv) return;

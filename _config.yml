@@ -4,6 +4,8 @@ url: https://anuragneuro.github.io
 markdown: kramdown
 kramdown:
   input: GFM
+# Visit counter (abacus.jasoncameron.dev, free, no account). Changing this name restarts the count at zero.
+visit_counter: colony-8c41f2e9b7/visits
 permalink: /blog/:year/:month/:title/
 exclude:
   - README.md

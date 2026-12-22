@@ -1,0 +1,8 @@
+---
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for p in site.html_pages %}<url><loc>{{ p.url | replace: 'index.html', '' | absolute_url | xml_escape }}</loc></url>
+{% endfor %}{% for p in site.posts %}<url><loc>{{ p.url | absolute_url | xml_escape }}</loc><lastmod>{{ p.date | date: '%Y-%m-%d' }}</lastmod></url>
+{% endfor %}{% for b in site.books %}<url><loc>{{ b.url | absolute_url | xml_escape }}</loc></url>
+{% endfor %}</urlset>

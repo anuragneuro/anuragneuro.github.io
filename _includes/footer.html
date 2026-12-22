@@ -1,5 +1,8 @@
 <footer class="footer">
   <p>© {{ site.time | date: '%Y' }} Anurag Tyagi · Medical College of Wisconsin · Milwaukee, WI</p>
+  <p>My own text, photos and figures may not be republished without my permission. Quoting with a citation is welcome. Protocols and papers belong to their original authors.</p>
+  <p class="visits mono" hidden><span class="visits-cells" aria-hidden="true"><i></i><i></i><i></i></span><b data-visits></b> visits so far</p>
   <p class="mono">Built with plain HTML, CSS &amp; JavaScript · hosted on GitHub Pages</p>
 </footer>
+<script>window.VISIT_COUNTER = {{ site.visit_counter | jsonify }}; window.SITE_HOST = {{ site.url | remove: "https://" | jsonify }};</script>
 <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
