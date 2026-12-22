@@ -422,3 +422,14 @@ p{margin:0 0 1em}
   .book-top{grid-template-columns:1fr;gap:28px}
   .book-stand{max-width:190px}
 }
+
+/* ===== Visit counter and share buttons ===== */
+.glance-foot{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:center;margin:0;padding:0 20px 36px}
+.visits{color:var(--muted)}
+.visits[hidden]{display:none}
+.visits b{color:var(--lime);font-weight:600}
+.visits-cells{margin-right:8px}
+.visits-cells i{display:inline-block;width:12px;height:6px;border-radius:3px;margin-right:3px;background:var(--lime);transform:rotate(-24deg)}
+.visits-cells i:nth-child(2){background:#e08a6a;transform:rotate(18deg)}
+.visits-cells i:nth-child(3){background:#b094d6;transform:rotate(-8deg)}
+.share{padding:9px 18px;font-size:.88rem}

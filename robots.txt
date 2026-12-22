@@ -1,0 +1,13 @@
+---
+---
+# Search engines and AI search tools are welcome. AI training crawlers are asked not to copy this site.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: CCBot
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: {{ '/sitemap.xml' | absolute_url }}
