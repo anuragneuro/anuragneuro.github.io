@@ -5,4 +5,5 @@
   <p class="mono">Built with plain HTML, CSS &amp; JavaScript · hosted on GitHub Pages</p>
 </footer>
 <script>window.VISIT_COUNTER = {{ site.visit_counter | jsonify }}; window.SITE_HOST = {{ site.url | remove: "https://" | jsonify }};</script>
-<script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+{% comment %} ?v= changes with every update, so browsers never pair a new page with an old saved script {% endcomment %}
+<script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
