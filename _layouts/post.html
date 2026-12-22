@@ -19,7 +19,7 @@ body_class: page-post
     </dl>{% endif %}
     <div class="prose">{{ content }}</div>
     {% if page.section == 'protocols' %}<p class="proto-safety muted">Shared for learning and discussion. Follow your own institution's biosafety, animal-use and chemical-safety rules, and check reagents and concentrations against the original source before use.</p>{% endif %}
-    <p><button class="btn btn-ghost share" type="button" data-share>Share this page</button></p>
+    <p><span class="spread" data-spread><button class="btn btn-ghost spread-open" type="button" aria-expanded="false">Share this page</button></span></p>
     <div class="cite-note">
       {% if page.section == 'papers' %}<h4>About this overview</h4>
       <p class="muted">This is my own summary and opinion. For the findings, cite the original paper linked above. Questions or a different take? Message me, preferably on <a href="https://www.linkedin.com/in/iamanuragtyagi" target="_blank" rel="noopener">LinkedIn</a>.</p>

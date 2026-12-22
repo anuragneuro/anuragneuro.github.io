@@ -122,19 +122,33 @@
   }
   if (window.VISIT_COUNTER && window.fetch) countVisit();
 
-  /* ---------- Share buttons ---------- */
-  document.querySelectorAll("[data-share]").forEach(function (b) {
-    var label = b.textContent;
-    function say(t) { b.textContent = t; setTimeout(function () { b.textContent = label; }, 2500); }
-    b.addEventListener("click", function () {
-      var url = location.origin + location.pathname;
-      function copy() {
-        if (!navigator.clipboard) { say(url); return; }
-        navigator.clipboard.writeText(url).then(function () { say("Link copied"); }, function () { say(url); });
-      }
-      if (!navigator.share) { copy(); return; }
-      // closing the share menu is fine; if the menu could not open at all, copy the link instead
-      navigator.share({ title: document.title, url: url }).catch(function (err) { if (err.name !== "AbortError") copy(); });
+  /* ---------- Share options ---------- */
+  // Class names avoid the word "share" because some ad blockers hide elements that use it.
+  document.querySelectorAll("[data-spread]").forEach(function (box) {
+    var open = box.querySelector("button"), list = document.createElement("span");
+    var url = location.origin + location.pathname, u = encodeURIComponent(url), t = encodeURIComponent(document.title);
+    list.className = "spread-list"; list.hidden = true;
+    function add(name, act) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = name;
+      b.addEventListener("click", function () { act(b); });
+      list.appendChild(b);
+    }
+    function site(address) { return function () { window.open(address, "_blank", "noopener"); }; }
+    add("LinkedIn", site("https://www.linkedin.com/sharing/share-offsite/?url=" + u));
+    add("WhatsApp", site("https://wa.me/?text=" + t + "%20" + u));
+    add("X", site("https://x.com/intent/post?text=" + t + "&url=" + u));
+    add("Email", function () { location.href = "mailto:?subject=" + t + "&body=" + u; });
+    add("Copy link", function (b) {
+      function say(text) { b.textContent = text; setTimeout(function () { b.textContent = "Copy link"; }, 2500); }
+      if (!navigator.clipboard) { say(url); return; }
+      navigator.clipboard.writeText(url).then(function () { say("Link copied"); }, function () { say(url); });
+    });
+    if (navigator.share) add("More…", function () { navigator.share({ title: document.title, url: url }).catch(function () {}); });
+    box.appendChild(list);
+    open.addEventListener("click", function () {
+      list.hidden = !list.hidden;
+      open.setAttribute("aria-expanded", String(!list.hidden));
     });
   });
 
