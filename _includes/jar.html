@@ -1,0 +1,14 @@
+<button class="jar" type="button" aria-pressed="{{ include.on }}" aria-controls="jar-note-{{ include.n }}">
+  <svg viewBox="0 0 120 170" aria-hidden="true">
+    <clipPath id="jar-{{ include.n }}"><path d="M24 26v8q-14 6-14 22v96q0 14 14 14h72q14 0 14-14V56q0-16-14-22v-8z"/></clipPath>
+    <g clip-path="url(#jar-{{ include.n }})" style="color:var(--{{ include.colour }})">
+      <rect class="jar-air" width="120" height="170"/>
+      <rect class="jar-fluid" y="{{ include.top }}" width="120" height="170"/>
+      <ellipse class="jar-top" cx="60" cy="{{ include.top }}" rx="56" ry="5"/>
+    </g>
+    <path class="jar-glass" d="M24 26v8q-14 6-14 22v96q0 14 14 14h72q14 0 14-14V56q0-16-14-22v-8z"/>
+    <path class="jar-shine" d="M19 60v84"/>
+    <rect class="jar-lid" x="19" y="8" width="82" height="19" rx="4"/>
+  </svg>
+  <span>{{ include.claim }}</span>
+</button>

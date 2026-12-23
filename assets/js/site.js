@@ -165,7 +165,7 @@
   var cv = document.getElementById("hero-canvas");
   if (!cv) return;
   var ctx = cv.getContext("2d");
-  var W, H, dpr, microbes = [], neurons = [], edges = [], signals = [], pulses = [], dust = [], sprites = {}, glow;
+  var W, H, dpr, microbes = [], neurons = [], edges = [], signals = [], pulses = [], dust = [], sprites = {}, glow, big = 1;
   var CYAN = "134,174,203", MAG = "211,139,143", AMBER = "214,174,106";
   // the cursor stirs the scene: vx/vy is its smoothed speed, which carries nearby cells along
   var mouse = { x: -999, y: -999, lx: null, ly: null, vx: 0, vy: 0 };
@@ -293,16 +293,17 @@
       dust.forEach(function (d) { d.x *= kx; d.y *= ky; });
       return;
     }
+    big = Math.min(1.6, Math.max(1, W / 1600)); // cells grow with a very wide window, as the text does
     var nM = W < 760 ? 58 : 130, nN = W < 760 ? 40 : 100;
     microbes = []; neurons = []; edges = []; signals = []; pulses = []; dust = [];
     scatter(nM, g).forEach(function (p, i) {
       var kind = MIX[i % MIX.length], swim = KINDS[kind].swim;
       microbes.push({ x: p[0], y: p[1], a: rand(0, 6.28), av: 0, v: swim ? rand(0.55, 1.15) : rand(0.12, 0.28),
-        kx: 0, ky: 0, kind: kind, size: rand(0.75, 1.2), home: g, ph: rand(0, 6.28), turn: rand(40, 260) });
+        kx: 0, ky: 0, kind: kind, size: rand(0.75, 1.2) * big, home: g, ph: rand(0, 6.28), turn: rand(40, 260) });
     });
     microbes.sort(function (m, n) { return m.size - n.size; }); // larger cells in front
     scatter(nN, b, true).forEach(function (p, i) {
-      neurons.push({ x: p[0], y: p[1], ox: p[0], oy: p[1], r: i % 6 === 0 ? rand(4, 5.2) : rand(1.8, 3.4),
+      neurons.push({ x: p[0], y: p[1], ox: p[0], oy: p[1], r: (i % 6 === 0 ? rand(4, 5.2) : rand(1.8, 3.4)) * big,
         flash: 0, hit: 0, near: 0, px: 0, py: 0, ph: rand(0, 6.28), links: [] });
     });
     wire();
@@ -366,7 +367,7 @@
     var k = KINDS[m.kind], s, t;
     ctx.save();
     ctx.translate(m.x, m.y); ctx.rotate(m.a); ctx.scale(m.size, m.size);
-    ctx.globalAlpha = 0.6 + (m.size - 0.75) * 0.8;
+    ctx.globalAlpha = Math.min(1, 0.6 + (m.size / big - 0.75) * 0.8);
     if (k.shape === "spiral") {
       ctx.beginPath();
       for (s = -14; s <= 14; s += 1.4) {
@@ -503,3 +504,55 @@ document.querySelectorAll(".chips").forEach((bar) => {
     cards.forEach((card) => { card.style.display = !b.dataset.cat || card.dataset.cat === b.dataset.cat ? "" : "none"; });
   });
 });
+
+/* ---------- bile acid figure: a microbe turns cholic acid into deoxycholic acid ---------- */
+(function () {
+  const fig = document.getElementById("bileacid");
+  if (!fig) return;
+  const go = fig.querySelector(".ba-go");
+  let timer = 0;
+  const show = (done) => {
+    fig.classList.remove("at");
+    fig.classList.toggle("is-dca", done);
+    go.textContent = done ? "Start again" : "Let a gut microbe in";
+  };
+  go.hidden = false;
+  go.addEventListener("click", () => {
+    if (fig.classList.contains("at")) return; // the microbe is already on its way
+    clearTimeout(timer);
+    if (fig.classList.contains("is-dca")) return show(false);
+    if (matchMedia("(prefers-reduced-motion:reduce)").matches || document.documentElement.classList.contains("still")) return show(true);
+    fig.classList.add("at");
+    timer = setTimeout(() => show(true), 950);
+  });
+})();
+
+/* ---------- evidence jars ---------- */
+document.querySelectorAll(".jar").forEach((jar, i, all) => {
+  jar.addEventListener("click", () => {
+    all.forEach((j) => {
+      j.setAttribute("aria-pressed", String(j === jar));
+      document.getElementById(j.getAttribute("aria-controls")).classList.toggle("on", j === jar);
+    });
+  });
+});
+
+/* ---------- posts: contents list built from the headings ---------- */
+(function () {
+  const toc = document.querySelector(".toc"), heads = [...document.querySelectorAll(".prose h2[id]")];
+  if (!toc || heads.length < 2) return;
+  const wide = matchMedia("(min-width:1000px)"), fit = () => { toc.open = wide.matches; };
+  const links = heads.map((h) => {
+    const a = document.createElement("a"), li = document.createElement("li");
+    a.href = "#" + h.id; a.textContent = h.textContent;
+    li.append(a); toc.querySelector("ol").append(li);
+    return a;
+  });
+  fit(); wide.addEventListener("change", fit);
+  toc.hidden = false;
+  const mark = () => {
+    const at = heads.filter((h) => h.getBoundingClientRect().top < 140).length - 1; // the last heading above the reading line
+    links.forEach((a, i) => { i === at ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); });
+  };
+  addEventListener("scroll", mark, { passive: true }); mark();
+})();

@@ -6,13 +6,17 @@ description: Overviews of papers Anurag Tyagi has read, presented or found inter
 ---
 {% assign posts = site.posts | where_exp: "p", "p.section == 'papers'" %}
 <main class="blog-wrap" id="main">
+  <div class="list-head">
+  <div>
   <h1>Paper of the month</h1>
   <p class="muted intro">Each month, one paper I read, presented at journal club, or simply found interesting: what it asked, what it found, and what I think it leaves open. Every overview links to the original paper.</p>
-  <div class="cite-note intro">
+  </div>
+  <div class="cite-note">
     <h2>Please cite the original work</h2>
     <p>All I am doing here is putting the resources I use in one place, so that peers working in a similar field can easily find them. Please cite the original work for any protocol or paper I have used here.</p>
   </div>
-  <div class="post-grid" style="margin-top:40px">
+  </div>
+  <div class="post-grid">
     {% for post in posts %}
     <a class="post-card" href="{{ post.url | relative_url }}">
       <span class="mono">{{ post.date | date: '%B %Y' }}{% if post.why %} · {{ post.why }}{% endif %}</span>
