@@ -1,8 +1,12 @@
-{%- comment -%} One book cover. Uses the uploaded image if there is one, otherwise Open Library's cover for the ISBN.
-The drawn cover underneath shows whenever neither loads. Pass book=<a book>. {%- endcomment -%}
+{%- comment -%} One book cover. Uses the uploaded image if there is one, then the copy saved in
+assets/img/covers/ (see .github/workflows/book-covers.yml), then Open Library while a new book's copy is being saved.
+The drawn cover underneath shows whenever none of them loads. Pass book=<a book>. {%- endcomment -%}
 {%- assign isbn = include.book.isbn | append: "" | remove: "-" | remove: " " -%}
+{%- assign saved_path = "/assets/img/covers/" | append: isbn | append: ".jpg" -%}
+{%- assign saved = site.static_files | where: "path", saved_path | first -%}
 <span class="cover{% if include.book.shelf == 'Fiction' %} cover-warm{% endif %}">
   <span class="cover-drawn" aria-hidden="true"><b>{{ include.book.title | escape }}</b><i>{{ include.book.author | escape }}</i></span>
   {% if include.book.cover and include.book.cover != "" %}<img src="{{ include.book.cover | relative_url }}" alt="Cover of {{ include.book.title | escape }}" onerror="this.remove()">
+  {% elsif saved %}<img src="{{ saved_path | relative_url }}" alt="Cover of {{ include.book.title | escape }}" onerror="this.remove()">
   {% elsif isbn != "" %}<img src="https://covers.openlibrary.org/b/isbn/{{ isbn }}-L.jpg?default=false" alt="Cover of {{ include.book.title | escape }}" onerror="this.remove()">{% endif %}
 </span>

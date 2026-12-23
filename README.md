@@ -31,7 +31,7 @@ You can also add a file directly on GitHub: put it in `_posts/blog/` or `_posts/
 
 ## Adding a book
 
-In Pages CMS, open **Bookshelf** and click **Add an entry**. Fill in the title, author and genre shelf, and paste the ISBN from the back of the book: the front cover then comes from Open Library by itself. If the wrong cover or none appears, upload your own under **Cover image**. Write your thoughts in **My overview** whenever you're ready, and change **Status** when you finish the book.
+In Pages CMS, open **Bookshelf** and click **Add an entry**. Fill in the title, author and genre shelf, and paste the ISBN from the back of the book: the front cover is then fetched from Open Library, and a copy is saved in `assets/img/covers/` within a few minutes. If the wrong cover or none appears, upload your own under **Cover image**. Write your thoughts in **My overview** whenever you're ready, and change **Status** when you finish the book.
 
 The shelves and their order are set at the top of `books/index.html`. A new genre has to be added both there and in `.pages.yml`.
 
