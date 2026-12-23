@@ -42,6 +42,9 @@ function init(root) {
     tgt.set(...s.target); wantDist = s.dist; cortexOp = s.cortex; wake();
   }
   go(0);
+  // chosen from "The chain I'm testing" on the first screen, possibly before this file had loaded
+  const pick = () => { const b = dotsEl.children[root.dataset.step]; if (b) b.click(); };
+  root.addEventListener("pickstep", pick); pick();
 
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }

@@ -22,8 +22,10 @@ body_class: page-home
     </div>
   </div>
   <button class="btn btn-ghost motion motion-hero" type="button" data-motion hidden>Pause animations</button>
-  <a class="scroll-cue" href="#glance" aria-label="Scroll down"><span></span></a>
+  <a class="scroll-cue" href="#chain" aria-label="Scroll down"><span></span></a>
 </section>
+
+{% include chain.html %}
 
 <!-- ============ AT A GLANCE ============ -->
 <section class="glance" id="glance">
@@ -405,6 +407,7 @@ body_class: page-home
     <li class="pub reveal"><span class="pub-year mono">2019 – 2021</span><div><h3>M.Sc., Zoology</h3><p class="muted">Chaudhary Charan Singh University, Uttar Pradesh, India. Grade 7.72</p></div></li>
     <li class="pub reveal"><span class="pub-year mono">2016 – 2019</span><div><h3>B.Sc., Life Sciences</h3><p class="muted">Sri Aurobindo College, University of Delhi. Grade 8.10</p></div></li>
   </ol>
+  {% include bile-acid.html %}
 </section>
 
 <!-- ============ IN THE LAB ============ -->
@@ -471,6 +474,7 @@ body_class: page-home
       <span class="book-label"><span class="mono book-status is-now">{{ book.shelf | escape }}</span><b>{{ book.title }}</b><span class="muted">{{ book.author }}</span></span>
     </a>
     {% endfor %}
+    {% include evidence-jars.html %}
   </div>
   <p class="center"><a class="btn btn-ghost" href="{{ '/books/' | relative_url }}">See the whole bookshelf</a></p>
 </section>
@@ -508,6 +512,11 @@ body_class: page-home
 <script type="module">
   // three.js is large, so the 3D model loads only as the reader gets near it
   const model = document.getElementById("brain3d");
+  // the links in "The chain I'm testing" open the model at their own step
+  document.querySelectorAll("[data-step]").forEach((a) => a.addEventListener("click", () => {
+    model.dataset.step = a.dataset.step;
+    model.dispatchEvent(new Event("pickstep"));
+  }));
   new IntersectionObserver((seen, io) => {
     if (!seen[0].isIntersecting) return;
     io.disconnect();

@@ -3,9 +3,18 @@ layout: default
 body_class: page-post
 ---
 <main class="post-wrap" id="main">
-  {% if page.section == 'protocols' %}<a class="back mono" href="{{ '/protocols/' | relative_url }}">← All protocols</a>{% elsif page.section == 'papers' %}<a class="back mono" href="{{ '/papers/' | relative_url }}">← All papers</a>{% else %}<a class="back mono" href="{{ '/blog/' | relative_url }}">← All posts</a>{% endif %}
+  {% assign text = content | split: '<h2 id="references"' %}{% assign minutes = text[0] | strip_html | number_of_words | divided_by: 220 | plus: 1 %}
+  <div class="post-cols">
+  <aside class="post-side">
+    {% if page.section == 'protocols' %}<a class="back mono" href="{{ '/protocols/' | relative_url }}">← All protocols</a>{% elsif page.section == 'papers' %}<a class="back mono" href="{{ '/papers/' | relative_url }}">← All papers</a>{% else %}<a class="back mono" href="{{ '/blog/' | relative_url }}">← All posts</a>{% endif %}
+    <dl class="post-facts">
+      <div><dt>Published</dt><dd>{{ page.date | date: '%B %-d, %Y' }}</dd></div>
+      {% if page.category %}<div><dt>Type</dt><dd>{{ page.category }}</dd></div>{% endif %}
+      <div><dt>Reading time</dt><dd>about {{ minutes }} min</dd></div>
+    </dl>
+    <details class="toc" hidden><summary>On this page</summary><ol></ol></details>
+  </aside>
   <article class="post">
-    <p class="mono kicker">{{ page.date | date: '%B %-d, %Y' }}{% if page.category %} · {{ page.category }}{% endif %}</p>
     <h1>{{ page.title }}</h1>
     {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
     {% if page.section == 'papers' %}<div class="paper-box">
@@ -31,4 +40,5 @@ body_class: page-post
       <p class="muted">Using this protocol or information? Please cite or acknowledge it. Questions welcome, preferably on <a href="https://www.linkedin.com/in/iamanuragtyagi" target="_blank" rel="noopener">LinkedIn</a>.</p>{% endif %}
     </div>
   </article>
+  </div>
 </main>

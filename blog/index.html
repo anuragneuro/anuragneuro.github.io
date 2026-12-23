@@ -6,11 +6,15 @@ description: Science notes, project updates and methods by Anurag Tyagi.
 ---
 {% assign posts = site.posts | where_exp: "p", "p.section == 'blog'" %}
 <main class="blog-wrap" id="main">
+  <div class="list-head">
+  <div>
   <h1>Blog</h1>
   <p class="muted intro">Plain-language writing on the gut microbiome, bile acids and neurodegeneration: what I'm working on, papers I find interesting, and why I choose the methods I do. Looking for step-by-step bench methods? See <a href="{{ '/protocols/' | relative_url }}">Protocols</a>.</p>
-  <div class="cite-note intro">
+  </div>
+  <div class="cite-note">
     <h2>Using my content</h2>
     <p>If you use any information from this site, please cite or acknowledge it in any way you can, for example: <em>Tyagi, A. (year). Title of the post. anuragneuro.github.io</em>. Questions are welcome through any channel on the <a href="{{ '/#contact' | relative_url }}">contact section</a>; <a href="https://www.linkedin.com/in/iamanuragtyagi" target="_blank" rel="noopener">LinkedIn</a> is preferred.</p>
+  </div>
   </div>
   {% assign cats = posts | map: "category" | compact | uniq %}
   {% if cats.size > 1 %}<div class="chips" data-filter=".post-grid">
