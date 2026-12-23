@@ -6,10 +6,11 @@
   var AC = window.AudioContext || window.webkitAudioContext;
   if (!AC || !document.querySelector("[data-sound]")) return;
 
-  var VOLUME = 0.4; // everything at once; the levels below only set the balance between sounds
+  var VOLUME = 0.28; // everything at once; the levels below only set the balance between sounds
   var on = false, ctx = null, out, room, music, lastSignal = 0;
 
-  function saved() { try { return localStorage.getItem("sound") === "1"; } catch (e) { return false; } }
+  // remembered only until the tab is closed, so every new visit starts silent
+  function saved() { try { return sessionStorage.getItem("sound") === "1"; } catch (e) { return false; } }
   function hz(midi) { return 440 * Math.pow(2, (midi - 69) / 12); }
 
   /* ---------- the room: everything passes a gentle limiter, and most sounds get a soft echo ---------- */
@@ -160,7 +161,7 @@
   }
   function set(value) {
     on = value; show();
-    try { on ? localStorage.setItem("sound", "1") : localStorage.removeItem("sound"); } catch (e) {}
+    try { on ? sessionStorage.setItem("sound", "1") : sessionStorage.removeItem("sound"); } catch (e) {}
     if (on) { if (ctx) out.gain.setTargetAtTime(VOLUME, ctx.currentTime, 0.02); play("on"); }
     else if (ctx) { // fade, so nothing clicks, then let the audio hardware rest
       out.gain.setTargetAtTime(0, ctx.currentTime, 0.06);
@@ -169,7 +170,7 @@
   }
   document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-sound]")) set(!on); });
 
-  // on a fresh visit with sound left on, some browsers wait for the first click, tap or key press
+  // after a reload with sound on, some browsers wait for the first click, tap or key press
   ["click", "keydown", "touchend"].forEach(function (type) {
     document.addEventListener(type, function (e) {
       if (!on || (e.target.closest && e.target.closest("[data-sound]"))) return;
