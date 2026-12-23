@@ -1,6 +1,6 @@
 # anuragneuro.github.io
 
-Personal research website of Anurag Tyagi, built with Jekyll (which GitHub Pages runs automatically) plus plain HTML, CSS and JavaScript. The only JavaScript library is three.js, stored in `assets/vendor/` and loaded when a reader nears the 3D model.
+Personal research website of Anurag Tyagi, built with Jekyll (which GitHub Pages runs automatically) plus plain HTML, CSS and JavaScript. The only JavaScript library is three.js, stored in `assets/vendor/` and loaded when a reader nears the 3D model or opens the 3D brain page.
 
 ## Where things live
 
@@ -12,6 +12,8 @@ Personal research website of Anurag Tyagi, built with Jekyll (which GitHub Pages
 | Sound effects (off until the reader presses Sound in the menu) | `assets/js/sound.js` |
 | From gut to brain (game at /play/) | `play/index.html`, text and sources in `_data/journeys.yml`, 3D in `assets/js/gut-brain.js` |
 | Downloadable CV | `assets/cv/Anurag_Tyagi_CV.pdf` |
+| 3D brain page | `brain/index.html`, `assets/js/brain-atlas.js`; the text for each part is in `_data/brain.yml` |
+| 3D brain shapes | `assets/data/brain-atlas.bin`, made from the Allen Human Reference Atlas 3D (CC BY 4.0, credited on the page; keep the credit) |
 | Photos | `assets/img/lab/`, `assets/img/gallery/` |
 | Blog posts | `_posts/blog/` (listed at /blog/) |
 | Protocols | `_posts/protocols/` (listed at /protocols/) |
