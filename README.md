@@ -10,7 +10,6 @@ Personal research website of Anurag Tyagi, built with Jekyll (which GitHub Pages
 | Styles / colours | `assets/css/site.css` |
 | Hero animation, project animation player, lightbox | `assets/js/site.js` |
 | Sound effects (off until the reader presses Sound in the menu) | `assets/js/sound.js` |
-| From gut to brain (game at /play/) | `play/index.html`, text and sources in `_data/journeys.yml`, 3D in `assets/js/gut-brain.js` |
 | Downloadable CV | `assets/cv/Anurag_Tyagi_CV.pdf` |
 | 3D brain page | `brain/index.html`, `assets/js/brain-atlas.js`; the text for each part is in `_data/brain.yml` |
 | 3D brain shapes | `assets/data/brain-atlas.bin`, made from the Allen Human Reference Atlas 3D (CC BY 4.0, credited on the page; keep the credit) |
