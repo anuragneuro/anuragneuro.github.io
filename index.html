@@ -95,6 +95,10 @@ body_class: page-home
       <li><strong>Open questions:</strong> these human data are associations, so they can't show which comes first. Not all bile acids act the same way; some are studied as potentially protective. Whether bile acid changes <em>cause</em> early neurovascular injury and inflammation in AD is what my project tests, in AD mouse models and in human stool microbiome data.</li>
     </ul>
   </details>
+  <a class="to-atlas reveal" href="{{ '/brain/' | relative_url }}">
+    <img src="{{ '/assets/img/brain-atlas.jpg' | relative_url }}" width="1400" height="560" alt="A human brain drawn as clear glass, with both hippocampi lit up in gold inside it" loading="lazy">
+    <span class="to-atlas-text"><b>Explore the human brain</b><span>The model above is a sketch. This one follows real anatomy, averaged from 152 people. Turn it, open it up and find {% assign n = 0 %}{% for g in site.data.brain %}{% assign n = n | plus: g.items.size %}{% endfor %}{{ n }} parts by name.</span><span class="btn btn-primary">Open the 3D brain</span></span>
+  </a>
 </section>
 
 <!-- ============ LABS ============ -->

@@ -1,0 +1,57 @@
+---
+layout: default
+title: Explore the brain in 3D
+body_class: page-brain
+description: Turn a real 3D brain, open it up and click on its parts to see what each one is called and what it does.
+---
+{% assign total = 0 %}{% for g in site.data.brain %}{% assign total = total | plus: g.items.size %}{% endfor %}
+<main class="brain-wrap" id="main">
+  <div class="brain-head">
+    <h1>Find your way around a brain</h1>
+    <p class="muted intro">Drag to turn it, scroll or pinch to zoom, and click any part to see what it does.</p>
+  </div>
+  <div class="atlas" id="atlas" data-file="{{ '/assets/data/brain-atlas.bin' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <div class="atlas-stage" role="group" aria-label="3D model of a human brain. Use the list of parts to explore it with a keyboard.">
+      <div class="atlas-views" role="group" aria-label="How much of the brain to show" hidden>
+        <button type="button" data-view="whole" aria-pressed="true">Whole</button><button type="button" data-view="half" aria-pressed="false">Cut in half</button><button type="button" data-view="deep" aria-pressed="false">Deep parts</button>
+      </div>
+      <p class="atlas-load" role="status" hidden>Loading the brain…</p>
+      <span class="atlas-tip" aria-hidden="true" hidden></span>
+      <span class="atlas-pin" aria-hidden="true" hidden></span>
+      <div class="atlas-tools" hidden>
+        <div class="atlas-sides" role="group" aria-label="Look from">
+          <button type="button" data-side="left">Left</button><button type="button" data-side="front">Front</button><button type="button" data-side="top">Top</button><button type="button" data-side="back">Back</button><button type="button" data-side="below">Below</button>
+        </div>
+        <label class="atlas-apart"><span>Pull apart</span><input type="range" id="atlas-apart" min="0" max="100" value="0"></label>
+        <div class="atlas-zoom"><button type="button" data-zoom="0.8" aria-label="Zoom in">+</button><button type="button" data-zoom="1.25" aria-label="Zoom out">−</button></div>
+      </div>
+    </div>
+    <div class="atlas-card" aria-live="polite">
+      <div class="atlas-hello"><h2>{{ total }} parts to find</h2><p>Click one on the brain or in the list. If it lies deep, the outside turns to glass so you can see it.</p></div>
+      {% for g in site.data.brain %}{% for s in g.items %}
+      <article class="atlas-part" id="part-{{ s.id }}">
+        <h2>{{ s.name }}</h2>
+        {% if s.latin %}<p class="atlas-latin">{{ s.latin }}</p>{% endif %}
+        <p>{{ s.does }}</p>
+        <p class="muted">{{ s.where }}</p>
+        {% if s.ad %}<p class="atlas-ad"><b>In Alzheimer's</b> {{ s.ad }} <a href="{{ s.adurl }}" target="_blank" rel="noopener">{{ s.adsrc }}</a></p>{% endif %}
+        <p class="atlas-src">Source: <a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.src }}</a></p>
+      </article>
+      {% endfor %}{% endfor %}
+      <div class="atlas-step" hidden><button class="btn btn-ghost" type="button" data-step-part="-1">Previous</button><button class="btn btn-ghost" type="button" data-step-part="1">Next</button><button class="atlas-clear" type="button">Show everything</button></div>
+    </div>
+    <nav class="atlas-list" aria-label="Parts of the brain">
+      {% for g in site.data.brain %}
+      <h3>{{ g.group }}</h3>
+      <ul>{% for s in g.items %}<li><a href="#part-{{ s.id }}" data-part="{{ s.id }}"><i></i>{{ s.name }}</a></li>{% endfor %}</ul>
+      {% endfor %}
+    </nav>
+  </div>
+  <div class="atlas-about muted">
+    <p><b>What you are looking at.</b> The shapes come from the <a href="https://community.brain-map.org/t/allen-human-reference-atlas-3d-2020-new/405" target="_blank" rel="noopener">Allen Human Reference Atlas, 3D (2020)</a> by Ding and colleagues, drawn on an average of 152 people's MRI scans. The surface meshes are from the <a href="https://github.com/hubmapconsortium/ccf-3d-reference-object-library" target="_blank" rel="noopener">Human Reference Atlas 3D library</a> (HuBMAP). Both are shared under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+    <p><b>What was changed.</b> Small regions are joined into {{ total }} larger parts, the surfaces are simplified, and eight labels that were swapped in the mesh file are corrected. The colours are only there to tell parts apart. One half was drawn and mirrored, so real left and right differences are not shown. This is for learning, not for medical use.</p>
+  </div>
+</main>
+<script type="module">
+  import("{{ '/assets/js/brain-atlas.js' | relative_url }}?v={{ site.time | date: '%s' }}").then((m) => m.start());
+</script>
