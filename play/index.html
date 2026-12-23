@@ -1,67 +1,57 @@
 ---
 layout: default
-title: The bile acid run
+title: From gut to brain
 body_class: page-play
-description: A short game about how the body recycles bile acids. Steer one molecule through the gut and see how many trips it survives.
+description: Steer a molecule made by gut microbes along the real routes to the brain, and see what it may do there and how sure we are.
 ---
-<main class="blog-wrap run-page" id="main">
-  <h1>The bile acid run</h1>
-  <p class="muted intro">You are one bile acid, fresh from the liver. Get through the gut and back home as many times as you can.</p>
+{% assign J = site.data.journeys %}{% assign evs = "known|Well established,people|Seen in people,animals|Seen in animals,lab|Seen in the lab,open|Not known yet" | split: "," %}
+<main class="blog-wrap" id="main">
+  <h1>From gut to brain</h1>
+  <p class="muted intro">Your gut microbes make molecules all day. Follow one and see whether it, or only its signal, reaches the brain.</p>
 
-  <section class="run" id="run" aria-label="The bile acid run, a game">
-    <div class="run-bar">
-      <ol class="run-map" aria-hidden="true"><li>Small intestine<i></i></li><li>Ileum<i></i></li><li>Colon<i></i></li></ol>
-      <p class="run-count"><span>Trips <b data-now>0</b></span><span>Fat <b data-fat>0</b></span></p>
-      <button class="btn btn-ghost run-hold" type="button" hidden>Pause</button>
-    </div>
-    <div class="run-stage">
-      <canvas tabindex="-1" role="img" aria-label="The inside of the gut, with your bile acid molecule on the left. Steer with the up and down arrow keys, a mouse or a finger."></canvas>
-      <div class="run-card run-intro">
-        <h2>Find your way home</h2>
-        <p>Move your mouse, drag a finger, or use the up and down arrow keys.</p>
-        <button class="btn btn-primary" type="button" data-go>Start</button>
-        <ul>
-          <li><b class="run-fat">Fat droplets</b> Bump them to break them up.</li>
-          <li><b class="run-fibre">Fibre</b> It catches you for a moment.</li>
-          <li><b class="run-gate">Transporters</b> They carry you back to the liver.</li>
-          <li><b class="run-microbe">Microbes</b> Missed every transporter? They can change you so you slip through the wall.</li>
-        </ul>
-        <noscript><p>This game needs JavaScript.</p></noscript>
+  <section class="gb" id="gb" aria-label="From gut to brain, an interactive journey" data-brain="{{ '/assets/data/brain-atlas.bin' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <script type="application/json" id="gb-data">{{ J | jsonify }}</script>
+    <script type="application/json" id="gb-shapes">{{ site.data.molecules | jsonify }}</script>
+    <div class="gb-stage">
+      <p class="gb-fail" hidden>Your browser could not start 3D graphics. The findings are listed below.</p>
+      <div class="gb-pick">
+        <h2>Choose a molecule</h2>
+        <div class="gb-mols">{% for m in J.molecules %}
+          <button type="button" data-mol="{{ m.id }}"><b>{{ m.name }}</b><span>{{ m.made }}</span></button>{% endfor %}
+        </div>
       </div>
-      <div class="run-card run-paused" hidden><h2>Paused</h2><button class="btn btn-primary" type="button">Carry on</button></div>
-      <div class="run-card run-over" hidden>
-        <p class="muted">You left in the stool after</p>
-        <h2 data-trips>0 trips</h2>
-        <p data-verdict></p>
-        <p class="muted" data-tally></p>
-        <button class="btn btn-primary" type="button" data-go>Play again</button>
-      </div>
+      <div class="gb-card" hidden></div>
+      <div class="gb-card gb-paused" hidden><h2>Paused</h2><button class="btn btn-primary" type="button">Carry on</button></div>
+      <p class="gb-tally" hidden><b>24</b> of 24 left</p>
+      <button class="btn btn-ghost gb-hold" type="button" hidden>Pause</button>
+      <div class="gb-fade" aria-hidden="true"></div>
     </div>
-    <p class="run-say" aria-live="polite"></p>
+    <p class="gb-say" aria-live="polite"></p>
+    <aside class="gb-side" aria-label="Where you are in the body">
+      {% include gut-brain-map.html %}
+      <ol class="gb-steps">
+        <li data-leg="make">Made in the gut</li><li data-leg="wall">Through the gut wall</li><li data-leg="liver">Liver</li><li data-leg="body">Heart and arteries</li><li data-leg="barrier">Blood-brain barrier</li><li data-leg="nerve" hidden>Vagus nerve</li><li data-leg="brain">Brain</li>
+      </ol>
+    </aside>
   </section>
 
-  <div class="run-notes">
-    <section>
-      <h2>What is real</h2>
-      <ul>
-        <li>The body reuses its bile acids. Transporters in the ileum, the last part of the small intestine, take them back up, and only about 5% escape in the stool (<a href="https://doi.org/10.1194/jlr.R054114" target="_blank" rel="noopener">Dawson &amp; Karpen, 2015</a>).</li>
-        <li>The blue tag is an amino acid, glycine or taurine, that the liver adds. Many gut bacteria can cut it off. Far fewer can remove the OH that turns cholic acid into deoxycholic acid (<a href="https://doi.org/10.1194/jlr.R500013-JLR200" target="_blank" rel="noopener">Ridlon et al., 2006</a>).</li>
-        <li>With the tag and that OH gone, a bile acid can pass through the gut wall without a transporter (<a href="https://doi.org/10.1194/jlr.R054114" target="_blank" rel="noopener">Dawson &amp; Karpen, 2015</a>).</li>
-        <li>Fibre is the villain only from the molecule's side. In a study of nine people with an ileostomy, bread rich in oat beta-glucan raised bile acid loss, which probably explains how oats lower blood cholesterol (<a href="https://doi.org/10.1093/ajcn/62.6.1245" target="_blank" rel="noopener">Lia et al., 1995</a>).</li>
-        <li>You play a human bile acid. In a mouse, the liver would put the missing OH back (<a href="https://doi.org/10.1194/jlr.RA119000395" target="_blank" rel="noopener">Honda et al., 2020</a>).</li>
-      </ul>
-    </section>
-    <section>
-      <h2>What the game bends</h2>
-      <ul>
-        <li>Molecules drift. They do not steer.</li>
-        <li>One bile acid cannot break up a fat droplet. It takes a crowd of them, working with other molecules in bile.</li>
-        <li>The real ileum is far better at catching you. The game makes it hard on purpose.</li>
-        <li>Removing the OH takes bacteria several chemical steps, not one bump.</li>
-        <li>The percentage at the end assumes the same 1 in 20 risk on every trip. That is a simple estimate, not a measurement.</li>
-        <li>This is normal digestion. The game makes no claim about Alzheimer's disease.</li>
-      </ul>
-    </section>
-  </div>
+  <section class="gb-notes">
+    <h2>What each molecule may do in the brain</h2>
+    <ul class="gb-key">{% for e in evs %}{% assign p = e | split: "|" %}<li><span class="gb-chip is-{{ p[0] }}">{{ p[1] }}</span></li>{% endfor %}</ul>
+    <div class="gb-found">{% for m in J.molecules %}
+      <article>
+        <h3>{{ m.name }}</h3>
+        <p class="muted">{{ m.made | capitalize }}. {% if m.nerve %}Can travel in the blood, or send a signal up the vagus nerve.{% else %}Travels in the blood.{% endif %}</p>
+        <ul>{% for f in m.found %}<li>{{ f.text }} <span class="gb-ev"><span class="gb-chip is-{{ f.ev }}">{% for e in evs %}{% assign p = e | split: "|" %}{% if p[0] == f.ev %}{{ p[1] }}{% endif %}{% endfor %}</span>{% if f.src %}{% assign s = J.sources[f.src] %} <a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.t | escape }}</a>{% endif %}</span></li>{% endfor %}</ul>
+      </article>{% endfor %}
+    </div>
+    <div class="gb-about">
+      <div><h2>Other routes</h2><p>Gut microbes can also influence the brain through the immune system and through hormones released by the gut. These routes are real research topics but are not in the game (<a href="https://doi.org/10.1152/physrev.00018.2018" target="_blank" rel="noopener">Cryan et al., 2019</a>).</p></div>
+      <div><h2>What the picture bends</h2><p>The molecules have their true shapes, but they are drawn far too large. Real molecules drift and do not steer. The number that survives each stop is part of the game, not a measurement. Nothing here shows that a gut molecule causes Alzheimer's disease.</p></div>
+      <div><h2>Shapes</h2><p>Molecules were calculated with <a href="https://www.rdkit.org" target="_blank" rel="noopener">RDKit</a>. The brain is from the <a href="https://community.brain-map.org/t/allen-human-reference-atlas-3d-2020-new/405" target="_blank" rel="noopener">Allen Human Reference Atlas, 3D (2020)</a> through the <a href="https://github.com/hubmapconsortium/ccf-3d-reference-object-library" target="_blank" rel="noopener">HuBMAP 3D library</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, simplified and mirrored. Cells and vessels are drawn by code.</p></div>
+    </div>
+  </section>
 </main>
-<script src="{{ '/assets/js/bile-run.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+<script type="module">
+  import("{{ '/assets/js/gut-brain.js' | relative_url }}?v={{ site.time | date: '%s' }}").then((m) => m.start());
+</script>
