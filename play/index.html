@@ -1,0 +1,57 @@
+---
+layout: default
+title: From gut to brain
+body_class: page-play
+description: Steer a molecule made by gut microbes along the real routes to the brain, and see what it may do there and how sure we are.
+---
+{% assign J = site.data.journeys %}{% assign evs = "known|Well established,people|Seen in people,animals|Seen in animals,lab|Seen in the lab,open|Not known yet" | split: "," %}
+<main class="blog-wrap" id="main">
+  <h1>From gut to brain</h1>
+  <p class="muted intro">Your gut microbes make molecules all day. Follow one and see whether it, or only its signal, reaches the brain.</p>
+
+  <section class="gb" id="gb" aria-label="From gut to brain, an interactive journey" data-brain="{{ '/assets/data/brain-atlas.bin' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <script type="application/json" id="gb-data">{{ J | jsonify }}</script>
+    <script type="application/json" id="gb-shapes">{{ site.data.molecules | jsonify }}</script>
+    <div class="gb-stage">
+      <p class="gb-fail" hidden>Your browser could not start 3D graphics. The findings are listed below.</p>
+      <div class="gb-pick">
+        <h2>Choose a molecule</h2>
+        <div class="gb-mols">{% for m in J.molecules %}
+          <button type="button" data-mol="{{ m.id }}"><b>{{ m.name }}</b><span>{{ m.made }}</span></button>{% endfor %}
+        </div>
+      </div>
+      <div class="gb-card" hidden></div>
+      <div class="gb-card gb-paused" hidden><h2>Paused</h2><button class="btn btn-primary" type="button">Carry on</button></div>
+      <p class="gb-tally" hidden><b>24</b> of 24 left</p>
+      <button class="btn btn-ghost gb-hold" type="button" hidden>Pause</button>
+      <div class="gb-fade" aria-hidden="true"></div>
+    </div>
+    <p class="gb-say" aria-live="polite"></p>
+    <aside class="gb-side" aria-label="Where you are in the body">
+      {% include gut-brain-map.html %}
+      <ol class="gb-steps">
+        <li data-leg="make">Made in the gut</li><li data-leg="wall">Through the gut wall</li><li data-leg="liver">Liver</li><li data-leg="body">Heart and arteries</li><li data-leg="barrier">Blood-brain barrier</li><li data-leg="nerve" hidden>Vagus nerve</li><li data-leg="brain">Brain</li>
+      </ol>
+    </aside>
+  </section>
+
+  <section class="gb-notes">
+    <h2>What each molecule may do in the brain</h2>
+    <ul class="gb-key">{% for e in evs %}{% assign p = e | split: "|" %}<li><span class="gb-chip is-{{ p[0] }}">{{ p[1] }}</span></li>{% endfor %}</ul>
+    <div class="gb-found">{% for m in J.molecules %}
+      <article>
+        <h3>{{ m.name }}</h3>
+        <p class="muted">{{ m.made | capitalize }}. {% if m.nerve %}Can travel in the blood, or send a signal up the vagus nerve.{% else %}Travels in the blood.{% endif %}</p>
+        <ul>{% for f in m.found %}<li>{{ f.text }} <span class="gb-ev"><span class="gb-chip is-{{ f.ev }}">{% for e in evs %}{% assign p = e | split: "|" %}{% if p[0] == f.ev %}{{ p[1] }}{% endif %}{% endfor %}</span>{% if f.src %}{% assign s = J.sources[f.src] %} <a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.t | escape }}</a>{% endif %}</span></li>{% endfor %}</ul>
+      </article>{% endfor %}
+    </div>
+    <div class="gb-about">
+      <div><h2>Other routes</h2><p>Gut microbes can also influence the brain through the immune system and through hormones released by the gut. These routes are real research topics but are not in the game (<a href="https://doi.org/10.1152/physrev.00018.2018" target="_blank" rel="noopener">Cryan et al., 2019</a>).</p></div>
+      <div><h2>What the picture bends</h2><p>The molecules have their true shapes, but they are drawn far too large. Real molecules drift and do not steer. The number that survives each stop is part of the game, not a measurement. Nothing here shows that a gut molecule causes Alzheimer's disease.</p></div>
+      <div><h2>Shapes</h2><p>Molecules were calculated with <a href="https://www.rdkit.org" target="_blank" rel="noopener">RDKit</a>. The brain is from the <a href="https://community.brain-map.org/t/allen-human-reference-atlas-3d-2020-new/405" target="_blank" rel="noopener">Allen Human Reference Atlas, 3D (2020)</a> through the <a href="https://github.com/hubmapconsortium/ccf-3d-reference-object-library" target="_blank" rel="noopener">HuBMAP 3D library</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, simplified and mirrored. Cells and vessels are drawn by code.</p></div>
+    </div>
+  </section>
+</main>
+<script type="module">
+  import("{{ '/assets/js/gut-brain.js' | relative_url }}?v={{ site.time | date: '%s' }}").then((m) => m.start());
+</script>
