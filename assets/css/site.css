@@ -570,6 +570,7 @@ main .toc li a:not(.btn):not(.doi):not(.post-card){text-decoration:none}
 .ba.is-dca .ba-bond{opacity:0}
 .ba-notes p{margin:0;font-size:.93rem;color:var(--muted)}
 .ba-notes p+p{margin-top:12px}
+.ba-play{margin:0}
 .js .ba-notes,.js .jar-notes,.js .ba-names{display:grid}
 .js .ba-name{grid-area:1/1}
 .js .ba-notes p,.js .jar-notes p{grid-area:1/1;margin:0;visibility:hidden}
@@ -603,3 +604,40 @@ main .toc li a:not(.btn):not(.doi):not(.post-card){text-decoration:none}
 @media (max-width:640px){.jars{grid-column:1/-1;max-width:none}.jars-top{min-height:0}.jars-row{gap:10px}.jar span{left:11%;right:11%;font-size:.68rem;padding:2px}}
 @media (max-width:360px){.jar span{left:6%;right:6%;top:40%;font-size:.62rem;padding:0 1px}}
 @media (min-width:1000px) and (max-height:850px){.hero{padding-top:84px;padding-bottom:56px}.hero-title{font-size:clamp(3.4rem,min(10vw,15vh),7.5rem)}} /* short laptop screens keep the buttons in view */
+
+/* ===== The bile acid run (/play/) ===== */
+.run{scroll-margin-top:4.5rem;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--panel)}
+.run-bar{display:flex;align-items:center;gap:1rem 2rem;padding:.8rem 1.1rem}
+.run-map{flex:1;display:grid;grid-template-columns:1.35fr 1fr 1.7fr;gap:.5rem;list-style:none;margin:0;padding:0;font-size:.85rem;color:var(--muted)}
+.run-map li{min-width:0;white-space:nowrap}
+.run-map li.on{color:var(--text)}
+.run-map i{position:relative;display:block;height:5px;margin-top:.35rem;border-radius:3px;background:var(--lime);transform:scaleX(0);transform-origin:left}
+.run-map li{background:linear-gradient(var(--line),var(--line)) bottom/100% 5px no-repeat}
+.run-count{display:flex;gap:1.2rem;margin:0;font-size:.95rem;color:var(--muted);white-space:nowrap}
+.run-count b{display:inline-block;min-width:1.3em;font:600 1.25rem var(--f-head);color:var(--text);font-variant-numeric:tabular-nums}
+.run-stage{position:relative;display:grid;align-items:center;justify-items:center;min-height:clamp(14rem,calc(100vh - 15rem),62rem);min-height:clamp(14rem,calc(100svh - 15rem),62rem)}
+.run canvas{position:absolute;inset:0;width:100%;height:100%;outline:0}
+.run.playing canvas{touch-action:none;-webkit-user-select:none;user-select:none}
+.run-hold{padding:9px 18px;font-size:.88rem}
+.run-hold[hidden]{display:inline-block;visibility:hidden}
+.run-card[hidden]{display:none}
+.run-say{display:grid;place-content:center;min-height:3.6rem;margin:0;padding:.5rem 1.1rem;text-align:center;line-height:1.4}
+.run-card{position:relative;width:min(38rem,calc(100% - 2rem));margin:1.25rem 0;padding:1.6rem 1.8rem;border-radius:var(--r);background:rgba(17,22,27,.94);border:1px solid var(--line)}
+.run-card h2{font-size:1.9rem}
+.run-card p{line-height:1.5}
+.run-card ul{list-style:none;margin:1.3rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.7rem 1.5rem;line-height:1.45}
+.run-card li b{display:block;font-weight:600}
+.run-fat{color:#efe2b0}.run-fibre{color:#c9ab7c}.run-gate{color:var(--cyan)}.run-microbe{color:var(--lime)}
+.run-over h2{font-size:3.2rem;margin:0 0 .3em;color:var(--lime)}
+.run-over .muted:first-child{margin:0}
+.run-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 4rem;margin-top:3.5rem}
+.run-notes h2{font-size:1.5rem}
+.run-notes ul{margin:0;padding-left:1.1rem;display:grid;gap:.7rem;color:var(--muted)}
+@media (max-width:760px){
+  .run-notes{grid-template-columns:minmax(0,1fr)}
+  .run-bar{flex-wrap:wrap;column-gap:.5rem}
+  .run-map{flex-basis:100%;font-size:clamp(.66rem,3.4vw,.8rem)}
+  .run-count{flex:1}
+  .run-say{min-height:4.6rem}
+  .run-card{padding:1.2rem 1.3rem}
+}

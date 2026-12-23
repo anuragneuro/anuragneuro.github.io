@@ -10,6 +10,7 @@ Personal research website of Anurag Tyagi, built with Jekyll (which GitHub Pages
 | Styles / colours | `assets/css/site.css` |
 | Hero animation, project animation player, lightbox | `assets/js/site.js` |
 | Sound effects (off until the reader presses Sound in the menu) | `assets/js/sound.js` |
+| The bile acid run (game at /play/) | `play/index.html`, `assets/js/bile-run.js` |
 | Downloadable CV | `assets/cv/Anurag_Tyagi_CV.pdf` |
 | Photos | `assets/img/lab/`, `assets/img/gallery/` |
 | Blog posts | `_posts/blog/` (listed at /blog/) |
