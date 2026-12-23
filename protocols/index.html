@@ -22,7 +22,7 @@ description: Bench protocols and recipes used by Anurag Tyagi, with links and ci
     <a class="post-card" href="{{ post.url | relative_url }}">
       <span class="mono">{{ post.date | date: '%b %-d, %Y' }}{% if post.time_needed %} · {{ post.time_needed }}{% endif %}</span>
       <h2>{{ post.title }}</h2>
-      <p>{{ post.summary | default: post.excerpt | strip_html | truncatewords: 28 }}</p>
+      <p>{% include card-text.html post=post %}</p>
     </a>
     {% else %}
     <p class="muted">The first protocols are being written up. Check back soon, or <a href="{{ '/#contact' | relative_url }}">ask me</a> about a method.</p>
