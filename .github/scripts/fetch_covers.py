@@ -16,7 +16,8 @@ SOURCE = "https://covers.openlibrary.org/b/isbn/{}-L.jpg?default=false"
 
 def field(text, name):
     match = re.search(rf"^{name}:[ \t]*(.*)$", text, re.MULTILINE)
-    return match.group(1).strip().strip("\"'") if match else ""
+    value = match.group(1).strip().strip("\"'") if match else ""
+    return "" if value == "null" else value
 
 
 def download(isbn):
