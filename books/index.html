@@ -6,10 +6,9 @@ description: Books Anurag Tyagi is reading, from the science of the brain to fic
 ---
 {% assign shelves = "Science of the brain|The lab bench|How molecules, cells and circuits make a mind.;Fiction|The armchair|Stories for after the last sample is in the freezer.;Science & nature|The field notebook|Everything alive outside the skull.;Memoir & biography|Other lives|People, in their own words or someone else's.;Ideas & history|The long view|How we came to think the way we do.;Other|The odd corner|Books that refuse to be shelved." | split: ";" %}
 {% assign statuses = "Reading now,Up next,Finished" | split: "," %}
-<main class="blog-wrap">
-  <p class="mono kicker">Bookshelf</p>
-  <h1 style="font-size:clamp(2.4rem,6vw,4rem)">What I'm reading</h1>
-  <p class="muted" style="max-width:640px">Books from the lab bench to the armchair, sorted by genre. Pick one off the shelf to see what it's about and what I make of it.</p>
+<main class="blog-wrap" id="main">
+  <h1>What I'm reading</h1>
+  <p class="muted intro">Books from the lab bench to the armchair, sorted by genre. Pick one off the shelf to see what it's about and what I make of it.</p>
   {% for s in shelves %}{% assign p = s | split: "|" %}{% assign on_shelf = site.books | where: "shelf", p[0] %}
   {% if on_shelf.size > 0 %}
   <section class="shelf">

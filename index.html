@@ -2,6 +2,7 @@
 layout: default
 body_class: page-home
 ---
+<main id="main">
 <!-- ============ HERO ============ -->
 <section class="hero" aria-label="Introduction">
   <canvas id="hero-canvas" aria-hidden="true"></canvas>
@@ -11,25 +12,26 @@ body_class: page-home
     <span><i class="dot dot-neuron"></i>neurons</span>
   </div>
   <div class="hero-inner">
-    <p class="mono kicker">PhD student · Neuroscience Doctoral Program · Medical College of Wisconsin</p>
     <h1 class="hero-title">Anurag<br><span class="glow">Tyagi</span></h1>
+    <p class="hero-role">PhD student, Neuroscience Doctoral Program<br>Medical College of Wisconsin</p>
     <p class="hero-welcome">Welcome, everyone.</p>
     <p class="hero-sub">I study how <strong>gut microbiome dysbiosis</strong> may lead to <strong>bile acid dysregulation</strong>, and whether those changes drive neurovascular damage, neuroinflammation and, ultimately, neurodegeneration, possibly contributing to the earliest stages of <strong>Alzheimer's disease</strong>.</p>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="#model">See the hypothesis in 3D ↓</a>
+      <a class="btn btn-primary" href="#model">See the hypothesis in 3D</a>
       <a class="btn btn-ghost" href="{{ '/assets/cv/Anurag_Tyagi_CV.pdf' | relative_url }}" download>Download CV (PDF)</a>
     </div>
   </div>
+  <button class="btn btn-ghost motion motion-hero" type="button" data-motion hidden>Pause animations</button>
   <a class="scroll-cue" href="#glance" aria-label="Scroll down"><span></span></a>
 </section>
 
 <!-- ============ AT A GLANCE ============ -->
 <section class="glance" id="glance">
   <div class="glance-grid">
-    <div class="stat"><span class="num" data-count="4" data-suffix="+">0</span><span class="lbl">years of research experience before the PhD</span></div>
-    <div class="stat"><span class="num" data-count="4">0</span><span class="lbl">peer-reviewed publications</span></div>
-    <div class="stat"><span class="num" data-count="3">0</span><span class="lbl">research institutes in India and the US</span></div>
-    <div class="stat"><span class="num" data-count="3">0</span><span class="lbl">fields: neurodegeneration, regenerative medicine, antimicrobial resistance</span></div>
+    <div class="stat"><span class="num">4+</span><span class="lbl">years of research experience before the PhD</span></div>
+    <div class="stat"><span class="num">4</span><span class="lbl">peer-reviewed publications</span></div>
+    <div class="stat"><span class="num">3</span><span class="lbl">research institutes in India and the US</span></div>
+    <div class="stat"><span class="num">3</span><span class="lbl">fields: neurodegeneration, regenerative medicine, antimicrobial resistance</span></div>
   </div>
   <p class="glance-foot">
     <span class="visits" hidden><span class="visits-cells" aria-hidden="true"><i></i><i></i><i></i></span><b data-visits></b> visits so far</span>
@@ -41,12 +43,11 @@ body_class: page-home
 <section class="section about" id="about">
   <div class="about-grid">
     <figure class="about-photo reveal">
-      <img src="{{ '/assets/img/lab/headshot.jpg' | relative_url }}" alt="Portrait of Anurag Tyagi" loading="lazy">
+      {% include photo.html src="lab/headshot" w="760" h="950" alt="Portrait of Anurag Tyagi" sizes="(max-width:860px) 380px, 440px" %}
       <figcaption class="mono">BioForward Biohealth Summit, Milwaukee, 2026</figcaption>
     </figure>
     <div class="reveal">
-      <p class="mono kicker">01 · About</p>
-      <h2>From the gut to the brain</h2>
+      <h2>About me</h2>
       <p>I'm a PhD student in the <strong>Neuroscience Doctoral Program</strong> at the Medical College of Wisconsin, working in <strong>Dr. John Kirby's lab</strong> in the Department of Microbiology &amp; Immunology. My project asks whether, and how, changes in bile acid metabolism contribute to Alzheimer's disease. I follow those changes in AD mouse models and look for matching microbiome changes in humans using stool sequencing.</p>
       <p>Before Milwaukee I spent four years in research labs in India: studying the gut–brain axis in Alzheimer's mice at the National Institute of Immunology, then building tissue grafts from human amniotic membrane and developing monoclonal antibodies against drug-resistant <em>Klebsiella pneumoniae</em> at THSTI.</p>
       <p>Outside the lab I photograph wildlife, travel, and play badminton and cricket.</p>
@@ -63,9 +64,8 @@ body_class: page-home
 <!-- ============ 3D MODEL ============ -->
 <section class="section model" id="model">
   <div class="section-head reveal">
-    <p class="mono kicker">02 · The question</p>
     <h2>From gut to brain, in 3D</h2>
-    <p class="muted">Drag to rotate, scroll or pinch to zoom. The model steps through the chain I'm investigating. It is a schematic of a <em>hypothesis</em>, not a finished result, and not drawn to anatomical scale.</p>
+    <p class="muted">Drag to rotate. To zoom, pinch, or hold Ctrl (⌘ on a Mac) and scroll. The model steps through the chain I'm investigating. It is a schematic of a <em>hypothesis</em>, not a finished result, and not drawn to anatomical scale.</p>
   </div>
   <div class="b3 reveal" id="brain3d">
     <div class="b3-stage" role="img" aria-label="Interactive 3D model of a brain above the gut, with bile acids travelling through blood vessels into the brain, activating microglia and affecting neurons"></div>
@@ -98,23 +98,22 @@ body_class: page-home
 <!-- ============ LABS ============ -->
 <section class="section labs" id="labs">
   <div class="section-head reveal">
-    <p class="mono kicker">03 · Where I've worked</p>
     <h2>Labs &amp; places</h2>
   </div>
   <div class="labs-grid">
-    <figure class="lab-card reveal"><img src="{{ '/assets/img/lab/mcw-building.jpg' | relative_url }}" alt="Medical College of Wisconsin research building" loading="lazy"><figcaption><b>Medical College of Wisconsin</b><span>Milwaukee, USA · 2025 – present</span><span class="muted">Kirby Lab, PhD research</span></figcaption></figure>
-    <figure class="lab-card reveal"><img src="{{ '/assets/img/lab/biohealth-summit.jpg' | relative_url }}" alt="Anurag Tyagi at the BioForward Biohealth Summit" loading="lazy"><figcaption><b>BioForward Biohealth Summit</b><span>Baird Center, Milwaukee · Oct 2026</span><span class="muted">Representing MCW</span></figcaption></figure>
-    <figure class="lab-card reveal"><img src="{{ '/assets/img/lab/thsti-hood.jpg' | relative_url }}" alt="Anurag Tyagi in a lab coat and mask working at a biosafety cabinet" loading="lazy"><figcaption><b>THSTI</b><span>Faridabad, India · 2022 – 2024</span><span class="muted">Sterile work in the biosafety cabinet</span></figcaption></figure>
-    <figure class="lab-card reveal"><img src="{{ '/assets/img/lab/portrait-crop.jpg' | relative_url }}" alt="Anurag Tyagi standing in front of lab shelves" loading="lazy"><figcaption><b>At the bench</b><span>India · 2022</span><span class="muted">Molecular biology lab</span></figcaption></figure>
+    <figure class="lab-card reveal">{% include photo.html src="lab/mcw-building" w="1200" h="1600" alt="Medical College of Wisconsin research building" sizes="(max-width:640px) 50vw, 380px" %}<figcaption><b>Medical College of Wisconsin</b><span>Milwaukee, USA · 2025 – present</span><span class="muted">Kirby Lab, PhD research</span></figcaption></figure>
+    <figure class="lab-card reveal">{% include photo.html src="lab/biohealth-summit" w="1200" h="1600" alt="Anurag Tyagi at the BioForward Biohealth Summit" sizes="(max-width:640px) 50vw, 380px" %}<figcaption><b>BioForward Biohealth Summit</b><span>Baird Center, Milwaukee · Oct 2026</span><span class="muted">Representing MCW</span></figcaption></figure>
+    <figure class="lab-card reveal">{% include photo.html src="lab/thsti-hood" w="903" h="1600" alt="Anurag Tyagi in a lab coat and mask working at a biosafety cabinet" sizes="(max-width:640px) 50vw, 380px" %}<figcaption><b>THSTI</b><span>Faridabad, India · 2022 – 2024</span><span class="muted">Sterile work in the biosafety cabinet</span></figcaption></figure>
+    <figure class="lab-card reveal">{% include photo.html src="lab/portrait-crop" w="700" h="875" alt="Anurag Tyagi standing in front of lab shelves" sizes="(max-width:640px) 50vw, 380px" %}<figcaption><b>At the bench</b><span>India · 2022</span><span class="muted">Molecular biology lab</span></figcaption></figure>
   </div>
 </section>
 
 <!-- ============ RESEARCH JOURNEY ============ -->
 <section class="section journey" id="journey">
   <div class="section-head reveal">
-    <p class="mono kicker">04 · Research journey</p>
     <h2>Every project, explained step by step</h2>
     <p class="muted">Each animation plays when you scroll to it. Click the numbered dots to step through at your own pace.</p>
+    <button class="btn btn-ghost motion" type="button" data-motion hidden>Pause animations</button>
   </div>
 
   <ol class="timeline">
@@ -130,7 +129,7 @@ body_class: page-home
           <p>Bile acids are made in the liver to digest fat, and gut bacteria chemically rewrite them. Some of these molecules reach the blood and the brain. I'm investigating whether altered bile acid metabolism contributes to Alzheimer's pathology, using AD mouse models alongside sequencing of human stool to identify the microbiome changes involved.</p>
           <ul class="tags"><li>AD mouse models</li><li>bile acids</li><li>16S / shotgun sequencing</li><li>LC-MS/MS</li></ul>
         </div>
-        <figure class="anim" data-captions='["The liver makes primary bile acids from cholesterol and releases them into the gut.","Gut bacteria convert them into secondary bile acids, changing their chemistry.","Some bile acids are absorbed into the blood and can reach the brain.","Zoom in: at the blood–brain barrier, certain bile acids can loosen the junctions between vessel cells and leak into brain tissue.","Microglia become activated and inflamed, and nearby neurons are damaged. I test this chain in AD mice and in human stool microbiome data."]'>
+        <figure class="anim" data-captions='["The liver makes primary bile acids from cholesterol and releases them into the gut.","Gut bacteria convert them into secondary bile acids, changing their chemistry.","Some bile acids are absorbed into the blood and can reach the brain.","Zoom in: at the blood–brain barrier, certain bile acids can loosen the junctions between vessel cells and leak into brain tissue.","The hypothesis: microglia then become activated and inflamed, and nearby neurons are damaged. I test this chain in AD mice and in human stool microbiome data."]'>
           <svg viewBox="0 0 600 380" role="img" aria-label="Animation: bile acids travel from liver to gut, are modified by bacteria, reach the brain, cross a leaky blood–brain barrier and activate microglia">
             <defs>
               <path id="a1p1" d="M125 105 C170 140 200 165 232 192"/>
@@ -163,7 +162,7 @@ body_class: page-home
               <circle r="5" class="ba-secondary"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#a1g"/></animateMotion></circle>
               <circle r="5" class="ba-secondary"><animateMotion dur="3s" begin="1s" repeatCount="indefinite"><mpath href="#a1g"/></animateMotion></circle>
               <circle r="5" class="ba-secondary"><animateMotion dur="3s" begin="2s" repeatCount="indefinite"><mpath href="#a1g"/></animateMotion></circle>
-              <text x="196" y="160" class="tag-m">bacteria → secondary bile acids</text>
+              <text x="196" y="160" class="tag-m">secondary bile acids</text>
             </g>
             <g class="s3">
               <circle r="5" class="ba-secondary"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#a1p2"/></animateMotion></circle>
@@ -182,7 +181,7 @@ body_class: page-home
               <circle r="4" class="ba-primary"><animateMotion dur="3s" begin="1s" repeatCount="indefinite" path="M40 308 H560"/></circle>
               <circle r="4" class="ba-secondary"><animateMotion dur="2s" repeatCount="indefinite" path="M164 308 V350"/></circle>
               <circle r="4" class="ba-secondary"><animateMotion dur="2s" begin="1s" repeatCount="indefinite" path="M368 308 V350"/></circle>
-              <text x="470" y="292" class="tag-c">blood–brain barrier</text>
+              <text x="570" y="292" class="tag-c tag-end">blood–brain barrier</text>
             </g>
             <g class="s5">
               <g class="microglia" transform="translate(230 352)"><circle r="7"/><path d="M0 0 l-16 -8 M0 0 l15 -9 M0 0 l-14 10 M0 0 l17 8 M0 0 l2 -16"/></g>
@@ -250,7 +249,7 @@ body_class: page-home
               <g class="ab"><use href="#ab"/><animateMotion dur="2s" repeatCount="indefinite" rotate="auto"><mpath href="#a2p3a"/></animateMotion></g>
               <g class="ab"><use href="#ab"/><animateMotion dur="2s" begin="1s" repeatCount="indefinite" rotate="auto"><mpath href="#a2p3b"/></animateMotion></g>
               <g class="ab bound"><use href="#ab" transform="translate(505 120) rotate(180)"/><use href="#ab" transform="translate(545 120) rotate(180)"/><use href="#ab" transform="translate(525 182)"/></g>
-              <text x="470" y="215" class="tag-c">antibodies bind</text>
+              <text x="590" y="100" class="tag-c tag-end">antibodies bind</text>
             </g>
           </svg>
           <figcaption><span class="step-dots"></span><span class="caption"></span></figcaption>
@@ -279,7 +278,7 @@ body_class: page-home
             <g class="s1"><circle cx="90" cy="130" r="66" class="halo"/></g>
             <g class="s2">
               <path class="membrane-ribbon peel" d="M155 102 C180 90 205 114 230 102 C250 92 265 108 275 102"/>
-              <text x="160" y="70" class="tag-c">amniotic membrane</text>
+              <text x="160" y="58" class="tag-c">amniotic membrane</text>
             </g>
             <g class="s3">
               <rect x="290" y="70" width="100" height="90" rx="10" class="lyo"/>
@@ -294,7 +293,7 @@ body_class: page-home
               </g>
               <path class="membrane graft" d="M420 194 h160 v6 h-160z"/>
               <circle class="mig" cx="480" cy="225" r="3"/><circle class="mig m2" cx="520" cy="230" r="3"/><circle class="mig m3" cx="500" cy="218" r="3"/>
-              <text x="500" y="180" class="tag-y">wound closes</text>
+              <text x="590" y="180" class="tag-y tag-end">wound closes</text>
             </g>
           </svg>
           <figcaption><span class="step-dots"></span><span class="caption"></span></figcaption>
@@ -351,31 +350,30 @@ body_class: page-home
 <!-- ============ PUBLICATIONS ============ -->
 <section class="section pubs" id="publications">
   <div class="section-head reveal">
-    <p class="mono kicker">05 · Publications</p>
-    <h2>Peer-reviewed work</h2>
+    <h2>Peer-reviewed publications</h2>
   </div>
   <ol class="pub-list">
     <li class="pub reveal">
       <span class="pub-year mono">2025</span>
-      <div><h4>Gut microbiome rewiring via fecal transplants: uncovering therapeutic avenues in Alzheimer's disease models</h4>
+      <div><h3>Gut microbiome rewiring via fecal transplants: uncovering therapeutic avenues in Alzheimer's disease models</h3>
       <p class="muted">Upadhyay P, Kumar S, <b>Tyagi A</b>, Tyagi AR, Barbhuyan T, Gupta S. <i>BMC Neuroscience</i> 26(1):39.</p></div>
       <a class="doi mono" href="https://doi.org/10.1186/s12868-025-00953-9" target="_blank" rel="noopener">DOI ↗</a>
     </li>
     <li class="pub reveal">
       <span class="pub-year mono">2024</span>
-      <div><h4>Biocompatible human placental extracellular matrix derived hydrogels</h4>
+      <div><h3>Biocompatible human placental extracellular matrix derived hydrogels</h3>
       <p class="muted">Gujjar S, <b>Tyagi A</b>, Sainger S, Bharti P, Nain V, Sood P, … Mathapati S. <i>Advanced Biology</i> 8(1):2300349.</p></div>
       <a class="doi mono" href="https://doi.org/10.1002/adbi.202300349" target="_blank" rel="noopener">DOI ↗</a>
     </li>
     <li class="pub reveal">
       <span class="pub-year mono">2023</span>
-      <div><h4>Bidirectional effect of Triphala on modulating gut–brain axis to improve cognition in the murine model of Alzheimer's disease</h4>
+      <div><h3>Bidirectional effect of Triphala on modulating gut–brain axis to improve cognition in the murine model of Alzheimer's disease</h3>
       <p class="muted">Upadhyay P, <b>Tyagi A</b>, Agrawal S, Kumar A, Gupta S. <i>Molecular Nutrition &amp; Food Research</i> 2300104.</p></div>
       <a class="doi mono" href="https://doi.org/10.1002/mnfr.202300104" target="_blank" rel="noopener">DOI ↗</a>
     </li>
     <li class="pub reveal">
       <span class="pub-year mono">2022</span>
-      <div><h4>First ministry–academia collaborative report on causes and remedies of human–animal conflict at Hastinapur Wildlife Sanctuary, Uttar Pradesh, India</h4>
+      <div><h3>First ministry–academia collaborative report on causes and remedies of human–animal conflict at Hastinapur Wildlife Sanctuary, Uttar Pradesh, India</h3>
       <p class="muted">Mishra P, Chaudhary A, Tyagi AR, Gangwar A, <b>Tyagi A</b>, Singh M, … Gupta NJ. <i>International Journal of Ecology</i> 2022(1):3543650.</p></div>
       <a class="doi mono" href="https://doi.org/10.1155/2022/3543650" target="_blank" rel="noopener">DOI ↗</a>
     </li>
@@ -385,60 +383,55 @@ body_class: page-home
 <!-- ============ SKILLS ============ -->
 <section class="section skills" id="skills">
   <div class="section-head reveal">
-    <p class="mono kicker">06 · Toolkit</p>
     <h2>Techniques &amp; skills</h2>
   </div>
-  <div class="skill-grid">
-    <div class="skill-card reveal"><h4>Microbiome &amp; metabolomics</h4><p>16S rRNA amplicon sequencing · shotgun metagenomics · bile acid &amp; SCFA quantification (GC-MS, LC-MS/MS) · anaerobic microbiology</p></div>
-    <div class="skill-card reveal"><h4>Bioinformatics</h4><p>R (phyloseq, vegan, DESeq2, ANCOM-BC2, MaAsLin2, ggplot2) · QIIME2 · SLURM · Python (basic) · GraphPad Prism · ImageJ</p></div>
-    <div class="skill-card reveal"><h4>Animal models</h4><p>5XFAD, APP/PS1 genotyping · dissection, suturing, blood collection · oral &amp; IP dosing · Morris water maze, Y maze, rotarod, hot plate · in vivo optical &amp; micro-CT imaging</p></div>
-    <div class="skill-card reveal"><h4>Cell biology</h4><p>2D/3D culture (HepG2, iPSCs, hMSCs, NIH-3T3) · cell isolation from umbilical cord · culture on nanofibers · MTT/MTS assays · 3D bioprinting (Allevi)</p></div>
-    <div class="skill-card reveal"><h4>Molecular biology &amp; biochemistry</h4><p>DNA/RNA/protein isolation · PCR · SDS-PAGE · western blotting · ELISA · Lowry, Bradford &amp; BCA assays · GAG and collagen assays · HPLC</p></div>
-    <div class="skill-card reveal"><h4>Microbiology &amp; immunology</h4><p>Bacterial culture · membrane protein extraction · hybridoma antibody development · protein purification</p></div>
-  </div>
+  <dl class="spec">
+    <div class="reveal"><dt>Microbiome &amp; metabolomics</dt><dd>16S rRNA amplicon sequencing, shotgun metagenomics, bile acid &amp; SCFA quantification (GC-MS, LC-MS/MS), anaerobic microbiology</dd></div>
+    <div class="reveal"><dt>Bioinformatics</dt><dd>R (phyloseq, vegan, DESeq2, ANCOM-BC2, MaAsLin2, ggplot2), QIIME2, SLURM, Python (basic), GraphPad Prism, ImageJ</dd></div>
+    <div class="reveal"><dt>Animal models</dt><dd>5XFAD, APP/PS1 genotyping, dissection, suturing, blood collection, oral &amp; IP dosing, Morris water maze, Y maze, rotarod, hot plate, in vivo optical &amp; micro-CT imaging</dd></div>
+    <div class="reveal"><dt>Cell biology</dt><dd>2D/3D culture (HepG2, iPSCs, hMSCs, NIH-3T3), cell isolation from umbilical cord, culture on nanofibers, MTT/MTS assays, 3D bioprinting (Allevi)</dd></div>
+    <div class="reveal"><dt>Molecular biology &amp; biochemistry</dt><dd>DNA/RNA/protein isolation, PCR, SDS-PAGE, western blotting, ELISA, Lowry, Bradford &amp; BCA assays, GAG and collagen assays, HPLC</dd></div>
+    <div class="reveal"><dt>Microbiology &amp; immunology</dt><dd>Bacterial culture, membrane protein extraction, hybridoma antibody development, protein purification</dd></div>
+  </dl>
 </section>
 
 <!-- ============ EDUCATION ============ -->
 <section class="section edu" id="education">
   <div class="section-head reveal">
-    <p class="mono kicker">07 · Education</p>
     <h2>Academic background</h2>
   </div>
-  <div class="edu-grid">
-    <div class="edu-card reveal"><span class="mono">2025 – present</span><h4>PhD, Neuroscience Doctoral Program</h4><p>Medical College of Wisconsin, Milwaukee, USA</p></div>
-    <div class="edu-card reveal"><span class="mono">2019 – 2021</span><h4>M.Sc., Zoology</h4><p>Chaudhary Charan Singh University, Uttar Pradesh, India · Grade 7.72</p></div>
-    <div class="edu-card reveal"><span class="mono">2016 – 2019</span><h4>B.Sc., Life Sciences</h4><p>Sri Aurobindo College, University of Delhi · Grade 8.10</p></div>
-  </div>
+  <ol class="pub-list edu-list">
+    <li class="pub reveal"><span class="pub-year mono">2025 – present</span><div><h3>PhD, Neuroscience Doctoral Program</h3><p class="muted">Medical College of Wisconsin, Milwaukee, USA</p></div></li>
+    <li class="pub reveal"><span class="pub-year mono">2019 – 2021</span><div><h3>M.Sc., Zoology</h3><p class="muted">Chaudhary Charan Singh University, Uttar Pradesh, India. Grade 7.72</p></div></li>
+    <li class="pub reveal"><span class="pub-year mono">2016 – 2019</span><div><h3>B.Sc., Life Sciences</h3><p class="muted">Sri Aurobindo College, University of Delhi. Grade 8.10</p></div></li>
+  </ol>
 </section>
 
 <!-- ============ IN THE LAB ============ -->
 <section class="section lab" id="lab">
   <div class="section-head reveal">
-    <p class="mono kicker">08 · In the lab</p>
     <h2>Research in pictures</h2>
   </div>
   <div class="lab-strip">
-    <figure class="ph reveal"><img src="{{ '/assets/img/lab/fluorescent-colonies.jpg' | relative_url }}" alt="Fluorescent bacterial colonies on agar plates under blue light" loading="lazy"><figcaption>Fluorescent reporter colonies under blue light</figcaption></figure>
-    <figure class="ph reveal"><img src="{{ '/assets/img/lab/fluorescence-1.jpg' | relative_url }}" alt="GFP-labelled cells on a nanofiber scaffold" loading="lazy"><figcaption>GFP-labelled cells on a nanofiber scaffold</figcaption></figure>
-    <figure class="ph reveal"><img src="{{ '/assets/img/lab/fungal-plate.jpg' | relative_url }}" alt="Two dark fungal colonies growing on an agar plate" loading="lazy"><figcaption>Fungal colonies on agar</figcaption></figure>
-    <figure class="ph reveal"><img src="{{ '/assets/img/lab/phase-contrast.jpg' | relative_url }}" alt="Phase contrast image of mesenchymal stem cells" loading="lazy"><figcaption>Mesenchymal stem cells, phase contrast</figcaption></figure>
-    <figure class="ph reveal"><img src="{{ '/assets/img/lab/fluorescence-2.jpg' | relative_url }}" alt="Fluorescent live-cell imaging on a bioengineered membrane" loading="lazy"><figcaption>Live-cell imaging on a bioengineered membrane</figcaption></figure>
-    <figure class="ph reveal"><img src="{{ '/assets/img/lab/organ-dissection.jpg' | relative_url }}" alt="Mouse organs labelled kidney, heart, brain, liver and spleen in a dish" loading="lazy"><figcaption>Organ harvest: kidney, heart, brain, liver, spleen</figcaption></figure>
-    <figure class="ph reveal"><img src="{{ '/assets/img/lab/mcw-building.jpg' | relative_url }}" alt="Medical College of Wisconsin research building against a blue sky" loading="lazy"><figcaption>Medical College of Wisconsin, Milwaukee</figcaption></figure>
+    <figure class="ph reveal">{% include photo.html src="lab/fluorescent-colonies" w="1200" h="1600" alt="Fluorescent bacterial colonies on agar plates under blue light" sizes="(max-width:640px) 50vw, 380px" %}<figcaption>Fluorescent reporter colonies under blue light</figcaption></figure>
+    <figure class="ph reveal">{% include photo.html src="lab/fluorescence-1" w="800" h="1066" alt="GFP-labelled cells on a nanofiber scaffold" sizes="(max-width:640px) 50vw, 380px" %}<figcaption>GFP-labelled cells on a nanofiber scaffold</figcaption></figure>
+    <figure class="ph reveal">{% include photo.html src="lab/fungal-plate" w="960" h="1280" alt="Two dark fungal colonies growing on an agar plate" sizes="(max-width:640px) 50vw, 380px" %}<figcaption>Fungal colonies on agar</figcaption></figure>
+    <figure class="ph reveal">{% include photo.html src="lab/phase-contrast" w="800" h="828" alt="Phase contrast image of mesenchymal stem cells" sizes="(max-width:640px) 50vw, 380px" %}<figcaption>Mesenchymal stem cells, phase contrast</figcaption></figure>
+    <figure class="ph reveal">{% include photo.html src="lab/fluorescence-2" w="800" h="781" alt="Fluorescent live-cell imaging on a bioengineered membrane" sizes="(max-width:640px) 50vw, 380px" %}<figcaption>Live-cell imaging on a bioengineered membrane</figcaption></figure>
+    <figure class="ph reveal">{% include photo.html src="lab/organ-dissection" w="1200" h="1600" alt="Mouse organs labelled kidney, heart, brain, liver and spleen in a dish" sizes="(max-width:640px) 50vw, 380px" %}<figcaption>Organ harvest: kidney, heart, brain, liver, spleen</figcaption></figure>
   </div>
 </section>
 
 <!-- ============ PHOTOGRAPHY ============ -->
 <section class="section lens" id="lens">
   <div class="section-head reveal">
-    <p class="mono kicker">09 · Through my lens</p>
     <h2>Wildlife photography</h2>
     <p class="muted">The same habit of watching closely, pointed outdoors. Click any photo to enlarge.</p>
   </div>
   <div class="masonry">
-    {% assign shots = "kingfisher|White-throated kingfisher,painted-grasshopper|Painted grasshopper,openbill-storks|Asian openbill storks,dragonfly|Dragonfly,macaque|Rhesus macaque,snail-spiral|Land snail,barbet|Coppersmith barbet,palm-squirrel|Indian palm squirrel,caterpillar|Caterpillar on a leaf,squirrel-feeding|Palm squirrel feeding,cocoon|Silk cocoon,snail-road|Snail at night,inchworm|Inchworm" | split: "," %}
+    {% assign shots = "kingfisher|White-throated kingfisher|1280|853,painted-grasshopper|Painted grasshopper|960|1280,openbill-storks|Asian openbill storks|1024|890,dragonfly|Dragonfly|960|1280,macaque|Rhesus macaque|1280|853,snail-spiral|Land snail|867|1280,barbet|Coppersmith barbet|1280|853,palm-squirrel|Indian palm squirrel|1280|853,caterpillar|Caterpillar on a leaf|1600|1200,squirrel-feeding|Palm squirrel feeding|720|1280,cocoon|Silk cocoon|1600|1200,snail-road|Snail at night|960|1280,inchworm|Inchworm|1200|1600" | split: "," %}
     {% for s in shots %}{% assign p = s | split: "|" %}
-    <figure class="shot reveal"><img src="{{ '/assets/img/gallery/' | append: p[0] | append: '.jpg' | relative_url }}" alt="{{ p[1] }}" loading="lazy"><figcaption>{{ p[1] }}</figcaption></figure>
+    <figure class="shot reveal">{% assign src = "gallery/" | append: p[0] %}{% assign w = p[2] %}{% assign h = p[3] %}{% assign alt = p[1] %}{% include photo.html src=src w=w h=h alt=alt sizes="(max-width:640px) 50vw, 380px" %}<figcaption>{{ p[1] }}</figcaption></figure>
     {% endfor %}
   </div>
 </section>
@@ -446,21 +439,22 @@ body_class: page-home
 <!-- ============ BLOG PREVIEW ============ -->
 <section class="section blogprev" id="blog">
   <div class="section-head reveal">
-    <p class="mono kicker">10 · Notebook</p>
     <h2>Blog &amp; protocols</h2>
   </div>
   <div class="post-grid">
-    {% for post in site.posts limit: 3 %}
+    {% assign blog = site.posts | where: "section", "blog" %}{% assign bench = site.posts | where: "section", "protocols" %}
+    {% assign latest = blog | slice: 0, 2 %}{% assign one = bench | slice: 0, 1 %}{% assign latest = latest | concat: one %}
+    {% for post in latest %}
     <a class="post-card reveal" href="{{ post.url | relative_url }}">
       <span class="mono">{{ post.date | date: '%b %-d, %Y' }}{% if post.category %} · {{ post.category }}{% endif %}</span>
-      <h4>{{ post.title }}</h4>
-      <p>{{ post.summary | default: post.excerpt | strip_html | truncate: 140 }}</p>
+      <h3>{{ post.title }}</h3>
+      <p>{{ post.summary | default: post.excerpt | strip_html | truncatewords: 24 }}</p>
     </a>
     {% else %}
     <p class="muted">Posts coming soon.</p>
     {% endfor %}
   </div>
-  <p class="center"><a class="btn btn-ghost" href="{{ '/blog/' | relative_url }}">Blog →</a> <a class="btn btn-ghost" href="{{ '/protocols/' | relative_url }}">Protocols →</a> <a class="btn btn-ghost" href="{{ '/papers/' | relative_url }}">Paper of the month →</a></p>
+  <p class="center"><a class="btn btn-ghost" href="{{ '/blog/' | relative_url }}">All blog posts</a> <a class="btn btn-ghost" href="{{ '/protocols/' | relative_url }}">Protocols</a> <a class="btn btn-ghost" href="{{ '/papers/' | relative_url }}">Paper of the month</a></p>
 </section>
 
 <!-- ============ BOOKSHELF PREVIEW ============ -->
@@ -468,7 +462,6 @@ body_class: page-home
 {% if reading.size > 0 %}
 <section class="section" id="books">
   <div class="section-head reveal">
-    <p class="mono kicker">11 · Bookshelf</p>
     <h2>On my nightstand</h2>
   </div>
   <div class="shelf-books reveal">
@@ -479,7 +472,7 @@ body_class: page-home
     </a>
     {% endfor %}
   </div>
-  <p class="center"><a class="btn btn-ghost" href="{{ '/books/' | relative_url }}">See the whole bookshelf →</a></p>
+  <p class="center"><a class="btn btn-ghost" href="{{ '/books/' | relative_url }}">See the whole bookshelf</a></p>
 </section>
 {% endif %}
 
@@ -487,11 +480,10 @@ body_class: page-home
 <section class="section contact" id="contact">
   <div class="contact-grid">
     <div class="reveal">
-      <p class="mono kicker">{% if reading.size > 0 %}12{% else %}11{% endif %} · Connect</p>
       <h2>Let's talk science</h2>
       <p>I'm happy to hear from researchers, clinicians and students working on the microbiome, bile acids or neurodegeneration, or anyone with a question about a protocol on this site.</p>
       <div class="cite-note">
-        <h4>Using content from this site</h4>
+        <h3>Using content from this site</h3>
         <p>For any protocol or paper I share here, please cite the original work named on its page. If you use my own posts, figures or other information, please cite or acknowledge it in any way you can, for example: <em>Tyagi, A. (year). Title of the post. anuragneuro.github.io</em>. Feel free to contact me with questions through any channel below. <strong>LinkedIn is preferred.</strong></p>
       </div>
       <ul class="links">
@@ -511,4 +503,14 @@ body_class: page-home
   </div>
 </section>
 
-<script type="module" src="{{ '/assets/js/brain3d.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+</main>
+
+<script type="module">
+  // three.js is large, so the 3D model loads only as the reader gets near it
+  const model = document.getElementById("brain3d");
+  new IntersectionObserver((seen, io) => {
+    if (!seen[0].isIntersecting) return;
+    io.disconnect();
+    import("{{ '/assets/js/brain3d.js' | relative_url }}?v={{ site.time | date: '%s' }}");
+  }, { rootMargin: "1000px" }).observe(model);
+</script>

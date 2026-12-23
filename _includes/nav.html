@@ -1,16 +1,16 @@
 <header class="nav" id="top">
   <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-dot"></span>Anurag Tyagi</a>
-  <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
-  <nav class="nav-links">
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+  <nav class="nav-links" id="nav-links" aria-label="Main">
     <a href="{{ '/#journey' | relative_url }}">Research</a>
     <a href="{{ '/#publications' | relative_url }}">Publications</a>
     <a href="{{ '/#skills' | relative_url }}">Skills</a>
     <a href="{{ '/#lens' | relative_url }}">Photography</a>
-    <a href="{{ '/protocols/' | relative_url }}">Protocols</a>
-    <a href="{{ '/blog/' | relative_url }}">Blog</a>
-    <a href="{{ '/papers/' | relative_url }}">Papers</a>
-    <a href="{{ '/books/' | relative_url }}">Books</a>
+    <a href="{{ '/protocols/' | relative_url }}"{% if page.url contains '/protocols/' %} aria-current="page"{% endif %}>Protocols</a>
+    <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' %} aria-current="page"{% endif %}>Blog</a>
+    <a href="{{ '/papers/' | relative_url }}"{% if page.url contains '/papers/' %} aria-current="page"{% endif %}>Papers</a>
+    <a href="{{ '/books/' | relative_url }}"{% if page.url contains '/books/' %} aria-current="page"{% endif %}>Books</a>
     <a href="{{ '/#contact' | relative_url }}">Contact</a>
-    <a class="nav-cv" href="{{ '/assets/cv/Anurag_Tyagi_CV.pdf' | relative_url }}" download>CV ↓</a>
+    <a class="nav-cv" href="{{ '/assets/cv/Anurag_Tyagi_CV.pdf' | relative_url }}" download>CV</a>
   </nav>
 </header>

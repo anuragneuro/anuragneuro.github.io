@@ -13,6 +13,7 @@ function init(root) {
   const titleEl = root.querySelector(".b3-steptitle");
   const dotsEl = root.querySelector(".b3-dots");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const still = () => reduced || document.documentElement.classList.contains("still"); // site.js sets the class
 
   /* ---------- steps (set up first, so the text also works where 3D cannot start) ---------- */
   const steps = [
@@ -24,6 +25,9 @@ function init(root) {
     { t: "Neurodegeneration", c: "Neurons are lost, the hippocampus (gold) shrinks, the fluid-filled ventricles (blue) enlarge and the whole brain loses volume. This chain, early in Alzheimer's disease, is the hypothesis I am testing.", target: [0, 0, 0], dist: 4.3, cortex: 0.35, g: { bal: 40, sec: 72, flow: 50, inf: 80, vol: 84 } },
   ];
   let step = 0, stepT = 0, manual = false, timer = null;
+  // while animations are paused, the model moves only for a few seconds after the reader does something
+  let awakeUntil = 0, kick = () => {};
+  const wake = () => { awakeUntil = performance.now() + 4500; kick(); };
   steps.forEach((s, i) => {
     const b = document.createElement("button"); b.type = "button"; b.textContent = i + 1; b.setAttribute("aria-label", "Step " + (i + 1) + ": " + s.t);
     b.addEventListener("click", () => { manual = true; clearInterval(timer); timer = null; go(i); });
@@ -34,8 +38,8 @@ function init(root) {
   function go(i) {
     step = i; stepT = 0; const s = steps[i];
     titleEl.textContent = (i + 1) + " · " + s.t; capSpans.forEach((e, k) => e.classList.toggle("on", k === i));
-    dotsEl.querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === i));
-    tgt.set(...s.target); wantDist = s.dist; cortexOp = s.cortex;
+    dotsEl.querySelectorAll("button").forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-pressed", String(k === i)); });
+    tgt.set(...s.target); wantDist = s.dist; cortexOp = s.cortex; wake();
   }
   go(0);
 
@@ -65,10 +69,17 @@ function init(root) {
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
   camera.position.set(4.2, 0.2, 6.5);
   const controls = new OrbitControls(camera, renderer.domElement);
-  Object.assign(controls, { enableDamping: true, enablePan: false, minDistance: 2.6, maxDistance: 14, autoRotate: !reduced, autoRotateSpeed: 0.45 });
+  Object.assign(controls, { enableDamping: true, enablePan: false, minDistance: 2.6, maxDistance: 14, autoRotate: !still(), autoRotateSpeed: 0.45 });
   controls.target.set(0, -3.2, 0.2);
   renderer.domElement.style.touchAction = "pan-y"; // on phones an up-down swipe scrolls the page; sideways turns the model, pinch zooms
-  controls.addEventListener("start", () => { controls.autoRotate = false; });
+  controls.addEventListener("start", () => { controls.autoRotate = false; wake(); });
+  controls.addEventListener("change", () => { if (still()) kick(); });
+  // a plain scroll moves the page; only Ctrl/⌘ + scroll (or a trackpad pinch) zooms, and the model stays where it was zoomed to
+  const keepZoom = () => { wantDist = camera.position.distanceTo(controls.target); };
+  stage.addEventListener("wheel", e => { if (!e.ctrlKey && !e.metaKey) e.stopPropagation(); }, { capture: true });
+  stage.addEventListener("wheel", keepZoom);
+  stage.addEventListener("pointermove", e => { if (e.buttons) wake(); });
+  stage.addEventListener("touchmove", e => { if (e.touches.length === 2) keepZoom(); }, { passive: true });
 
   scene.add(new THREE.HemisphereLight(0xf2ebe3, 0x26303a, 1.1));
   const key = new THREE.DirectionalLight(0xffffff, 1.7); key.position.set(4, 6, 5); scene.add(key);
@@ -222,10 +233,15 @@ function init(root) {
   let visible = false;
   new IntersectionObserver(es => {
     visible = es[0].isIntersecting;
-    if (visible && !manual && !reduced && !timer) timer = setInterval(() => go((step + 1) % steps.length), 8000);
-    if (!visible) { clearInterval(timer); timer = null; }
-    if (visible) { if (!raf) { clock.getDelta(); raf = requestAnimationFrame(loop); } }
+    if (visible) wake();
+    autoStep();
   }, { threshold: 0.25 }).observe(root);
+  function autoStep() {
+    clearInterval(timer); timer = null;
+    if (visible && !manual && !still()) timer = setInterval(() => go((step + 1) % steps.length), 8000);
+  }
+  kick = () => { if (visible && !raf) { clock.getDelta(); raf = requestAnimationFrame(loop); } };
+  document.addEventListener("motionchange", () => { if (still()) { controls.autoRotate = false; awakeUntil = 0; } else kick(); autoStep(); });
 
   /* ---------- animate ---------- */
   const tmp = new THREE.Vector3(), grey = C(0x4d4f55), vRed = C(0x9b3b40);
@@ -234,7 +250,7 @@ function init(root) {
 
   function loop(ts) {
     raf = 0;
-    if (!visible) return;
+    if (!visible || (still() && ts > awakeUntil)) return;
     raf = requestAnimationFrame(loop);
     if (ts - lastTs < 12) return; // motion is tuned for 60 fps; skip extra frames on 120 Hz screens
     lastTs = ts;

@@ -1,0 +1,6 @@
+{%- comment -%} One photo. The browser picks the 640 px copy in the small/ folder or the full file, whichever suits the screen.
+Pass src="lab/name" (no .jpg), w and h (pixels of the full file, so the page keeps its place while loading), alt and sizes. {%- endcomment -%}
+{%- assign file = include.src | split: "/" -%}
+{%- capture full -%}/assets/img/{{ include.src }}.jpg{%- endcapture -%}
+{%- capture small -%}/assets/img/{{ file[0] }}/small/{{ file[1] }}.jpg{%- endcapture -%}
+<img src="{{ full | relative_url }}" srcset="{{ small | relative_url }} 640w, {{ full | relative_url }} {{ include.w }}w" sizes="{{ include.sizes }}" width="{{ include.w }}" height="{{ include.h }}" alt="{{ include.alt | escape }}" loading="lazy">

@@ -1,6 +1,6 @@
 # anuragneuro.github.io
 
-Personal research website of Anurag Tyagi, built with Jekyll (which GitHub Pages runs automatically) plus plain HTML, CSS and JavaScript. No external JavaScript libraries.
+Personal research website of Anurag Tyagi, built with Jekyll (which GitHub Pages runs automatically) plus plain HTML, CSS and JavaScript. The only JavaScript library is three.js, stored in `assets/vendor/` and loaded when a reader nears the 3D model.
 
 ## Where things live
 
@@ -34,6 +34,10 @@ You can also add a file directly on GitHub: put it in `_posts/blog/` or `_posts/
 In Pages CMS, open **Bookshelf** and click **Add an entry**. Fill in the title, author and genre shelf, and paste the ISBN from the back of the book: the front cover then comes from Open Library by itself. If the wrong cover or none appears, upload your own under **Cover image**. Write your thoughts in **My overview** whenever you're ready, and change **Status** when you finish the book.
 
 The shelves and their order are set at the top of `books/index.html`. A new genre has to be added both there and in `.pages.yml`.
+
+## Adding a front-page photo
+
+Each photo in `assets/img/lab/` and `assets/img/gallery/` has a 640-pixel-wide copy with the same name in the `small/` folder next to it, which phones load instead. Add both files, then list the photo in `index.html` with the width and height of the full file (see `_includes/photo.html`).
 
 ## Updating the CV
 
