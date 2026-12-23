@@ -1,0 +1,4 @@
+{%- comment -%} The first sentence of a post's summary, so a card never stops mid-sentence. Pass post=<a post>. {%- endcomment -%}
+{%- assign text = include.post.summary | default: include.post.excerpt | strip_html | strip -%}
+{%- assign parts = text | split: ". " -%}
+{{ parts[0] }}{% if parts.size > 1 %}.{% endif %}
