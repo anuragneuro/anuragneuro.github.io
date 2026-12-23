@@ -669,6 +669,11 @@ main .toc li a:not(.btn):not(.doi):not(.post-card){text-decoration:none}
 .gb-found ul{margin:0;padding-left:1.1rem;display:grid;gap:.8rem}
 .gb-about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:2rem 4rem;margin-top:3rem;color:var(--muted)}
 .gb-about h2{color:var(--text);font-size:1.2rem}
+@media (min-width:1000px){ /* the picture and the side panel end together, also in a short window */
+  .gb{grid-template-rows:1fr auto}
+  .gb-stage{min-height:clamp(18rem,calc(100svh - 17rem),66rem);height:auto}
+  .gb-map{max-height:max(9rem,calc(100svh - 28rem))}
+}
 @media (max-width:999px){
   .gb{grid-template-columns:minmax(0,1fr)}
   .gb-side{grid-column:1;grid-row:auto;border-left:0;border-top:1px solid var(--line);flex-direction:row;justify-content:center;align-items:center;gap:2rem}
