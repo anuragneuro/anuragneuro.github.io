@@ -8,6 +8,7 @@
     <a href="{{ '/#publications' | relative_url }}">Publications</a>
     <a href="{{ '/#skills' | relative_url }}">Skills</a>
     <a href="{{ '/#lens' | relative_url }}">Photography</a>
+    <a href="{{ '/brain/' | relative_url }}"{% if page.url contains '/brain/' %} aria-current="page"{% endif %}>3D brain</a>
     <a href="{{ '/protocols/' | relative_url }}"{% if page.url contains '/protocols/' %} aria-current="page"{% endif %}>Protocols</a>
     <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' %} aria-current="page"{% endif %}>Blog</a>
     <a href="{{ '/papers/' | relative_url }}"{% if page.url contains '/papers/' %} aria-current="page"{% endif %}>Papers</a>

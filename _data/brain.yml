@@ -1,0 +1,214 @@
+# The structures on the /brain/ page. Text can be edited freely.
+# id must match a part in assets/data/brain-atlas.bin. "ad" is an optional note about Alzheimer's disease.
+- group: Outer surface
+  items:
+    - id: frontal
+      name: Frontal lobe
+      where: Behind the forehead, in front of the motor cortex.
+      does: Planning, picturing the future and weighing up arguments.
+      src: NINDS, Know Your Brain
+      url: https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-know-your-brain
+    - id: motor
+      name: Motor cortex
+      latin: precentral gyrus
+      where: The ridge at the back of the frontal lobe.
+      does: Sends out the commands for voluntary movement. Each side mostly moves the opposite side of the body, and the hands and face take up far more room than their size suggests.
+      src: Neuroscience Online, UTHealth
+      url: https://nba.uth.tmc.edu/neuroscience/m/s3/chapter03.html
+    - id: broca
+      name: Broca's area
+      latin: inferior frontal gyrus
+      where: Low on the side of the frontal lobe, in the left half of the brain in most people.
+      does: Helps turn words into a plan for the mouth. In recordings from patients it was active before speech and went quiet while they spoke.
+      src: Flinker et al., 2015
+      url: https://doi.org/10.1073/pnas.1414491112
+    - id: somato
+      name: Touch cortex
+      latin: postcentral gyrus
+      where: The ridge just behind the motor cortex.
+      does: Reads touch, pressure, pain and temperature from the body.
+      src: StatPearls, Cerebral Cortex Functions
+      url: https://www.ncbi.nlm.nih.gov/books/NBK538496/
+    - id: parietal
+      name: Parietal lobe
+      where: The upper back of the brain, behind the touch cortex.
+      does: Helps with planning movements, spatial awareness, recognising objects by touch, and language.
+      src: StatPearls, Cerebral Cortex Functions
+      url: https://www.ncbi.nlm.nih.gov/books/NBK538496/
+    - id: temporal
+      name: Temporal lobe
+      where: The side of the brain, level with the ears.
+      does: Takes in sound along its top edge. The areas underneath help form and bring back memories.
+      src: NINDS, Know Your Brain
+      url: https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-know-your-brain
+    - id: occipital
+      name: Occipital lobe
+      where: The very back of the brain.
+      does: Sight. It processes what the eyes send, and damage here can cause blindness even when the eyes are healthy.
+      src: NINDS, Know Your Brain
+      url: https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-know-your-brain
+- group: Folded inside the cortex
+  items:
+    - id: auditory
+      name: Hearing cortex
+      latin: Heschl's gyrus
+      where: On top of the temporal lobe, tucked into the deep groove on the side of the brain.
+      does: The first stop in the cortex for sounds and tones.
+      src: StatPearls, Cerebral Cortex Functions
+      url: https://www.ncbi.nlm.nih.gov/books/NBK538496/
+    - id: insula
+      name: Insula
+      where: Hidden under the frontal, parietal and temporal lobes.
+      does: Reads signals from inside the body, such as hunger and pain.
+      src: Nord et al., 2021
+      url: https://doi.org/10.1176/appi.ajp.2020.20091340
+    - id: cingulate
+      name: Cingulate cortex
+      where: On the inner face of each half, arching over the corpus callosum.
+      does: The front part links rewards to actions and emotion. The back part feeds the memory system.
+      src: Rolls, 2019
+      url: https://doi.org/10.1007/s00429-019-01945-2
+- group: Memory and emotion
+  items:
+    - id: hippocampus
+      name: Hippocampus
+      where: Deep in each temporal lobe, along the floor of the fluid-filled ventricle.
+      does: Turns what happens to you into lasting memories.
+      ad: Tau tangles usually appear next door in the entorhinal cortex first, then spread here.
+      src: StatPearls, Hippocampus
+      url: https://www.ncbi.nlm.nih.gov/books/NBK482171/
+      adsrc: Braak et al., 1993
+      adurl: https://doi.org/10.1159/000116984
+    - id: parahippocampal
+      name: Parahippocampal gyrus
+      latin: includes the entorhinal cortex
+      where: Wrapped around the hippocampus, on the underside of the brain.
+      does: Collects and works on information before passing it to the hippocampus.
+      ad: The entorhinal cortex, in its front part, is where the first tau tangles in the cortex are seen.
+      src: Memory Part 2, open review
+      url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7990589/
+      adsrc: Braak et al., 1993
+      adurl: https://doi.org/10.1159/000116984
+    - id: amygdala
+      name: Amygdala
+      where: Just in front of the hippocampus, one on each side.
+      does: A centre for emotion and motivation. It helps you learn both what to fear and what to enjoy.
+      src: Neuroscience Online, UTHealth
+      url: https://nba.uth.tmc.edu/neuroscience/m/s4/chapter06.html
+    - id: fornix
+      name: Fornix
+      where: A C-shaped bundle that leaves the hippocampus and curves over the thalamus.
+      does: The main cable carrying signals out of the hippocampus.
+      src: StatPearls, Hippocampus
+      url: https://www.ncbi.nlm.nih.gov/books/NBK482171/
+- group: Movement and reward
+  items:
+    - id: caudate
+      name: Caudate nucleus
+      where: A long curved tail that follows the wall of the lateral ventricle.
+      does: Works with the putamen to control deliberate movement, and helps with planning.
+      src: StatPearls, Basal Ganglia
+      url: https://www.ncbi.nlm.nih.gov/books/NBK537141/
+    - id: putamen
+      name: Putamen
+      where: The outermost of the basal ganglia, just under the insula.
+      does: Helps control deliberate movement, guided by dopamine from the substantia nigra.
+      src: StatPearls, Basal Ganglia
+      url: https://www.ncbi.nlm.nih.gov/books/NBK537141/
+    - id: pallidum
+      name: Globus pallidus
+      where: Tucked against the inner side of the putamen.
+      does: Its inner part is a brake. It holds back the parts of the thalamus that drive movement.
+      src: StatPearls, Basal Ganglia
+      url: https://www.ncbi.nlm.nih.gov/books/NBK537141/
+    - id: accumbens
+      name: Nucleus accumbens
+      where: Where the front of the caudate meets the putamen.
+      does: Part of the circuit for reward and aversion.
+      src: StatPearls, Basal Ganglia
+      url: https://www.ncbi.nlm.nih.gov/books/NBK537141/
+    - id: nigra
+      name: Substantia nigra
+      where: A thin strip in the midbrain, on each side.
+      does: Supplies dopamine to the caudate and putamen. Parkinson's disease destroys these neurons.
+      src: StatPearls, Basal Ganglia
+      url: https://www.ncbi.nlm.nih.gov/books/NBK537141/
+- group: Core
+  items:
+    - id: thalamus
+      name: Thalamus
+      where: The centre of the brain, one half on each side of the third ventricle.
+      does: Relays and filters information between the body and the brain, and helps regulate sleep and waking.
+      src: StatPearls, Thalamus
+      url: https://www.ncbi.nlm.nih.gov/books/NBK542184/
+    - id: hypothalamus
+      name: Hypothalamus
+      where: Just below the thalamus, behind the crossing of the optic nerves.
+      does: Keeps the body in balance, and holds the master clock for day and night.
+      src: Neuroscience Online, UTHealth
+      url: https://nba.uth.tmc.edu/neuroscience/s4/chapter01.html
+    - id: pineal
+      name: Pineal gland
+      where: On the midline, behind the thalamus.
+      does: Makes more melatonin once the lights go down, which helps you fall asleep.
+      src: NINDS, Understanding Sleep
+      url: https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-understanding-sleep
+    - id: callosum
+      name: Corpus callosum
+      where: A thick arch joining the two halves of the brain.
+      does: Carries information between the left and right halves through about 200 million nerve fibres.
+      src: StatPearls, Corpus Callosum
+      url: https://www.ncbi.nlm.nih.gov/books/NBK448209/
+    - id: ventricles
+      name: Ventricles
+      where: Four connected spaces running through the middle of the brain.
+      does: They hold the cerebrospinal fluid, which cushions the brain and helps clear its waste.
+      ad: They widen faster in people with Alzheimer's than in healthy older adults.
+      src: Liu et al., 2022
+      url: https://doi.org/10.1186/s12987-022-00382-4
+      adsrc: Nestor et al., 2008
+      adurl: https://doi.org/10.1093/brain/awn146
+- group: Smell and sight
+  items:
+    - id: olfactory
+      name: Olfactory bulb and tract
+      where: Under the frontal lobes, above the nose.
+      does: Carries smell into the brain, with almost no stop at the thalamus on the way.
+      ad: A weaker sense of smell is a common early sign, but it has many other causes too.
+      src: Neuroscience Online, UTHealth
+      url: https://nba.uth.tmc.edu/neuroscience/s2/chapter09.html
+      adsrc: Attems et al., 2014
+      adurl: https://doi.org/10.1007/s00401-014-1261-7
+    - id: optic
+      name: Optic chiasm and tracts
+      where: At the base of the brain, in front of the hypothalamus.
+      does: Half of the fibres from each eye cross here, so each side of the brain sees the opposite half of the view.
+      src: Neuroscience Online, UTHealth
+      url: https://nba.uth.tmc.edu/neuroscience/s2/chapter15.html
+- group: Brainstem and cerebellum
+  items:
+    - id: midbrain
+      name: Midbrain
+      where: The top of the brainstem.
+      does: Helps steer quick eye movements and passes on signals from the ears.
+      src: StatPearls, Brainstem
+      url: https://www.ncbi.nlm.nih.gov/books/NBK544297/
+    - id: pons
+      name: Pons
+      where: The bulge in the middle of the brainstem.
+      does: Helps adjust breathing and receives the first signals from the inner ear.
+      src: StatPearls, Brainstem
+      url: https://www.ncbi.nlm.nih.gov/books/NBK544297/
+    - id: medulla
+      name: Medulla
+      latin: medulla oblongata
+      where: The lowest part of the brainstem, where it meets the spinal cord.
+      does: Sets the rhythm of breathing and helps regulate heart rate and blood pressure.
+      src: StatPearls, Medulla Oblongata
+      url: https://www.ncbi.nlm.nih.gov/sites/books/NBK551589/
+    - id: cerebellum
+      name: Cerebellum
+      where: At the back, under the occipital lobes.
+      does: Times and fine-tunes movement, keeps you balanced and learns new motor skills. It holds more than half of the brain's neurons.
+      src: Neuroscience Online, UTHealth
+      url: https://nba.uth.tmc.edu/neuroscience/s3/chapter05.html
