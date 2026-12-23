@@ -1,0 +1,41 @@
+# Keeps a copy of every book cover on the site itself. Runs when a book is added or edited.
+name: Save book covers
+
+on:
+  push:
+    paths:
+      - "_books/**"
+      - ".github/scripts/fetch_covers.py"
+      - ".github/workflows/book-covers.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: book-covers-${{ github.ref }}
+
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}
+      - run: python3 .github/scripts/fetch_covers.py
+      - name: Add new covers to the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ON_LIVE_BRANCH: ${{ github.ref_name == github.event.repository.default_branch }}
+        run: |
+          git add assets/img/covers
+          if git diff --cached --quiet; then echo "No new covers."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Save new book covers"
+          git pull --rebase
+          git push
+          # A push made by a workflow does not rebuild GitHub Pages, so ask for the rebuild.
+          if [ "$ON_LIVE_BRANCH" = "true" ]; then gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"; fi
