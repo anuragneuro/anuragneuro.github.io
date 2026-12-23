@@ -1,13 +1,13 @@
 /* Sound for the site. Every sound is made here with the Web Audio API, so there are no audio files or licences.
-   It stays off until the reader presses the Sound button in the menu. The sounds are decoration, not data. */
+   It stays off until the reader presses the Sound button in the menu. Then quiet music plays on every page.
+   The sounds are decoration, not data. */
 (function () {
   "use strict";
   var AC = window.AudioContext || window.webkitAudioContext;
-  var button = document.querySelector("[data-sound]");
-  if (!button || !AC) return;
+  if (!AC || !document.querySelector("[data-sound]")) return;
 
-  var on = false, ctx = null, out, room, bed, lastSignal = 0;
-  var hero = document.getElementById("hero-canvas"), heroSeen = false;
+  var VOLUME = 0.4; // everything at once; the levels below only set the balance between sounds
+  var on = false, ctx = null, out, room, music, lastSignal = 0;
 
   function saved() { try { return localStorage.getItem("sound") === "1"; } catch (e) { return false; } }
   function hz(midi) { return 440 * Math.pow(2, (midi - 69) / 12); }
@@ -17,7 +17,7 @@
     ctx = new AC();
     var limit = ctx.createDynamicsCompressor();
     limit.threshold.value = -14; limit.ratio.value = 12; limit.attack.value = 0.003; limit.release.value = 0.25;
-    out = ctx.createGain(); out.gain.value = 0.8;
+    out = ctx.createGain(); out.gain.value = VOLUME;
     out.connect(limit); limit.connect(ctx.destination);
 
     var n = Math.floor(ctx.sampleRate * 2.6), ir = ctx.createBuffer(2, n, ctx.sampleRate);
@@ -59,31 +59,42 @@
     s.connect(f); f.connect(g); g.connect(out); s.start(t);
   }
 
-  /* ---------- the bed: a quiet chord under the opening animation ---------- */
-  function startBed() {
-    bed = ctx.createGain(); bed.gain.value = 0;
-    var soft = ctx.createBiquadFilter(); soft.type = "lowpass"; soft.frequency.value = 520; soft.Q.value = 0.3;
-    soft.connect(bed); bed.connect(out); bed.connect(room);
-    [[45, 0.05, 0.05], [50, 0.05, 0.07], [57, 0.035, 0.043], [64, 0.016, 0.06]].forEach(function (v) { // A2 D3 A3 E4
-      var level = ctx.createGain(), breath = ctx.createOscillator(), depth = ctx.createGain();
-      level.gain.value = v[1]; depth.gain.value = v[1] * 0.6; breath.frequency.value = v[2]; // each note swells at its own pace
-      breath.connect(depth); depth.connect(level.gain); breath.start(); level.connect(soft);
-      [-4, 4].forEach(function (cents) {
-        var osc = ctx.createOscillator();
-        osc.type = "triangle"; osc.frequency.value = hz(v[0]); osc.detune.value = cents;
-        osc.connect(level); osc.start();
+  /* ---------- background music: four slow chords that melt into each other, with a few stray notes on top ---------- */
+  var CHORDS = [[50, 57, 62, 66], [47, 54, 57, 62], [43, 50, 59, 66], [45, 52, 57, 62]]; // D, B minor 7, G major 7, A with a fourth
+  var LEVELS = [0.016, 0.014, 0.011, 0.008], HOLD = 13; // loudness of each voice, and seconds per chord
+  function startMusic() {
+    var next = ctx.currentTime, note = next + 4, turn = 0, last = 5;
+    music = ctx.createBiquadFilter(); music.type = "lowpass"; music.frequency.value = 700; music.Q.value = 0.3;
+    music.connect(out); music.connect(room);
+    function chord(at) {
+      CHORDS[turn++ % CHORDS.length].forEach(function (n, i) {
+        var g = ctx.createGain(), t = at + i * 0.7; // the voices enter one after another
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(LEVELS[i], t + 5);
+        g.gain.setValueAtTime(LEVELS[i], t + HOLD - 3);
+        g.gain.linearRampToValueAtTime(0, t + HOLD + 4);
+        g.connect(music);
+        [-4, 4].forEach(function (cents) {
+          var osc = ctx.createOscillator();
+          osc.type = "triangle"; osc.frequency.value = hz(n); osc.detune.value = cents;
+          osc.connect(g); osc.start(t); osc.stop(t + HOLD + 4.1);
+        });
       });
-    });
-  }
-  function setBed() {
-    if (!ctx) return;
-    var want = on && heroSeen;
-    if (want && !bed) startBed();
-    if (bed) bed.gain.setTargetAtTime(want ? 0.3 : 0, ctx.currentTime, want ? 1.4 : 0.6);
+    }
+    (function plan() { // looks a little ahead, so a busy page never makes a gap
+      var now = ctx.currentTime;
+      if (now + 2 > next) { chord(Math.max(now, next)); next = Math.max(now, next) + HOLD; }
+      if (now + 1 > note) {
+        last = Math.max(3, Math.min(SCALE.length - 1, last + Math.floor(Math.random() * 5) - 2)); // wanders by small steps
+        tone(hz(SCALE[last]), { when: Math.max(0, note - now), level: 0.026, length: 2.6, attack: 0.03, pan: Math.random() - 0.5 });
+        note += 2.5 + Math.random() * 4;
+      }
+      setTimeout(plan, 500);
+    })();
   }
 
   /* ---------- the sounds ---------- */
-  var SCALE = [62, 64, 66, 69, 71, 74, 76, 78, 81]; // D major pentatonic: any two notes sit well together
+  var SCALE = [62, 64, 66, 69, 71, 74, 76, 78, 81]; // D major pentatonic: any two notes, and all four chords, sit well together
   var GLASS = [[1, 1], [2.32, 0.3], [4.25, 0.1]];
   // the six steps of the 3D model: a full chord that slowly loses its notes. [note, seconds from the start]
   var STEPS = [
@@ -110,20 +121,23 @@
     // a metabolite reaches a neuron: neurons further up sound higher, and left and right follow the picture
     signal: function (o) {
       var i = Math.round((1 - o.y) * (SCALE.length - 1));
-      tone(hz(SCALE[Math.max(0, Math.min(SCALE.length - 1, i))]), { level: 0.03 + Math.random() * 0.02, length: 1.5, attack: 0.02, pan: o.x * 1.2 - 0.6 });
+      tone(hz(SCALE[Math.max(0, Math.min(SCALE.length - 1, i))]), { level: 0.022 + Math.random() * 0.012, length: 1.5, attack: 0.02, pan: o.x * 1.2 - 0.6 });
     }
   };
 
   // browsers allow sound only after a click, tap or key press, and phones may stop it again after a call
-  function wake() { if (!ctx) start(); return ctx.state === "running" ? Promise.resolve() : ctx.resume(); }
+  function wake() {
+    if (!ctx) start();
+    return (ctx.state === "running" ? Promise.resolve() : ctx.resume()).then(function () { if (on && !music) startMusic(); });
+  }
   function play(name, o) { if (on) wake().then(function () { if (on) CUES[name](o || {}); }).catch(function () {}); }
 
   // site.js reports what happens in the drawings
   document.addEventListener("cue", function (e) {
     if (!on || !ctx || ctx.state !== "running") return;
-    if (e.detail.name === "signal") { // many arrive at once; let through about two a second
+    if (e.detail.name === "signal") { // many arrive at once; let through about one a second
       if (ctx.currentTime < lastSignal) return;
-      lastSignal = ctx.currentTime + 0.3 + Math.random() * 0.6;
+      lastSignal = ctx.currentTime + 0.7 + Math.random() * 1.2;
     }
     CUES[e.detail.name](e.detail);
   });
@@ -131,7 +145,7 @@
   function place(el) { return [].indexOf.call(el.parentNode.children, el); }
   document.addEventListener("click", function (e) {
     var el = on && e.target.closest && e.target.closest("a, button, summary");
-    if (!el || el === button) return;
+    if (!el || el.matches("[data-sound]")) return;
     if (el.matches(".b3-dots button")) play("step", { i: place(el) });
     else if (el.matches(".step-dots button")) play("note", { i: place(el) });
     else if (el.matches(".jar")) play("jar", { fill: 1 - el.querySelector(".jar-fluid").getAttribute("y") / 170 });
@@ -140,33 +154,85 @@
     else play("tap");
   }, true);
 
-  function show() { button.setAttribute("aria-pressed", String(on)); }
+  function show() {
+    var button = document.querySelector("[data-sound]");
+    button.hidden = false; button.setAttribute("aria-pressed", String(on));
+  }
   function set(value) {
     on = value; show();
     try { on ? localStorage.setItem("sound", "1") : localStorage.removeItem("sound"); } catch (e) {}
-    if (on) { out && out.gain.setTargetAtTime(0.8, ctx.currentTime, 0.02); play("on"); }
+    if (on) { if (ctx) out.gain.setTargetAtTime(VOLUME, ctx.currentTime, 0.02); play("on"); }
     else if (ctx) { // fade, so nothing clicks, then let the audio hardware rest
       out.gain.setTargetAtTime(0, ctx.currentTime, 0.06);
       setTimeout(function () { if (!on) ctx.suspend(); }, 500);
     }
-    setBed();
   }
-  button.addEventListener("click", function () { set(!on); });
+  document.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("[data-sound]")) set(!on); });
 
-  // a reader who left sound on hears it again from their first click on the next page
+  // on a fresh visit with sound left on, some browsers wait for the first click, tap or key press
   ["click", "keydown", "touchend"].forEach(function (type) {
     document.addEventListener(type, function (e) {
       if (!on || (e.target.closest && e.target.closest("[data-sound]"))) return;
-      if (!ctx || ctx.state !== "running") wake().then(setBed).catch(function () {});
+      if (!ctx || ctx.state !== "running") wake().catch(function () {});
     }, { passive: true });
   });
   document.addEventListener("visibilitychange", function () { // silent in a background tab
     if (!ctx) return;
     if (document.hidden) ctx.suspend(); else if (on) ctx.resume().catch(function () {});
   });
-  window.addEventListener("pageshow", function (e) { if (e.persisted && saved() !== on) { on = saved(); show(); if (out) out.gain.value = on ? 0.8 : 0; setBed(); } });
-  if (hero) new IntersectionObserver(function (es) { heroSeen = es[0].intersectionRatio > 0.25; setBed(); }, { threshold: [0, 0.25, 0.5] }).observe(hero);
+  window.addEventListener("pageshow", function (e) { if (e.persisted && saved() !== on) set(saved()); });
+
+  /* ---------- music that carries on from page to page ---------- */
+  // Opening a page normally stops all sound. While sound is on, a link to another page of this site
+  // swaps the page's content instead, so the music never breaks. Any problem falls back to a normal visit.
+  var here = location.pathname, spots = {}, visit = 0;
+  function swap(url, back) {
+    var mine = ++visit;
+    fetch(url.href).then(function (r) {
+      if (!r.ok) throw new Error("page " + r.status);
+      return r.text();
+    }).then(function (html) {
+      if (mine !== visit) return; // another link was chosen meanwhile
+      var next = new DOMParser().parseFromString(html, "text/html");
+      if (!next.querySelector("[data-sound]")) throw new Error("not a page of this site");
+      spots[here] = scrollY;
+      if (!back) history.pushState(null, "", url.href);
+      here = url.pathname;
+      history.scrollRestoration = "manual";
+      document.dispatchEvent(new Event("pageleave"));
+      document.title = next.title;
+      ['link[rel="canonical"]', 'meta[name="description"]'].forEach(function (q) {
+        var a = document.head.querySelector(q), b = next.head.querySelector(q);
+        if (a && b) a.replaceWith(b);
+      });
+      document.body.replaceWith(document.adoptNode(next.body));
+      show();
+      document.querySelectorAll("body script").forEach(function (old) { // parsed scripts do not run by themselves
+        if (/\/sound\.js/.test(old.src)) return;
+        var s = document.createElement("script");
+        [].forEach.call(old.attributes, function (a) { s.setAttribute(a.name, a.value); });
+        s.async = false; s.textContent = old.textContent;
+        old.replaceWith(s);
+      });
+      var goal = !back && url.hash && document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      if (goal) goal.scrollIntoView({ behavior: "instant" });
+      else window.scrollTo({ top: back && spots[here] || 0, behavior: "instant" });
+      var main = document.querySelector("main");
+      if (main) { main.tabIndex = -1; main.focus({ preventScroll: true }); } // screen readers continue from the new page
+    }).catch(function () { if (mine === visit) location.href = url.href; });
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || !on || !ctx || ctx.state !== "running" || e.defaultPrevented) return;
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute("download")) return;
+    var url = new URL(a.href);
+    if (url.origin !== location.origin || !/\/$/.test(url.pathname) || (url.pathname === here && url.hash)) return;
+    e.preventDefault();
+    if (url.pathname === here) { window.scrollTo({ top: 0 }); return; } // already on this page; a reload would stop the music
+    swap(url);
+  });
+  window.addEventListener("popstate", function () { if (location.pathname !== here) swap(new URL(location.href), true); });
 
   on = saved(); show();
-  button.hidden = false;
+  if (on) wake().catch(function () {}); // starts at once where the browser allows it; most wait for a click
 })();

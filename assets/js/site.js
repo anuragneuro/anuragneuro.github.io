@@ -490,7 +490,7 @@
   var onScreen = false;
   new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; onScreen ? play() : pause(); }).observe(cv);
   document.addEventListener("motionchange", function () { still() ? pause() : onScreen && play(); });
-  window.addEventListener("resize", function () { clearTimeout(build.t); build.t = setTimeout(function () { build(); if (still()) frame(last + 16); }, 150); });
+  window.addEventListener("resize", function () { if (!cv.isConnected) return; clearTimeout(build.t); build.t = setTimeout(function () { build(); if (still()) frame(last + 16); }, 150); });
   var hero = cv.parentElement;
   function track(e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; }
   hero.addEventListener("pointermove", track);
