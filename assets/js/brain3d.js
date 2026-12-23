@@ -4,8 +4,10 @@
 import * as THREE from "../vendor/three.module.min.js";
 import { OrbitControls } from "../vendor/OrbitControls.js";
 
-const root = document.getElementById("brain3d");
-if (root) init(root);
+export function start() { // index.html calls this each time the front page opens
+  const root = document.getElementById("brain3d");
+  if (root) init(root);
+}
 
 function init(root) {
   const stage = root.querySelector(".b3-stage");
@@ -232,8 +234,11 @@ function init(root) {
   const clock = new THREE.Clock();
   let raf = 0, lastTs = 0, drawn = false, rbcAll = 0;
   function size() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); if (drawn) renderer.render(scene, camera); /* resizing clears the canvas */ }
-  new ResizeObserver(size).observe(stage); size();
+  new ResizeObserver(() => { if (stage.isConnected) size(); }).observe(stage); size();
   let visible = false;
+  document.addEventListener("pageleave", () => { // sound.js swapped in another page: free the graphics memory
+    visible = drawn = false; autoStep(); renderer.dispose(); renderer.forceContextLoss();
+  }, { once: true });
   new IntersectionObserver(es => {
     visible = es[0].isIntersecting;
     if (visible) wake();

@@ -5,6 +5,9 @@
   var page = document.documentElement;
   function still() { return reduced || page.classList.contains("still"); } // no movement unless the reader asks for it
 
+  // tells sound.js what just happened in a drawing; nothing is heard unless the reader has turned sound on
+  function cue(detail) { document.dispatchEvent(new CustomEvent("cue", { detail: detail })); }
+
   /* ---------- Pause / play all animations ---------- */
   var motion = document.querySelectorAll("[data-motion]");
   function nameMotion() { motion.forEach(function (b) { b.textContent = still() ? "Play animations" : "Pause animations"; }); }
@@ -320,6 +323,7 @@
   // a neuron that receives a signal passes it on to a few neighbours
   function relay(n) {
     n.hit = 1;
+    cue({ name: "signal", x: n.x / W, y: (n.y - regions().brain[2]) / (regions().brain[3] - regions().brain[2]) });
     var from = neurons.indexOf(n);
     for (var i = 0; i < 3 && pulses.length < 60; i++) {
       pulses.push({ e: edges[n.links[(Math.random() * n.links.length) | 0]], from: from, t: 0, sp: rand(0.012, 0.022) });
@@ -486,7 +490,7 @@
   var onScreen = false;
   new IntersectionObserver(function (es) { onScreen = es[0].isIntersecting; onScreen ? play() : pause(); }).observe(cv);
   document.addEventListener("motionchange", function () { still() ? pause() : onScreen && play(); });
-  window.addEventListener("resize", function () { clearTimeout(build.t); build.t = setTimeout(function () { build(); if (still()) frame(last + 16); }, 150); });
+  window.addEventListener("resize", function () { if (!cv.isConnected) return; clearTimeout(build.t); build.t = setTimeout(function () { build(); if (still()) frame(last + 16); }, 150); });
   var hero = cv.parentElement;
   function track(e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; }
   hero.addEventListener("pointermove", track);
@@ -514,6 +518,7 @@ document.querySelectorAll(".chips").forEach((bar) => {
   const show = (done) => {
     fig.classList.remove("at");
     fig.classList.toggle("is-dca", done);
+    document.dispatchEvent(new CustomEvent("cue", { detail: { name: done ? "bite" : "tap" } }));
     go.textContent = done ? "Start again" : "Let a gut microbe in";
   };
   go.hidden = false;
