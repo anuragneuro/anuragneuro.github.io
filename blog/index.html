@@ -5,24 +5,23 @@ body_class: page-blog
 description: Science notes, project updates and methods by Anurag Tyagi.
 ---
 {% assign posts = site.posts | where_exp: "p", "p.section == 'blog'" %}
-<main class="blog-wrap">
-  <p class="mono kicker">Blog</p>
-  <h1 style="font-size:clamp(2.4rem,6vw,4rem)">Science, projects &amp; methods</h1>
-  <p class="muted" style="max-width:640px">Plain-language writing on the gut microbiome, bile acids and neurodegeneration: what I'm working on, papers I find interesting, and why I choose the methods I do. Looking for step-by-step bench methods? See <a href="{{ '/protocols/' | relative_url }}">Protocols</a>.</p>
-  <div class="cite-note" style="max-width:640px">
-    <h4>Using my content</h4>
+<main class="blog-wrap" id="main">
+  <h1>Blog</h1>
+  <p class="muted intro">Plain-language writing on the gut microbiome, bile acids and neurodegeneration: what I'm working on, papers I find interesting, and why I choose the methods I do. Looking for step-by-step bench methods? See <a href="{{ '/protocols/' | relative_url }}">Protocols</a>.</p>
+  <div class="cite-note intro">
+    <h2>Using my content</h2>
     <p>If you use any information from this site, please cite or acknowledge it in any way you can, for example: <em>Tyagi, A. (year). Title of the post. anuragneuro.github.io</em>. Questions are welcome through any channel on the <a href="{{ '/#contact' | relative_url }}">contact section</a>; <a href="https://www.linkedin.com/in/iamanuragtyagi" target="_blank" rel="noopener">LinkedIn</a> is preferred.</p>
   </div>
   {% assign cats = posts | map: "category" | compact | uniq %}
   {% if cats.size > 1 %}<div class="chips" data-filter=".post-grid">
-    <button class="chip on" data-cat="">All</button>{% for c in cats %}<button class="chip" data-cat="{{ c }}">{{ c }}</button>{% endfor %}
+    <button class="chip on" type="button" aria-pressed="true" data-cat="">All</button>{% for c in cats %}<button class="chip" type="button" aria-pressed="false" data-cat="{{ c }}">{{ c }}</button>{% endfor %}
   </div>{% endif %}
   <div class="post-grid" style="margin-top:28px">
     {% for post in posts %}
     <a class="post-card" data-cat="{{ post.category }}" href="{{ post.url | relative_url }}">
       <span class="mono">{{ post.date | date: '%b %-d, %Y' }}{% if post.category %} · {{ post.category }}{% endif %}</span>
-      <h4>{{ post.title }}</h4>
-      <p>{{ post.summary | default: post.excerpt | strip_html | truncate: 160 }}</p>
+      <h2>{{ post.title }}</h2>
+      <p>{{ post.summary | default: post.excerpt | strip_html | truncatewords: 28 }}</p>
     </a>
     {% else %}
     <p class="muted">Posts coming soon.</p>

@@ -5,12 +5,11 @@ body_class: page-blog
 description: Bench protocols and recipes used by Anurag Tyagi, with links and citations to the original sources.
 ---
 {% assign posts = site.posts | where_exp: "p", "p.section == 'protocols'" %}
-<main class="blog-wrap">
-  <p class="mono kicker">Protocols</p>
-  <h1 style="font-size:clamp(2.4rem,6vw,4rem)">Bench protocols</h1>
-  <p class="muted" style="max-width:640px">Protocols and recipes I use at the bench, with links to where they come from. For explainers and project notes, see the <a href="{{ '/blog/' | relative_url }}">Blog</a>.</p>
-  <div class="cite-note" style="max-width:640px">
-    <h4>Please cite the original work</h4>
+<main class="blog-wrap" id="main">
+  <h1>Bench protocols</h1>
+  <p class="muted intro">Protocols and recipes I use at the bench, with links to where they come from. For explainers and project notes, see the <a href="{{ '/blog/' | relative_url }}">Blog</a>.</p>
+  <div class="cite-note intro">
+    <h2>Please cite the original work</h2>
     <p>All I am doing here is putting the resources I use in one place, so that peers working in a similar field can easily find them. Please cite the original work for any protocol or paper I have used here.</p>
     <p>Each protocol page names its source and gives a citation you can copy. Questions are welcome, preferably on <a href="https://www.linkedin.com/in/iamanuragtyagi" target="_blank" rel="noopener">LinkedIn</a>.</p>
   </div>
@@ -18,8 +17,8 @@ description: Bench protocols and recipes used by Anurag Tyagi, with links and ci
     {% for post in posts %}
     <a class="post-card" href="{{ post.url | relative_url }}">
       <span class="mono">{{ post.date | date: '%b %-d, %Y' }}{% if post.time_needed %} · {{ post.time_needed }}{% endif %}</span>
-      <h4>{{ post.title }}</h4>
-      <p>{{ post.summary | default: post.excerpt | strip_html | truncate: 160 }}</p>
+      <h2>{{ post.title }}</h2>
+      <p>{{ post.summary | default: post.excerpt | strip_html | truncatewords: 28 }}</p>
     </a>
     {% else %}
     <p class="muted">The first protocols are being written up. Check back soon, or <a href="{{ '/#contact' | relative_url }}">ask me</a> about a method.</p>

@@ -3,7 +3,7 @@ layout: default
 body_class: page-books
 ---
 {% assign isbn = page.isbn | append: "" | remove: "-" | remove: " " %}{% assign overview = content | strip_html | strip %}
-<main class="post-wrap book-wrap">
+<main class="post-wrap book-wrap" id="main">
   <a class="back mono" href="{{ '/books/' | relative_url }}">← Bookshelf</a>
   <article class="post">
     <div class="book-top">
